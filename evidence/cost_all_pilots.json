@@ -1,0 +1,283 @@
+{
+  "generated_at": "2026-12-03",
+  "price_source": "resources_cost.json",
+  "basis": {
+    "chips_per_mpw": 20,
+    "iowa_academic_cleanroom": 35,
+    "iowa_ebl": 125
+  },
+  "bills": {
+    "metasurface": {
+      "mode": "单片 EBL 工艺，不走 MPW",
+      "liupian": 0,
+      "machine_usd": {
+        "EBL": 2250,
+        "ICP/RIE": 720,
+        "SEM(CD)": 1260,
+        "椭偏/膜厚": 360
+      },
+      "machine_total": 4590,
+      "hours": {
+        "EBL": 18,
+        "ICP/RIE": 9,
+        "SEM": 18,
+        "椭偏": 9
+      },
+      "calendar": "EBL 排期 + 工艺 2–3 周；测量 1 周",
+      "verdict": "六个 Pilot 中最便宜，且不需要流片排队"
+    },
+    "microcomb": {
+      "mode": "AIM 有源 PIC 25mm²，每次交付 20 颗",
+      "liupian": 858000,
+      "liupian_40": 171600,
+      "liupian_200": 858000,
+      "runs_40": 2,
+      "runs_200": 10,
+      "per_chip_200": 4290.0,
+      "machine_usd": {
+        "OSA+重频电谱": 14000
+      },
+      "calendar": "10 次 MPW 班次；按季度排期约 30 个月流片等待",
+      "verdict": "流片费是绝对主项，且 MPW 每次仅 20 颗把 n=200 变成 10 次排期"
+    },
+    "quantum": {
+      "mode": "自搭光路，非流片型；成本分「已有 SNSPD」与「自购 SNSPD」两情形",
+      "liupian": 0,
+      "machine_usd": {
+        "符合测量机时": 8400
+      },
+      "hours": {
+        "符合测量": 240
+      },
+      "capex_if_buy": {
+        "SNSPD 系统(Single Quantum Eos 2ch, EUR)": 104500,
+        "折美元": 112860.0
+      },
+      "total_if_own": 121260.0,
+      "calendar": "设备交期 6–7 个月（若自购）；夹具对表 2 周 + 测量 3 周",
+      "verdict": "已有设备则机时仅 $8,400；自购 SNSPD 则加 €104,500（约 $112,860），量级跃到二十倍"
+    },
+    "nonlinear": {
+      "mode": "TFLN 专用流片（AIM 平台不含 TFLN，价格未覆盖）",
+      "liupian": null,
+      "liupian_proxy": 42900,
+      "runs_12": 1,
+      "machine_usd": {
+        "高功率泵浦+OSA": 25200
+      },
+      "calendar": "TFLN foundry 排期未覆盖；测量 3 周",
+      "verdict": "唯一无法给出流片报价的 Pilot，投注前必须先取得 foundry 报价"
+    },
+    "2dmaterial": {
+      "mode": "200 mm 整片转移 + 逐颗探针测试，非 MPW",
+      "liupian": null,
+      "machine_usd": {
+        "探针测试": 1750.0,
+        "应力箱 500h": 17500,
+        "量具对齐 5 日": 1400
+      },
+      "hours": {
+        "探针": 50.0,
+        "应力": 500,
+        "量具": 40
+      },
+      "calendar": "500 h 应力 = 21 天不间断；加量具与铺片约 8–10 周",
+      "verdict": "钱不是瓶颈，机时与日历是：600 颗探针 + 500 h 应力把周期拉到季度级",
+      "machine_total": 20650.0
+    },
+    "thz": {
+      "mode": "1 条 III-V 对照 + 测量链建设；335 GHz 与 2.4 THz 分置",
+      "liupian": null,
+      "machine_usd": {
+        "LIV+光谱+弱信号注入": 2520
+      },
+      "capex_uncovered": [
+        "VNA 扩频模块（335 GHz / 2.4 THz）",
+        "功率计与校准源",
+        "III-V QCL 外延片"
+      ],
+      "calendar": "测量链建设 6–9 个月，之后每次筛查 3 周",
+      "verdict": "门槛是一次性设备投入而非单次实验成本；设备报价未覆盖前无法排序"
+    }
+  },
+  "table": [
+    {
+      "slug": "metasurface",
+      "label": "超表面 / 平面光学",
+      "mode": "单片 EBL 工艺，不走 MPW",
+      "liupian": 0,
+      "machine": 4590,
+      "known_total": 4590,
+      "unknown": "",
+      "capex": 0,
+      "calendar": "EBL 排期 + 工艺 2–3 周；测量 1 周",
+      "gain": 4,
+      "decides": "制造偏差是否主因（决定是否投全量 36 器件流片）",
+      "cost_per_gain": 1148.0
+    },
+    {
+      "slug": "microcomb",
+      "label": "光频梳 / 微腔光频梳",
+      "mode": "AIM 有源 PIC 25mm²，每次交付 20 颗",
+      "liupian": 858000,
+      "machine": 14000,
+      "known_total": 872000,
+      "unknown": "",
+      "capex": 0,
+      "calendar": "10 次 MPW 班次；按季度排期约 30 个月流片等待",
+      "gain": 5,
+      "decides": "turnkey 良率能否从 0.41 推到 0.90",
+      "cost_per_gain": 174400.0
+    },
+    {
+      "slug": "quantum",
+      "label": "集成量子光子学",
+      "mode": "自搭光路，非流片型；成本分「已有 SNSPD」与「自购 SNSPD」两情形",
+      "liupian": 0,
+      "machine": 8400,
+      "known_total": 121260.0,
+      "unknown": "",
+      "capex": 112860.0,
+      "calendar": "设备交期 6–7 个月（若自购）；夹具对表 2 周 + 测量 3 周",
+      "gain": 3,
+      "decides": "headline 与 raw 的差距能否被口径解释",
+      "cost_per_gain": 40420.0
+    },
+    {
+      "slug": "nonlinear",
+      "label": "非线性光子与拓扑光子",
+      "mode": "TFLN 专用流片（AIM 平台不含 TFLN，价格未覆盖）",
+      "liupian": null,
+      "machine": 25200,
+      "known_total": null,
+      "unknown": "流片价未覆盖",
+      "capex": 0,
+      "calendar": "TFLN foundry 排期未覆盖；测量 3 周",
+      "gain": 5,
+      "decides": "系统级效率 1000 %/W 是否可达",
+      "cost_per_gain": null
+    },
+    {
+      "slug": "2dmaterial",
+      "label": "二维材料光子学",
+      "mode": "200 mm 整片转移 + 逐颗探针测试，非 MPW",
+      "liupian": null,
+      "machine": 20650.0,
+      "known_total": null,
+      "unknown": "流片价未覆盖",
+      "capex": 0,
+      "calendar": "500 h 应力 = 21 天不间断；加量具与铺片约 8–10 周",
+      "gain": 4,
+      "decides": "片内相关是否让 1800 颗门槛失效",
+      "cost_per_gain": null
+    },
+    {
+      "slug": "thz",
+      "label": "太赫兹与中红外光子",
+      "mode": "1 条 III-V 对照 + 测量链建设；335 GHz 与 2.4 THz 分置",
+      "liupian": null,
+      "machine": 2520,
+      "known_total": null,
+      "unknown": "流片价未覆盖",
+      "capex": 0,
+      "calendar": "测量链建设 6–9 个月，之后每次筛查 3 周",
+      "gain": 5,
+      "decides": "测量链能否判、group-IV 有无室温 CW",
+      "cost_per_gain": null
+    }
+  ],
+  "ranked_by_cost_per_gain": [
+    {
+      "slug": "metasurface",
+      "label": "超表面 / 平面光学",
+      "mode": "单片 EBL 工艺，不走 MPW",
+      "liupian": 0,
+      "machine": 4590,
+      "known_total": 4590,
+      "unknown": "",
+      "capex": 0,
+      "calendar": "EBL 排期 + 工艺 2–3 周；测量 1 周",
+      "gain": 4,
+      "decides": "制造偏差是否主因（决定是否投全量 36 器件流片）",
+      "cost_per_gain": 1148.0
+    },
+    {
+      "slug": "quantum",
+      "label": "集成量子光子学",
+      "mode": "自搭光路，非流片型；成本分「已有 SNSPD」与「自购 SNSPD」两情形",
+      "liupian": 0,
+      "machine": 8400,
+      "known_total": 121260.0,
+      "unknown": "",
+      "capex": 112860.0,
+      "calendar": "设备交期 6–7 个月（若自购）；夹具对表 2 周 + 测量 3 周",
+      "gain": 3,
+      "decides": "headline 与 raw 的差距能否被口径解释",
+      "cost_per_gain": 40420.0
+    },
+    {
+      "slug": "microcomb",
+      "label": "光频梳 / 微腔光频梳",
+      "mode": "AIM 有源 PIC 25mm²，每次交付 20 颗",
+      "liupian": 858000,
+      "machine": 14000,
+      "known_total": 872000,
+      "unknown": "",
+      "capex": 0,
+      "calendar": "10 次 MPW 班次；按季度排期约 30 个月流片等待",
+      "gain": 5,
+      "decides": "turnkey 良率能否从 0.41 推到 0.90",
+      "cost_per_gain": 174400.0
+    }
+  ],
+  "lower_bound_rank": [
+    {
+      "slug": "thz",
+      "label": "太赫兹与中红外光子",
+      "lower_bound": 2520,
+      "gain": 5,
+      "per_gain_lower": 504.0,
+      "missing": "流片价、设备 capex"
+    },
+    {
+      "slug": "metasurface",
+      "label": "超表面 / 平面光学",
+      "lower_bound": 4590,
+      "gain": 4,
+      "per_gain_lower": 1148.0,
+      "missing": "无（完整）"
+    },
+    {
+      "slug": "quantum",
+      "label": "集成量子光子学",
+      "lower_bound": 8400,
+      "gain": 3,
+      "per_gain_lower": 2800.0,
+      "missing": "SNSPD capex（若需自购）"
+    },
+    {
+      "slug": "nonlinear",
+      "label": "非线性光子与拓扑光子",
+      "lower_bound": 25200,
+      "gain": 5,
+      "per_gain_lower": 5040.0,
+      "missing": "流片价"
+    },
+    {
+      "slug": "2dmaterial",
+      "label": "二维材料光子学",
+      "lower_bound": 20650.0,
+      "gain": 4,
+      "per_gain_lower": 5162.0,
+      "missing": "流片价"
+    },
+    {
+      "slug": "microcomb",
+      "label": "光频梳 / 微腔光频梳",
+      "lower_bound": 872000,
+      "gain": 5,
+      "per_gain_lower": 174400.0,
+      "missing": "无（完整）"
+    }
+  ]
+}

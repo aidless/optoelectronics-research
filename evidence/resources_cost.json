@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-03",
+  "layer": "执行可行性核算与投注排序",
+  "note": "价格均为公开一手费率表的字面值，USD；未标价的项一律记 未覆盖，不推算",
+  "sources": [
+    {
+      "id": "aim",
+      "title": "AIM Photonics MPW Pricing (Silicon Photonics)",
+      "url": "https://www.aimphotonics.com/mpw-pricing",
+      "date": "2026",
+      "type": "一手价目表"
+    },
+    {
+      "id": "nd",
+      "title": "Notre Dame Nanofabrication Facility Fees FY2026-2027",
+      "url": "https://nanofabrication.nd.edu/facility-access/fees/",
+      "date": "2026-07",
+      "type": "一手费率表"
+    },
+    {
+      "id": "iowa",
+      "title": "University of Iowa MATFab Facility Cost",
+      "url": "https://matfab.research.uiowa.edu/using-lab/what-does-it-cost",
+      "date": "2026",
+      "type": "一手费率表"
+    },
+    {
+      "id": "vlsishuttle",
+      "title": "MPW Cost Estimation Guide 2026 (CMOS reference)",
+      "url": "https://www.vlsishuttle.com/en/mpw/mpw-cost-estimation",
+      "date": "2026-03-09",
+      "type": "二手参考价"
+    },
+    {
+      "id": "singlequantum",
+      "title": "Single Quantum Eos SNSPD 系统报价单（松山湖材料实验室采购公示）",
+      "url": "https://www.sslab.org.cn/uploads/%E9%80%9A%E7%9F%A5%E5%85%AC%E5%91%8A/2024%E9%87%87%E8%B4%AD%E5%85%AC%E7%A4%BA/0402%20%E8%B6%85%E5%AF%BC%E7%BA%B3%E7%B1%B3%E7%BA%BF%E5%8D%95%E5%85%89%E5%AD%90%E6%8E%A2%E6%B5%8B%E7%B3%BB%E7%BB%9F%20%E7%8E%8B%E5%A8%87%2084W/%E6%8A%A5%E4%BB%B7%E5%8D%95-Single%20Quantum.pdf",
+      "date": "2024-03-05",
+      "type": "一手报价单"
+    },
+    {
+      "id": "sitri_bid",
+      "title": "SITRI 220nm SOI 硅光有源 MPW 流片服务采购公告",
+      "url": "https://www.qianlima.com/bid-647681672.html",
+      "date": "2026-11-13",
+      "type": "采购公告（未取得中标价）"
+    },
+    {
+      "id": "cumec",
+      "title": "联合微电子中心 CUMEC 硅光 MPW 流片价格调整通知",
+      "url": "https://service.cumec.cn/newsinfo/593678.html",
+      "date": "未取得（站点证书过期，两次抓取失败）",
+      "type": "抓取失败"
+    },
+    {
+      "id": "thasar",
+      "title": "Thasar InGaAs EPI Film on InP 2 inch 产品页",
+      "url": "https://www.thasar.com/products/2-dia-ingaas-epi-film-on-inp-si-100-depositied-by-mocvd-inp-fe-2-dia-x0-35mm-2sp-film-750-nm",
+      "date": "2026",
+      "type": "产品页（未公开标价）"
+    },
+    {
+      "id": "indexbox",
+      "title": "IndexBox Northern America Indium Phosphide Wafers Market",
+      "url": "https://www.indexbox.io/store/northern-america-indium-phosphide-wafers-market-analysis-forecast-size-trends-and-insights/",
+      "date": "2026-06-08",
+      "type": "市场报告（摘要级）"
+    },
+    {
+      "id": "semiconwafers",
+      "title": "Semiconductor Materials Shop — MOCVD 3-5 EPI quotation",
+      "url": "https://semiconwafers.com/mocvd",
+      "date": "2026",
+      "type": "询价入口（无标价）"
+    },
+    {
+      "id": "cnf_rates",
+      "title": "Cornell NanoScale Facility (CNF) Rate List",
+      "url": "https://nemo.cnf.cornell.edu/fee_schedule/",
+      "date": "2026",
+      "type": "一手费率表"
+    },
+    {
+      "id": "cnf_overview",
+      "title": "CNF Overview of Rates and Fees",
+      "url": "https://www.cnf.cornell.edu/equipment/rates_overview",
+      "date": "2026",
+      "type": "费率说明"
+    },
+    {
+      "id": "snsf_rates",
+      "title": "Stanford Nano Shared Facilities (SNSF) Rates",
+      "url": "https://nanolabs.stanford.edu/access/rates/snsf-rates",
+      "date": "2026",
+      "type": "一手费率表"
+    },
+    {
+      "id": "mit_fabnano",
+      "title": "MIT Fab.nano Rates",
+      "url": "https://nanousers.mit.edu/fabnano-rates",
+      "date": "2026",
+      "type": "一手费率表"
+    },
+    {
+      "id": "mit_rates_pdf",
+      "title": "MIT Fab.nano Equipment Rates (effective March 2026)",
+      "url": "https://nanousers.mit.edu/sites/default/files/documents/Fab.nano%20Equipment%20Rates%20March%202026.pdf",
+      "date": "2026-03",
+      "type": "一手费率表PDF"
+    }
+  ],
+  "mpw_aim_usd_per_20chips": {
+    "passive_25mm2": {
+      "member": 28600,
+      "nonmember": 34320
+    },
+    "passive_50mm2": {
+      "member": 42900,
+      "nonmember": 51480
+    },
+    "passive_100mm2": {
+      "member": 57200,
+      "nonmember": 68640
+    },
+    "active_8mm2": {
+      "member": 35750,
+      "nonmember": 42900
+    },
+    "active_25mm2": {
+      "member": 71500,
+      "nonmember": 85800
+    },
+    "active_50mm2": {
+      "member": 143000,
+      "nonmember": 171600
+    },
+    "active_100mm2": {
+      "member": 286000,
+      "nonmember": 343200
+    },
+    "lowloss_active_8mm2": {
+      "member": 41250,
+      "nonmember": 49500
+    },
+    "lowloss_active_25mm2": {
+      "member": 82500,
+      "nonmember": 99000
+    },
+    "lowloss_active_50mm2": {
+      "member": 165000,
+      "nonmember": 198000
+    },
+    "qflex_8mm2": {
+      "member": 45000,
+      "nonmember": 54000
+    },
+    "sin_passive_50mm2": {
+      "member": 28600,
+      "nonmember": 34320
+    },
+    "interposer_156mm2": {
+      "member": 90000,
+      "nonmember": 108000
+    }
+  },
+  "mpw_delivery": {
+    "chips_per_submission": 20,
+    "packaging": "gel-pack, unpackaged",
+    "source": "aim"
+  },
+  "cleanroom_hourly_usd": {
+    "nd_internal": {
+      "cleanroom": 36,
+      "ebl_self": 129,
+      "ebl_staff": 198,
+      "sem_self": 64,
+      "staff_general": 124
+    },
+    "nd_external": {
+      "cleanroom": 186,
+      "ebl_staff": 382,
+      "sem": 207
+    },
+    "iowa_academic": {
+      "cleanroom": 35,
+      "cleanroom_student": 10,
+      "ebl": 125,
+      "ebl_over12h_cap": 600,
+      "icp_rie": 80,
+      "rie": 80,
+      "sem_hitachi": 25,
+      "sem_jeol_fe": 70,
+      "ellipsometer": 40,
+      "raman": 30,
+      "sputter": 70,
+      "ebeam_evap": 80
+    },
+    "iowa_external": {
+      "cleanroom": 87.5,
+      "ebl": 312.5,
+      "ebl_over12h_cap": 1500,
+      "icp_rie": 200,
+      "sem_jeol_fe": 175
+    }
+  },
+  "cmos_mpw_reference_usd": {
+    "180nm_2mm2_tile": [
+      4400,
+      7600
+    ],
+    "40nm_2mm2_tile": [
+      13000,
+      26000
+    ],
+    "28nm_2mm2_tile": [
+      26000,
+      32000
+    ],
+    "dedicated_mask_28nm": [
+      1000000,
+      3000000
+    ],
+    "first_silicon_success_rate": [
+      0.6,
+      0.75
+    ],
+    "respin_delay_months": [
+      4,
+      6
+    ],
+    "source": "vlsishuttle"
+  },
+  "uncovered": [
+    "TFLN 专用流片价格（AIM 平台不含 TFLN，公开价目表未覆盖）",
+    "III-V on Si 外延片单价（未取得一手报价）",
+    "335 GHz / 2.4 THz VNA 扩频模块价格（未取得一手报价）",
+    "200 mm 二维材料转移专用设备与工艺成本（未取得一手报价）",
+    "国内高校/研究所对上述设施的机时费率（本表仅覆盖美方三家）",
+    "TFLN 专用流片价格（CUMEC 站点证书过期、AIM 不含 TFLN，两轮均未取得）",
+    "国内硅光 MPW 中标价（SITRI 招标公告仅见公告，未见价格）"
+  ],
+  "snspd_quotation": {
+    "vendor": "Single Quantum B.V.",
+    "model": "Eos",
+    "quote_date": "2024-03-05",
+    "currency": "EUR",
+    "total_excl_tax": 104500,
+    "incoterm": "CIP Shenzhen Airport",
+    "line_items": {
+      "closed_cycle_cryostat_8ch_with_compressor": 65000,
+      "detector_SSPD-1550-BB-80_per_channel": 20500,
+      "detectors_2ch_subtotal": 41000,
+      "TCSPC_Time_Tagger_Ultra": 15000,
+      "packaging_shipping_insurance": 2900,
+      "onsite_installation_training": 1900,
+      "academic_discount": -21300
+    },
+    "spec": {
+      "SDE_1550nm": ">80%",
+      "DCR": "<=100 Hz",
+      "jitter_ps": "<=40",
+      "operating_temp_K": "~2.5",
+      "cooldown_h": "4-6"
+    },
+    "lead_time_months": "6-7",
+    "warranty_months": 12,
+    "note": "学术折扣条件=发表时致谢该仪器；报价有效期至 2024-06-04"
+  },
+  "cross_check_cleanroom": {
+    "note": "三家独立机构的学术洁净室费率量级一致，故 Iowa 学术价可作下限估计",
+    "cornell_cnf_academic_per_hour": 36,
+    "iowa_academic_per_hour": 35,
+    "notre_dame_internal_per_hour": 36,
+    "spread": "$35–36/h，极差 <3%"
+  }
+}
