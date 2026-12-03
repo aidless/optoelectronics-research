@@ -1,0 +1,302 @@
+{
+  "direction": "微腔光频梳——晶圆级turnkey起梳良率的可证伪实验",
+  "generated_at": "2026-11-26",
+  "source_frontier_json": "outputs/deep-research/deepfront_microcomb.json",
+  "selected_bottleneck": {
+    "title": "Go/No-Go 问题 1（良率门）：300 mm 晶圆 single-DKS turnkey 起梳良率",
+    "why_it_matters": "这是把微梳从实验室原型推进到晶圆级 WDM 光源的第一道量化闸门；open_questions Q1 明确要求三年内把随机裸片 turnkey 起梳成功率做到 >90%、Qi 最概然 >5×10^6、片内 FSR 偏差 <100 MHz，否则晶圆级 WDM 光源判 No-Go。现有公开证据都是器件级/field 级，不能回答这道门，故本设计把定性判据细化成可复算的统计实验矩阵。",
+    "current_baseline": "arXiv:2506.20895（AIM Photonics 300 mm PECVD SiN≈700 nm，2025-06-26）实测：全片膜厚偏差±2%；64 个 reticle field 中 single 亮 DKS 仅 26/64（40.6%），近零色散/switching wave interlocking 30/64、无梳 13/64、两者兼有 5/64；173 个 TE0 谐振 Qi 集中于约 1×10^6、最概然 0.84×10^6，121 个 TM0 最概然 0.69×10^6；283 THz（1060 nm）泵、片上约 250 mW；约 10 nm 厚度差即可把 D_int 由反常翻为正常、决定能否起梳；透镜光纤插损 2.02±0.11 dB/facet（20 器件）。关键限定：26/64 是 field 级计数，公开文献未给裸片级 turnkey 良率（未覆盖）。",
+    "baseline_url": "https://arxiv.org/abs/2506.20895"
+  },
+  "hypothesis": "H1（可证伪）：在同一 foundry、同一 lot 内，收紧膜厚/波导几何工艺窗口使 D_int 在全片维持反常色散，并采用固定泵功率的 turnkey 启动序列后，室温随机裸片的 single 亮 DKS（sech² 亮孤子）起梳真值良率 p 可达到约 0.97，足以在 n=100 时使双侧 95% Clopper-Pearson 置信下界 >0.90（观测 k≥96），同时 Qi 最概然 >5×10^6、片内 FSR 偏差 <100 MHz。机制归因（D_int 符号、暗脉冲负对照、LLE 仿真）仅在 B5 中检验，与良率门统计判决分离；拒绝 H0 只说明端点达标，不自动证明机制。",
+  "null_hypothesis": "H0（良率主端点）：随机裸片 turnkey 起梳真值比例 p≤0.41（不优于公开基线）或 p≤0.90（不达标）；主检验用 n=100 精确二项，Go 要求双侧 95% CP 下界 >0.90。H0'（配对改进）：同 lot 旧/新配方配对样本中失败→成功对数 b 与成功→失败对数 c 同分布（McNemar，b≈c），即工艺调整无净收益。H0''（共端点）：Qi 分布模态≤5×10^6，或片内 |ΔFSR| 总体≥100 MHz。任一 H0 未被拒绝即对应端点 No-Go。",
+  "claim_map": [
+    {
+      "id": "C1",
+      "claim": "同 foundry 随机裸片、室温固定泵功率下 single 亮 DKS turnkey 起梳良率真值已从约 41% 提升到 >90%（统计口径：n=100、k≥96、双侧 95% CP 下界>0.90），且相对同 lot 旧配方有显著配对改善（McNemar 精确双侧 p<0.05）。",
+      "minimum_convincing_evidence": "①预注册固定随机种子的抽片坐标清单与盲态判定记录；②k≥96/100，双侧 95% CP 下界=0.90074（k=95 仅 0.88717，故不可降为 95）；③对 0.41 的单侧精确二项 p<0.05（k≥50 即满足；k=96 时 p=3.29e-32）；④配对不一致对 b>c 且 McNemar 精确双侧 p<0.05（例 b=25,c=5 → p=3.2e-4；b=20,c=8 → p=0.0357；反例 b=22,c=10 → p=0.0501 不达标），并要求 b+c≥20；⑤失败片按 MI/无梳/多孤子/暗脉冲/耦合五类互斥编码并公开原始谱。",
+      "linked_blocks": ["B1", "B2"]
+    },
+    {
+      "id": "C2",
+      "claim": "良率提升不以牺牲腔 Q 或色散一致性为代价：同一 100 颗样本上 Qi 最概然 >5×10^6 且片内 FSR 偏差 <100 MHz；亮 DKS、暗脉冲/platicon 与 LLE 仿真三类证据分开标注，不互相顶替。",
+      "minimum_convincing_evidence": "①Qi 在 1060 nm 附近 TE0、同一线宽拟合法测得，bootstrap 2000 次的模态 95% CI 下界>5×10^6，且中位数>5×10^6 作为稳健性备份（基线模态 0.84×10^6）；②每片一个代表谐振的实际样本≥100，max|ΔFSR|<100 MHz；0 失败时报告 rule-of-three 失败率 95% 上界 2.95%；③B5 中 D_int 符号预测与观测态 2×2 列联表一致率>80%，正常色散负对照不出亮 DKS；暗脉冲转换效率单列、不并入 B1 分子。",
+      "linked_blocks": ["B3", "B4", "B5"]
+    }
+  ],
+  "experiment_blocks": [
+    {
+      "id": "B1",
+      "name": "MUST-RUN｜[DKS-亮孤子] 随机裸片盲态良率门",
+      "claim_tested": "C1 主端点：turnkey 起梳成功率 >90%（95% 置信下界）且显著优于 41% 基线",
+      "why_exists": "公开基线 26/64 是 reticle-field 级且无随机裸片级 turnkey 数据集；用预注册随机抽片+盲态判定把『>90%』变成可复算的二项置信下界，而不是报一个点估计。",
+      "design": "同一 foundry、同一 lot 内旧配方与优化配方晶圆各一片，按 reticle field 编号分层，固定随机种子抽 100 颗裸片作为分析样本（入组 120，允许≤20% 因耦合/探针失效按预注册规则剔除并留痕）。条件写死：室温 25±1 ℃、固定片上泵功率（M0 基线实测后锁定具体 mW，逐片不得按结果调参）、固定失谐扫描范围与启动序列；turnkey 定义为单次上电/方波触发即出现单亮孤子，任何人工微调记为失败。判定：单孤子 sech² 谱 + 重频拍频锁定=成功；MI/无梳/多孤子/暗脉冲/耦合失效分五类互斥失败。统计口径：独立单位=裸片（不是谐振、不是 field）；主检验精确二项 H0 p≤0.90，Go 用双侧 95% Clopper-Pearson 下界>0.90；次检验 vs 0.41 单侧精确二项。反算功效：真值 p=0.90 时 P(k≥96)=0.0237，p=0.95 时 0.4360，p=0.97 时 0.8179，p=0.99 时 0.9966——故该门实际要求真值约 97% 才有 80% 通过率，必须写进设计而非事后解释。",
+      "sample_size": "分析 n=100 裸片（入组 120，预留 20% 剔除）；真值 0.97 时通过 gate 的概率 0.818，真值 0.95 仅 0.436，真值 0.90 仅 0.024。",
+      "control": "同 lot 旧配方晶圆按 reticle field 配对（B2 做 McNemar）；历史 26/64 field 级基线仅作背景，因单位不同不得直接与裸片数合并检验。",
+      "measurement_protocol": "逐片记录抽片坐标/RNG seed、耦合插损（对照基线 2.02±0.11 dB/facet）、OSA 谱、重频电谱、启动次数与是否调参；判定者对配方与 field 盲态；失败原因五类互斥编码并二次复核；所有原始谱与代码版本冻结留存。",
+      "metrics": "k=成功片数；p̂=k/100；双侧 95% CP=[Beta(0.025;k,101−k), Beta(0.975;k+1,100−k)]；vs 0.41 与 vs 0.90 的精确二项 p；Cohen's h；失败原因分布。",
+      "success_criterion": "Go：k≥96/100（k=96 时 CP 下界=0.90074>0.90；单侧下界 0.9108；Wilson=0.9016），且 vs 0.41 单侧精确二项 p<0.05，且 B2 配对 McNemar p<0.05。",
+      "failure_interpretation": "k≤95 → 即使点估计 >90% 仍判 No-Go（下界 0.88717<0.90）；k≥96 但 McNemar 不显著 → 不能排除抽片/测量偏差，暂停 Go 并重做配对；若成功片中暗脉冲占比>10% → 改判为暗脉冲路线成功，不得计作 single 亮 DKS 达标。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/2506.20895",
+        "https://arxiv.org/abs/2511.06909",
+        "https://arxiv.org/abs/2512.02739",
+        "https://arxiv.org/abs/2611.31742",
+        "https://arxiv.org/abs/2309.02280"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "MUST-RUN｜[DKS-配对对照] 同 lot 旧/新配方 McNemar 检验",
+      "claim_tested": "C1 的因果部分：良率提升来自工艺调整，而非抽片、测试顺序或耦合差异",
+      "why_exists": "B1 是单臂成功率，无法排除选择偏差；按 reticle field 或 field 内固定坐标配对后，用不一致对做精确 McNemar，直接检验『新配方是否把失败片翻成成功片』。",
+      "design": "旧/新配方晶圆各取 100 个同编号 reticle field（或 field 内同坐标 die，配对规则在 M0 冻结）组成 100 对；同一测试序列、同一固定泵功率、新旧交替上机以消除顺序效应、盲态判定。每对编码为 (旧结果, 新结果)，不一致对 b=旧失败/新成功、c=旧成功/新失败；检验 b|(b+c)~Bin(b+c,0.5) 精确双侧。样本量按可用配对数实际重算，不足 100 对须报告功效下降。",
+      "sample_size": "100 对（与 B1 同批晶圆）。判据敏感性：b=25,c=5 → p=0.00032；b=20,c=8 → p=0.0357；b=22,c=10 → p=0.0501（不达标）。",
+      "control": "旧配方晶圆为内部对照；若可得第三片未调整晶圆作负对照，预期 b≈c。",
+      "measurement_protocol": "配对坐标锁定、测试顺序随机化、逐对记录耦合损耗与扫描参数、盲态；所有不一致对二次复测并留存原始谱，二次复测规则预注册（不允许只复测有利对）。",
+      "metrics": "b、c、b+c、McNemar 精确双侧 p、不一致率 (b+c)/100、净翻转率 (b−c)/100。",
+      "success_criterion": "Go：McNemar 精确双侧 p<0.05 且 b>c，且 b+c≥20（避免靠极少不一致对凑显著）。",
+      "failure_interpretation": "p≥0.05 或 b≤c → 良率变化无法归因于工艺调整，B1 的 k≥96 判为不可信并暂停 Go；b+c<20 → 信息不足，标『未覆盖』而非判成功。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/2506.20895",
+        "https://arxiv.org/abs/2309.02280",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13383798/"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "MUST-RUN｜[Qi-内禀Q] 晶圆级 Qi 分布模态检验",
+      "claim_tested": "C2 的 Qi 端点：最概然值从 0.84×10^6 提到 >5×10^6",
+      "why_exists": "基线 Qi 最概然 0.84×10^6 来自 173 个 TE0 谐振的分布模态；必须用同一波段、同一拟合法重测，避免把 SIL 压窄的激光线宽或 loaded Q 当作内禀 Q_i。",
+      "design": "与 B1 同一 100 颗裸片，每片在 1060 nm 附近 TE0 取 1–3 个代表谐振（片内先平均，分析单位仍为片以避免伪重复）；扫波长透射/反射并拟合 Lorentzian 得 Q_i（扣除 Q_c）；以 0.1×10^6 为 bin 宽取直方图模态并同时报 KDE 模态，2000 次固定 seed bootstrap 求模态 95% CI 下界；同报中位数与 IQR 作稳健性备份，避免模态估计本身不稳。",
+      "sample_size": "100 片×1–3 个谐振；bootstrap 2000 次（seed 固定）。",
+      "control": "旧配方晶圆同法测量作对照；TM0 模态 0.69×10^6 仅作偏振对照，不并入 TE0 主端点。",
+      "measurement_protocol": "同一波长窗口、同一激光扫描步长、同一拟合脚本版本；预先注册剔除避免模交叉/spike 的规则并记录拟合残差；判定者对配方盲态。",
+      "metrics": "Qi 模态值、bootstrap 95% CI、中位数、IQR、Qi>5×10^6 的片数。",
+      "success_criterion": "Go：模态 bootstrap 95% CI 下界 >5×10^6，且中位数 >5×10^6。",
+      "failure_interpretation": "CI 下界≤5×10^6 → C2 不成立；若模态随 bin 宽/KDE 带宽剧烈漂移，判『模态估计不稳/未覆盖』并预先裁定改用中位数口径，不得事后换尺取有利结果。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/2506.20895",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13383798/",
+        "https://arxiv.org/abs/2512.02739"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "MUST-RUN｜[FSR-色散一致性] 片内/片间 FSR 偏差 <100 MHz",
+      "claim_tested": "C2 的 FSR 端点，兼作厚度/几何均匀性的可复算代理",
+      "why_exists": "基线中约 10 nm 厚度差即可翻转 D_int 符号、决定能否起梳；良率提升必须以色散一致性为前提，FSR 偏差是可直接量测的均匀性读数。",
+      "design": "与 B1 同一 100 颗裸片（或每 field 固定坐标 die），用 comb-assisted 谐振光谱逐片测泵模 FSR；定义 ΔFSR_i=FSR_i−预注册目标 FSR，要求全部 100 片 |ΔFSR_i|<100 MHz；同时报 |ΔFSR| 的 95 分位与失败片数。若 0 失败，用 rule of three 给失败率 95% 上界：n=100 时为 2.95%（n=120 时 2.47%）。逐片同步记录膜厚、波导宽、半径与刻蚀深度供 B5 归因。",
+      "sample_size": "100 片（入组 120 同 B1）。",
+      "control": "旧配方晶圆同法测 FSR 分布；公开基线未给出 FSR 偏差分布（未覆盖）。",
+      "measurement_protocol": "同一频率标定参考、同一泵模序号、同一温度设定；逐片输出 FSR_i 原始谱与拟合结果，判定者盲态。",
+      "metrics": "FSR_i 列表、max|ΔFSR|、|ΔFSR| 的 95 分位、失败片数、失败率 95% 上界。",
+      "success_criterion": "Go：全部 100 片 |ΔFSR|<100 MHz（max<100 MHz），并一并报告 0 失败时的 2.95% 失败率上界。",
+      "failure_interpretation": "任一片 |ΔFSR|≥100 MHz → 该端点 No-Go；若失败集中在特定 field 且与该处厚度偏差约 10 nm 对应，转 B5 做 D_int 符号归因，但不得因此豁免 FSR 端点。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/2506.20895",
+        "https://arxiv.org/abs/2502.10941",
+        "https://doi.org/10.1364/cleo_si.2025.ss180_6"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "NICE-TO-HAVE｜[仿真-LLE / 暗脉冲-负对照] 机制归因",
+      "claim_tested": "C2 的机制解释：排除换了机制却冒充亮孤子良率",
+      "why_exists": "把 DKS（亮孤子，反常色散）、暗脉冲/platicon（正常色散）与 LLE/COMSOL 仿真三类证据分开标注；暗脉冲的高转换效率不能并入 single 亮 DKS 分子。",
+      "design": "输入每片实测膜厚/波导宽/刻蚀深度，用 LLE 与有限元数据计算 D_int 及色散符号，预测能否起亮孤子；与 B1 观测态做列联表（预测反常/正常 × 观测亮 DKS/暗脉冲/无梳），报一致率。负对照=正常色散预测片，预期不出亮 DKS（若出则模型或测量有问题）。另取 10–20 片正常色散器件按 pulley 耦合器思路测暗脉冲，转换效率单列，不计入 B1。",
+      "sample_size": "100 片全量仿真；暗脉冲负对照 10–20 片。",
+      "control": "正常色散片为负对照；旧配方晶圆仿真为对照基线。",
+      "measurement_protocol": "仿真脚本与几何量测版本冻结；亮/暗判定用谱形（sech² vs 平顶）加时域迹双重判据，盲态；列联表与失败归因逐片可回溯。",
+      "metrics": "预测-观测一致率、D_int 符号翻转对应厚度阈值（对照基线约 10 nm）、暗脉冲单列转换效率。",
+      "success_criterion": "NICE：预测-观测一致率>80% 且正常色散负对照无亮 DKS；不作为 Go 门槛，仅解释 B1/B3/B4。",
+      "failure_interpretation": "一致率≤80% 或负对照出现亮 DKS → 机制归因标『未覆盖』，不影响 B1 的统计判决，但阻止任何机制层面的宣称。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://arxiv.org/abs/2506.20895",
+        "https://arxiv.org/abs/2511.06909",
+        "https://arxiv.org/abs/2611.31742",
+        "https://www.nature.com/articles/s41467-025-57736-3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13383798/"
+      ]
+    }
+  ],
+  "go_no_go": {
+    "go_threshold": "C1 与 C2 同时成立（intersection-union 联合判据，必要端点全过即 Go，故联合声明无需再做多重性 α 校正）：①k≥96/100 且双侧 95% CP 下界>0.90（k=96 → 0.90074；k=95 → 0.88717 不足）；②对 0.41 基线单侧精确二项 p<0.05（k≥50）；③配对 McNemar 精确双侧 p<0.05、b>c 且 b+c≥20；④Qi 模态 bootstrap 95% CI 下界>5×10^6 且中位数>5×10^6；⑤max|ΔFSR|<100 MHz（100 片全过）。",
+    "no_go_threshold": "任一必要条件失败即 No-Go：k≤95；或 McNemar p≥0.05 / b≤c / b+c<20；或 Qi 模态 CI 下界≤5×10^6；或任一 |ΔFSR|≥100 MHz；或缺少预注册抽片清单、盲态判定记录、失败分类原始谱（证据不足按 No-Go 处理）。自 2026-11-26 起三年内未达则晶圆级 WDM 光源 Go 判 No-Go。",
+    "decision_deadline": "2029-11-26（对应 open_questions Q1 原文『若三年内达不到』）"
+  },
+  "run_order": [
+    {
+      "milestone": "M0",
+      "goal": "预注册与量具对表：冻结抽片 RNG seed、入组/剔除规则、泵功率 mW 与失谐范围、亮/暗脉冲判据、Qi 拟合脚本版本、CP/McNemar/bootstrap 分析代码；核对基线 26/64 与 0.84×10^6 的原文出处。",
+      "runs": "1 次方案冻结 + 基线器件阈值实测（确定固定泵功率）",
+      "gate": "预注册文件与代码哈希落盘；基线数字逐项对回 arXiv:2506.20895；verifier=用同一脚本重算 k=96 的 CP 下界应为 0.90074、k=95 应为 0.88717。",
+      "risk": "固定泵功率取值若按基线器件阈值挑高，会把低 Q 片系统性判失败；须在冻结前用独立校准片定标。"
+    },
+    {
+      "milestone": "M1",
+      "goal": "配对试跑与功效校准：各 10 对旧/新配方片走完整流程，估计耦合失效率、判定一致性与实际不一致对规模。",
+      "runs": "20 对（10 旧 + 10 新）",
+      "gate": "剔除率≤20%；两名盲态判定者 Cohen's kappa≥0.8；试跑不用于主检验、不据此改阈值。",
+      "risk": "kappa<0.8 说明亮/暗判据不清，须回 M0 修订判据并重跑试跑，不得带着模糊判据进 M2。"
+    },
+    {
+      "milestone": "M2",
+      "goal": "正式盲态良率测量：执行 B1 + B2，锁定 k、CP 区间、二项检验与 McNemar 结果。",
+      "runs": "入组 120、分析 100 片；100 对配对",
+      "gate": "B1 的 k≥96 且 CP 下界>0.90，并且 B2 的 McNemar p<0.05、b>c、b+c≥20；两条件同时满足才进 M3。",
+      "risk": "真值 0.90 时该门通过概率仅 0.024，若结果落在 k=90–95 属预期内的『未达标』而非实验失败，应如实记 No-Go 分支。"
+    },
+    {
+      "milestone": "M3",
+      "goal": "共端点测量：在同一 100 片上执行 B3（Qi 模态）与 B4（FSR 偏差）。",
+      "runs": "100 片 Qi 拟合 + 100 片 FSR 量测",
+      "gate": "Qi 模态 CI 下界>5×10^6 且中位数>5×10^6；max|ΔFSR|<100 MHz。",
+      "risk": "Qi 模态对 bin 宽敏感、FSR 单点代表谐振可能不代表全片；须按 B3/B4 的预注册规则处理，禁止事后换口径。"
+    },
+    {
+      "milestone": "M4",
+      "goal": "机制归因（NICE）：执行 B5，检验 D_int 符号预测与观测态一致性，暗脉冲单列。",
+      "runs": "100 片仿真 + 10–20 片暗脉冲负对照",
+      "gate": "一致率>80% 且正常色散负对照无亮 DKS；未过只标机制『未覆盖』，不改 M2/M3 的统计判决。",
+      "risk": "把暗脉冲或仿真预测当作亮 DKS 成功证据，会污染 C1；判定必须双盲且谱形+时域双判据。"
+    },
+    {
+      "milestone": "M5",
+      "goal": "按 go_no_go 的必要条件全集裁决，落盘判决报告、原始谱与分析代码。",
+      "runs": "1 次终判",
+      "gate": "五个必要条件逐一给出数值与是否通过；deadline 2029-11-26。",
+      "risk": "只报点估计不报下界、或只报良率不报 Qi/FSR，都会造成假 Go；判据表须逐行核对。"
+    }
+  ],
+  "key_risks": [
+    {
+      "risk": "单位错配：公开基线 26/64 是 reticle-field 级，Go 门是裸片级；直接把 26/64 与 k/100 做 Fisher 检验会产生误导（虽然算得 p≈1e-15，但底物不同）。",
+      "mitigation": "B1 明确分析单位=裸片；历史 field 级基线只作背景；因果比较改用同 lot 旧/新配方按 field 配对的 B2 McNemar。"
+    },
+    {
+      "risk": "耦合损耗或透镜光纤漂移被误判为『不起梳』（基线插损 2.02±0.11 dB/facet，12 h 稳定性下降约 11% 源于耦合漂移）。",
+      "mitigation": "入组时逐片记录插损并设预注册剔除阈值；剔除片留痕并计入 20% 上限；失败五类中单列『耦合』类，不与物理不起梳混算。"
+    },
+    {
+      "risk": "固定泵功率与随 Q 变化的阈值冲突：低 Qi 片可能根本达不到参量阈值，从而把 Q 问题伪装成启动问题。",
+      "mitigation": "泵功率在 M0 用独立校准片锁定并写死；B3 对同批片测 Qi，报告按 Qi 分层的不良率；不得按片调功率。"
+    },
+    {
+      "risk": "伪重复：一片上多个谐振被当成多个独立样本，夸大有效样本量。",
+      "mitigation": "所有检验的分析单位固定为裸片；片内多谐振先平均；B3 中位数与模态均按片计算。"
+    },
+    {
+      "risk": "Qi 分布模态随 bin 宽/KDE 带宽漂移，出现『换尺取有利值』。",
+      "mitigation": "M0 冻结 0.1×10^6 bin 宽与 KDE 带宽并报 bootstrap CI；模态不稳时按预注册改用中位数口径或判『未覆盖』。"
+    },
+    {
+      "risk": "热光漂移与光折射使 turnkey 结果依赖测量历史（前一次扫频方向/速度），单靠一次启动不可复现。",
+      "mitigation": "预注册固定启动序列与片间冷却时间；对抽中片做重复启动记录成功率；新旧配方交替上机消除顺序效应。"
+    },
+    {
+      "risk": "把暗脉冲/platicon 或 MI 态误记为 single 亮 DKS 成功，造成假 Go。",
+      "mitigation": "B1/B5 用谱形（sech² vs 平顶）+ 时域迹双判据，暗脉冲单列；成功片中暗脉冲占比>10% 即改判路线。"
+    },
+    {
+      "risk": "多重比较：Q1 同时含良率、Qi、FSR 三个端点，若各自挑有利 α 会放大假阳性。",
+      "mitigation": "采用 intersection-union：五个必要条件全部通过才 Go，联合声明无需 α 校正；所有次级分析（分层、机制一致率）明确标探索性。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mechanisms of turnkey soliton generation in self-injection-locked photonic-crystal ring resonators（arXiv:2611.31742）",
+      "url": "https://arxiv.org/abs/2611.31742",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Self-aligned optical microcomb emerging between octave separated lasers（arXiv:2602.05151；Nature 2026，DOI 10.1038/s41586-026-11086-2）",
+      "url": "https://arxiv.org/abs/2602.05151",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Octave-Spanning, Deterministic Single Soliton Generation in 4H-Silicon Carbide-On-Insulator Microring Resonators（Laser & Photonics Reviews）",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/lpor.202501782",
+      "date": "2026-08-01"
+    },
+    {
+      "title": "Engineered mode coupling in high-Q microresonators enables deterministic low-repetition-rate soliton microcombs（arXiv:2512.02739；ACS Photonics 2026）",
+      "url": "https://arxiv.org/abs/2512.02739",
+      "date": "2026-03-27"
+    },
+    {
+      "title": "Power-efficient ultra-broadband soliton microcombs in resonantly-coupled microresonators（Light: Science & Applications）",
+      "url": "https://www.nature.com/articles/s41377-026-02186-9",
+      "date": "2026-03-30"
+    },
+    {
+      "title": "Compact Turnkey Soliton Microcombs at Microwave Rates via Wafer-Scale Fabrication（Laser & Photonics Reviews，DOI 10.1002/lpor.202501659；预印本 arXiv:2502.10941）",
+      "url": "https://doi.org/10.1002/lpor.202501659",
+      "date": "2025-12-30"
+    },
+    {
+      "title": "Integrated soliton microcombs beyond the turnkey limit（arXiv:2511.06909）",
+      "url": "https://arxiv.org/abs/2511.06909",
+      "date": "2025-11-22"
+    },
+    {
+      "title": "300 mm Wafer-Scale SiN Platform for Broadband Soliton Microcombs Compatible with Alkali Atomic References（arXiv:2506.20895，良率门基线）",
+      "url": "https://arxiv.org/abs/2506.20895",
+      "date": "2025-06-26"
+    },
+    {
+      "title": "Implementing photonic-crystal resonator frequency combs in a photonic foundry（NIST / AIM Photonics）",
+      "url": "https://tf.nist.gov/general/pdf/3308.pdf",
+      "date": "2025-04-07"
+    },
+    {
+      "title": "Compact Turnkey Soliton Microcombs at Microwave Rates via Wafer-Scale Fabrication（arXiv:2502.10941v1，4 英寸 SiN、Q>10^7、<10 GHz turnkey）",
+      "url": "https://arxiv.org/abs/2502.10941",
+      "date": "2025-02-16"
+    },
+    {
+      "title": "Broadband Kerr soliton frequency combs reaching visible wavelengths in two different 300 mm foundry-based SiN platforms（CLEO SI 2025）",
+      "url": "https://doi.org/10.1364/cleo_si.2025.ss180_6",
+      "date": "2025-01-01"
+    },
+    {
+      "title": "Foundry manufacturing of octave-spanning microcombs（Optics Letters 49(18):5143-5146；280 器件、336 参数组扫描）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13383798/",
+      "date": "2024-09-15"
+    },
+    {
+      "title": "Superefficient microcombs at the wafer level（arXiv:2309.02280；100 mm 晶圆、98% 制造良率、平均效率>50%）",
+      "url": "https://arxiv.org/abs/2309.02280",
+      "date": "2023-09-05"
+    },
+    {
+      "title": "Hybrid soliton microcomb on Z-cut TFLN（Light: Science & Applications 14:270；无控温无反馈 12 h 自由运转）",
+      "url": "https://www.nature.com/articles/s41377-025-01906-x",
+      "date": "2025"
+    },
+    {
+      "title": "Normal-dispersion TFLN dark pulse / platicon with pulley coupler（Nature Communications 16:2389）",
+      "url": "https://www.nature.com/articles/s41467-025-57736-3",
+      "date": "2025"
+    },
+    {
+      "title": "Electrically pumped TFLN soliton microcomb with self-injection locking（Nanophotonics 14(26):4813）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12714037",
+      "date": "2025"
+    }
+  ],
+  "open_questions": [
+    "未覆盖：公开文献只给 field 级 26/64 起梳良率，未给裸片级 turnkey 起梳基线；B1 的 die 级比较只能靠同 lot 旧/新配方晶圆按 field 配对间接实现。",
+    "未覆盖：未检索到 ≥100 颗随机裸片、室温固定泵功率、turnkey 起梳成功率 >90% 的公开数据集；本实验设计即为填补该缺口，未补写任何虚构结果。",
+    "未覆盖：未检索到晶圆级 Qi 最概然 >5×10^6 或片内 FSR 偏差 <100 MHz 的公开结果；B3/B4 为首次设定该判据。",
+    "未覆盖：暗脉冲/platicon 在同一 foundry 300 mm 晶圆级的良率与转换效率分布；B5 负对照只做探索性测量，不并入 Go。",
+    "未覆盖：封装后寿命/老化（>1000 h、漂移<1%/年）与美元 BOM/TCO——属 deepfront Q4，本良率门不涉及，检索两轮后未获公开可复核数据。",
+    "口径待 M0 锁定：固定泵功率的具体 mW 值与失谐扫描范围需由基线器件阈值实测后写死（基线为 283 THz 泵、片上约 250 mW），预注册后不得按片调整。",
+    "稳健性待裁定：Qi 模态对 bin 宽/KDE 带宽敏感；若在 M1 试跑中确认不稳定，须在 M2 前预注册改用中位数口径或判『未覆盖』。"
+  ]
+}

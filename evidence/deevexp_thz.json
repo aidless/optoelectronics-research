@@ -1,0 +1,260 @@
+{
+  "direction": "太赫兹与中红外光子——室温CW QCL与系统链路的可证伪实验",
+  "generated_at": "2026-11-26",
+  "source_frontier_json": "outputs/deep-research/deepfront_thz.json",
+  "selected_bottleneck": {
+    "title": "group-IV（SiGe/Ge）THz QCL的室温CW可激射性：Grange 2019 NEGF预测至今无实验闭环",
+    "why_it_matters": "这是3-5年内最大的No-Go不确定性：若n型Ge/SiGe的L谷子带跃迁真能在300 K连续波激射，THz源可走CMOS兼容的group-IV工艺路线；若不能，则只能继续依赖III-V QCL的制冷/键合/厚有源区渐进改良，室温CW原型路线应降级。",
+    "current_baseline": "[NEGF预测，非实测] Grange等2019对n型Ge/SiGe用非平衡格林函数计算，得到THz增益对升温显著比等效GaAs/AlGaAs更鲁棒，支持最高工作温度高于室温；同期会议记录写为T_max,calc>300 K，但该文摘要未给出可核验的室温输出功率或WPE数值，不得把这些_program门槛误写成论文预测。[实测，group-IV] 2021年n型Ge/SiGe多量子阱只在3.4与4.9 THz观测到电致发光，线宽Δf/f≈0.2，尚未见激射；截至2026-11检索未见室温CW激射实验。[实测，III-V对照] GaAs基THz QCL脉冲最高261 K@4 THz，CW最高约129 K、0.3 W；2026 QCL roadmap仍把高温CW功率列为关键挑战。",
+    "baseline_url": "https://doi.org/10.1063/5.0041327"
+  },
+  "hypothesis": "H1：在应变补偿n型Ge/SiGe（或GeSn微调）量子阱中，通过L谷子带设计与低界面粗糙度，可在300 K±2 K实现连续直流偏置、≥3600 s不中断的THz激射，并在3-5 THz达到可独立复算的CW功率与墙插效率门槛；III-V QCL同口径对照组通过标定后，该结果可归因于group-IV材料体系而非测量伪影或脉冲占空比。",
+  "null_hypothesis": "H0：在相同预注册判定条件下，任何独立流片的group-IV器件在300 K±2 K均无可重复阈值、无相干THz光谱或低于功率/效率门槛；观测到的是热发光、电致发光、脉冲伪影或III-V残留信号，因此Grange室温预测在当前材料/界面质量下不成立。",
+  "claim_map": [
+    {
+      "id": "C1",
+      "claim": "group-IV Ge/SiGe THz QCL可在室温连续波条件下达到原型级功率、波长和墙插效率，而不是仅论文预测的增益鲁棒性。",
+      "minimum_convincing_evidence": "至少3片独立外延片中各有1条脊形器件同时满足：300 K±2 K、连续DC偏置≥3600 s、3-5 THz相干光谱、校准CW输出功率≥1 mW、器件WPE≥0.1%且墙插效率≥0.03%；附原始LIV、功率计校准、温度日志、光谱/外差频率证据，并由III-V标定过的同一光路的对照组复测。NEGF预测与实测分列，不以仿真增益替代实测激射。",
+      "linked_blocks": ["B1", "B2"]
+    },
+    {
+      "id": "C2",
+      "claim": "THz QCL的系统可用性必须由>100 m大气链路的端到端预算实测判定，背靠背BER和多巴增益仿真不能直接外推。",
+      "minimum_convincing_evidence": "在≥100 m真实大气路径上，实测Tx功率、天线增益、指向误差、大气衰减、Rx功率和BER；端到端预算残差≤3 dB，且在定义湿度窗口内达到FEC后BER≤3.8×10^-3。2-8 μm波导损耗用同一厚度/粗糙度的同口径benchmark给出，跨材料差值可复算。",
+      "linked_blocks": ["B3", "B4"]
+    }
+  ],
+  "experiment_blocks": [
+    {
+      "id": "B1",
+      "name": "B1 group-IV Ge/SiGe THz QCL室温CW判决实验",
+      "claim_tested": "C1：Grange 2019 NEGF室温预测能否转化为可复现实测的300 K CW激射原型。",
+      "why_exists": "该卡点决定整个group-IV THz QCL路线是否值得3-5年投入；现有证据只有NEGF预测和室温电致发光，没有CW激射、功率或效率实测。",
+      "design": "变量：材料/界面（应变补偿n-Ge/SiGe，GeSn仅作第二设计水平）、有源区界面粗糙度、脊宽/腔长、热沉热阻、DC偏置；固定：300 K±2 K环境、无制冷机/TEC、连续直流偏置。水平：3个独立外延批×每批6条器件=18条；每批至少1条达到Go门槛才算批级可重复。对照：见B2，GaAs/AlGaAs THz QCL同光路标定，另测低于阈值偏置的发光底噪。判定条件：室温=芯片基座热电偶实测300 K±2 K且无主动降温；CW=单段DC偏置连续≥3600 s、无脉冲/斩波/门控、无人工重调；波长=主模3-5 THz（60-100 μm），中心频率距设计值≤±0.2 THz，SMSR≥20 dB；输出功率=功率计校准后CW≥1 mW且3600 s内相对漂移≤20%；器件WPE=P_THz/(V·I)≥0.1%；墙插效率=P_THz/P_AC,wall≥0.03%（不含制冷，含驱动与监控）。这些数值是本实验预注册Go门槛，不是Grange论文给出的NEGF预测值。",
+      "sample_size": "3个独立外延批×6条脊形器件=18条；每批另留2条做失效剖片；所有器件记录完整LIV/光谱/温度轨迹。",
+      "control": "B2的GaAs/AlGaAs QCL用作正对照（已知129 K CW、低温高功率）和功率/光谱通路标定；低于阈值偏置的同芯片用作自发辐射负对照；无源片用于排除热辐射背景。",
+      "measurement_protocol": "先用NIST可溯源或交叉标定的THz功率计/量热计在3-5 THz标定光路损耗；以4线制记录V/I与基座、芯片近区温度；连续记录≥3600 s LIV和功率；用FTIR/外差混频确认主模与SMSR；每10 min记录一次AC墙插功率与DC端子功率并计算两种效率；失败器件做SEM/TEM界面粗糙度与组分剖片。",
+      "metrics": "CW激射器件数/批、T_chip(K)、连续时长(s)、中心频率(THz)、SMSR(dB)、P_CW(mW)、J_th(kA/cm²)、器件WPE(%)、墙插效率(%)、功率漂移(%)，全部附原始时间序列。",
+      "success_criterion": "Go：3个独立批各有≥1条器件同时满足300 K±2 K、DC连续≥3600 s、3-5 THz主模、P_CW≥1 mW、器件WPE≥0.1%、墙插效率≥0.03%，且B2对照通过标定。",
+      "failure_interpretation": "若仅见宽带电致发光或无阈值LIV，H0成立，NEGF室温预测在该外延/界面条件下被证伪；若功率/效率低于门槛但存在激射，判为弱Go（仅支持室温激射，不支持原型门槛），并区分界面粗糙度、层厚误差、热阻三类原因；若B2未通过，本轮结果无效，先修测量链。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/1811.12879",
+        "https://doi.org/10.1063/1.5082172",
+        "https://doi.org/10.1063/5.0041327",
+        "https://pubs.aip.org/aip/jap/article/138/23/235703/3374835/Room-temperature-operation-of-Ge-SixGe1-x-ySny",
+        "https://arxiv.org/abs/2602.17042"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "B2 III-V QCL同口径热/功率对照与测量链门",
+      "claim_tested": "C1的对照条件：同一功率计、光谱仪、温控与效率算法能否复现III-V QCL已公开CW基线。",
+      "why_exists": "没有经过已知基线校准的III-V对照，group-IV的微弱信号无法与热发光、脉冲伪影或功率计偏差区分；同时为B1的WPE定义提供独立校验。",
+      "design": "变量：器件体系（GaAs/AlGaAs THz QCL vs Ge/SiGe）、热沉温度（5-140 K对III-V，300 K对group-IV）、偏置模式（DC vs 100 ns/5 kHz脉冲），固定探测几何与功率计校准。水平：III-V 3条器件，在5 K测最大功率、在Tmax附近测CW截止、在300 K测无激射背景；另用商用量热计做二次标定。判定：若III-V在低温CW附近复现Tmax≈129 K且低温/脉冲功率或光谱与公开基线同量级（允许±20%器件差异），光路与效率算法通过；否则判为测量链门失败。",
+      "sample_size": "III-V QCL 3条；每条至少3个温度点、每点3次CW LIV重复；功率计交叉标定≥5个功率点。",
+      "control": "器件偏置低于阈值时关闭THz信号、关闭光路时测环境热背景；B1在同样软件与功率计算法下盲测。",
+      "measurement_protocol": "与B1共用4线V/I、功率计、FTIR/外差与温度记录脚本；III-V低温测试用液氦/闭循环制冷器，group-IV 300 K测试不使用制冷；将III-V在129 K附近的数据作为系统上限参照而非group-IV Go门槛。",
+      "metrics": "Tmax_CW(K)、P_CW(W)、J_th(kA/cm²)、WPE(%)、功率计交叉偏差(%)、光谱中心(THz)、阴性对照背景(mW)。",
+      "success_criterion": "Go：III-V在5-140 K复现已公开CW温度上限量级（约129 K）及0.3 W量级输出能力，功率计两路读数偏差≤10%，阴性对照低于B1门槛的1/10。",
+      "failure_interpretation": "若III-V基线无法复现，先判测量链/热沉/光谱识别问题，B1的阴性结果不得解释为group-IV材料失败；若III-V通过而B1未过，则支持H0。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.frontiersin.org/journals/advanced-optical-technologies/articles/10.3389/aot.2025.1431573/full",
+        "https://www.nature.com/articles/s42005-025-02471-w",
+        "https://arxiv.org/abs/2602.17042",
+        "https://royalsocietypublishing.org/rsta/article/383/2296/20230378/234759/Terahertz-frequency-electronics-and-photonics"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "B3 2-8 μm波导损耗同口径benchmark",
+      "claim_tested": "C2的被动部分：SiN/AlN/离子注入硅在同一几何和粗糙度口径下，2-8 μm损耗下限是否可比较且能否支撑片上中红外链路。",
+      "why_exists": "deepfront_thz.json明确指出SiN/AlN/离子注入硅在2-8 μm缺统一厚度/粗糙度实测；不同论文的膜厚、包层与表面粗糙度不同，数字不可直接相减。",
+      "design": "变量：芯层材料（化学计量SiN、溅射/退火AlN、离子注入硅、悬浮硅参考），波长（2、3、5、8 μm）；固定：芯厚1.50±0.05 μm、波导宽3.0±0.1 μm、侧壁角≥80°、RMS粗糙度0.8±0.2 nm、同批光刻/刻蚀/清洗工艺、同一空气/低吸收包层方案；N-H/O-H退火只作为二级处理水平，不混入基准组。方法：截断法测5个长度（1、2、4、8、16 mm），线性拟合α(dB/cm)并记录不确定度；8 μm使用量子级联激光/FTIR光源，2-5 μm用可调中红外光源。Go门槛：2-5 μm α≤2 dB/cm、8 μm α≤5 dB/cm，同材料批间CV≤15%，且2.7-3.4 μm N-H/O-H吸收峰额外损耗≤3 dB/cm。",
+      "sample_size": "4材料×3晶圆×5长度×4波长=240条有效测量；每波长另留2条重复片用于粗糙度复测。",
+      "control": "同版图悬浮硅波导作几何/工艺参考；同一晶圆上的直波导与环形谐振器两种方法交叉验证；Soref 2006（旧源，2006年）仅用于交代历史材料边界，不参与同口径数值拟合。",
+      "measurement_protocol": "先用AFM测表面/侧壁RMS，用椭偏测n与厚度，再用截断法拟合并报告95%置信区间；对同一芯片按2→3→5→8 μm顺序测量，避免热历史差异；原始透射谱与长度列表随结果落盘。",
+      "metrics": "α(λ) dB/cm、RMS(nm)、膜厚(nm)、n(λ)、拟合R²、批间CV(%)、N-H/O-H峰额外损耗(dB/cm)。",
+      "success_criterion": "Go：至少2种材料在2-5 μm满足α≤2 dB/cm且在8 μm满足α≤5 dB/cm；所有材料给出可复算的α(λ)与不确定度，即使某一材料未达标也算完成benchmark。",
+      "failure_interpretation": "若所有平台在8 μm均>5 dB/cm，判为中红外片上链路NICE级受挫，主卡点不受影响；若拟合R²<0.9或粗糙度失控，判为工艺门失败而非材料本征损耗。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://doi.org/10.1088/1464-4258/8/10/004",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11501867/",
+        "https://doi.org/10.1364/ome.554957",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12654329/",
+        "https://www.nature.com/articles/s41467-025-65293-y"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "B4 >100 m大气窗口THz链路预算实测",
+      "claim_tested": "C2：真实大气路径、跟瞄、天线增益与接收机噪声下，链路预算能否闭合，背靠背BER是否不可直接外推。",
+      "why_exists": "公开高指标常在0.5 m或波导背靠背完成；2026年2.2 km@335 GHz结果用的是4 W行波管放大器，不能当作低功率QCL的链路预算证据。",
+      "design": "变量：链路距离（背靠背、100 m、250 m、1000 m）、载波（335 GHz大气窗口为基准，2.4 THz QCL为后期替换臂）、跟瞄模式（手动三轴 vs闭环）、湿度（40%±10% RH为基准，另测高湿退化）；固定：同一Tx/Rx天线、同一调制格式、同一FEC与DSP。先用已标定的335 GHz光子辅助+TWTA链路建立系统上限，再在B1通过后把同光学口径的QCL替换进发射端，不混用两套功率归一化。判定：实测发射功率、Tx/Rx增益、路径损耗、Rx功率与BER；预算残差=|实测Rx功率−模型预测|≤3 dB；100 m处净速率≥1 Gbit/s且7% HD-FEC后BER≤3.8×10^-3；跟瞄锁定时间≥95%、RMS误差≤0.2×HPBW。背靠背BER仅作为接收机噪声底，不作为>100 m可行的证据。",
+      "sample_size": "4个距离点×3个时段×2种跟瞄模式；每个配置≥10^9 bits或连续≥10 min，记录温湿度与风速。",
+      "control": "0.5 m背靠背链路、同功率衰减器注入的接收机标定、关闭大气路径的短接基线；1000 m实验用2026年公开2.2 km结果为外部量级参照，不作为本系统Go值。",
+      "measurement_protocol": "用WR-2.8量热功率计测Tx端口功率，矢量网络分析仪/增益 horn 标定天线增益，气象站记录ITU-R P.676所需温湿压；逐项列出EIRP、自由空间损耗、大气吸收、指向损耗、接收增益、电缆与混频器损耗；Rx功率与BER同步记录，模型残差用同一数据复算。",
+      "metrics": "距离(m)、P_Tx(dBm)、G_Tx/G_Rx(dBi)、大气损耗(dB)、指向损耗(dB)、P_Rx(dBm)、净速率(Gbit/s)、BER、FEC后误码、预算残差(dB)、跟瞄占空比(%)。",
+      "success_criterion": "Go：100 m链路在40%±10% RH、闭环跟瞄下达到净≥1 Gbit/s且FEC后BER≤3.8×10^-3，预算残差≤3 dB，且背靠背结果明确标注为仅噪声底；若QCL替换臂同样通过，则支持C2。",
+      "failure_interpretation": "若预算残差>3 dB，先查天线增益、湿度和指向损耗，禁止用背靠背BER补洞；若参考TWTA链路通过而QCL臂失败，判为源功率/调制瓶颈，不判大气窗口失败。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41377-026-02321-6",
+        "https://www.nature.com/articles/s42005-025-02471-w",
+        "https://doi.org/10.1038/s41377-026-02321-6",
+        "https://www.sciengine.com/doi/10.1007/s11431-026-3418-5"
+      ]
+    }
+  ],
+  "go_no_go": {
+    "go_threshold": "2029-11-26初判Go：B2测量链通过；B1三批各有≥1条group-IV器件在300 K±2 K以DC连续≥3600 s激射，主模3-5 THz、P_CW≥1 mW、器件WPE≥0.1%、墙插效率≥0.03%；B4在100 m实测达到净≥1 Gbit/s、FEC后BER≤3.8×10^-3且预算残差≤3 dB。NICE级B3给出可复算的2-8 μm α(λ)全表。",
+    "no_go_threshold": "到2029-11-26，若B2通过而B1三批均无任何可重复室温CW激射，或最佳器件P_CW<0.1 mW、器件WPE<0.01%、墙插效率<0.003%，判group-IV室温CW原型No-Go，停止以室温CW为目标的额外外延迭代；若仅功率不足但有激射，判弱Go并转做低功率本振/短距链路，不进入高功率原型。",
+    "decision_deadline": "2029-11-26初判（3年）；2031-11-26终判（5年，复核跨批可重复性）"
+  },
+  "run_order": [
+    {
+      "milestone": "M0",
+      "goal": "锁门槛与测量链：冻结B1/B2/B4的功率、效率、CW时长和BER判定，完成功率计交叉标定。",
+      "runs": "B2的III-V 3条器件与阴性对照；B3先跑1片工艺试片。",
+      "gate": "III-V复现约129 K CW量级、功率计两路偏差≤10%，否则停。",
+      "risk": "功率计在THz弱信号段非线性；用双量热计与衰减器梯度标定。"
+    },
+    {
+      "milestone": "M1",
+      "goal": "判定NEGF材料假设是否至少有室温电泵浦增益迹象。",
+      "runs": "B1第一批6条+厚/薄有源区对照；低温LIV和300 K光致/电致发光光谱。",
+      "gate": "300 K出现可重复阈值拐点与窄化谱；否则先剖片查粗糙度/层厚，不急于流第二片。",
+      "risk": "界面粗糙度和应变松弛把L谷设计优势吃掉。"
+    },
+    {
+      "milestone": "M2",
+      "goal": "跨批验证与效率达标。",
+      "runs": "B1第二、第三批各6条；完整3600 s DC漂移、WPE/墙插效率记录。",
+      "gate": "每批至少1条同时过功率/效率/时长门槛；否则按no_go_threshold分流。",
+      "risk": "自热导致光谱漂移或场域畸变；用热阻建模和脉冲- CW对照区分。"
+    },
+    {
+      "milestone": "M3",
+      "goal": "系统链路预算闭合。",
+      "runs": "B4参考TWTA链路跑100/250/1000 m与跟瞄模式对照；B3同步完成240点benchmark。",
+      "gate": "100 m预算残差≤3 dB且FEC后BER达标。",
+      "risk": "湿度、湍流和指向误差让短距结果失真；分时段记录气象。"
+    },
+    {
+      "milestone": "M4",
+      "goal": "QCL替换臂终判与Go/No-Go归档。",
+      "runs": "把B1合格器件接入B4同一链路；复核全部原始LIV、光谱、功率、BER与预算表。",
+      "gate": "B1+B2+B4同时通过判Go；否则按失败解释归档并用2029/2031期限裁决。",
+      "risk": "把背靠背BER或仿真NEGF增益误当系统实测；所有宣称按预测/实测标签分离。"
+    }
+  ],
+  "key_risks": [
+    {
+      "risk": "Grange 2019为NEGF计算而非功率/WPE预测，室温增益鲁棒性不等于电泵浦激射。",
+      "mitigation": "B1只引用其室温预测作为待证假设，功率/WPE门槛预先注册为实验Gate，报告始终标注[NEGF预测]/[实测]。"
+    },
+    {
+      "risk": "Ge/SiGe界面粗糙度与应变松弛导致非辐射散射，抵消弱光学声子散射优势。",
+      "mitigation": "三批外延+AFM/TEM/SMSR剖片；把粗糙度作为B1失败归因的必测变量。"
+    },
+    {
+      "risk": "微瓦级弱信号被热发光、脉冲占空比或功率计零点漂移冒充。",
+      "mitigation": "B2阈值下偏置阴性对照、连续DC时长日志、外差频率确认、双功率计交叉标定。"
+    },
+    {
+      "risk": "系统级>100 m结果被背靠背BER或TWTA 4 W功率掩盖。",
+      "mitigation": "B4逐项预算残差≤3 dB；背靠背仅作噪声底，TWTA与QCL功率分别归一化。"
+    },
+    {
+      "risk": "2-8 μm波导数据跨论文口径不一，无法支撑同口径结论。",
+      "mitigation": "B3统一厚度、粗糙度、长度阶梯与拟合方法，未覆盖材料直接标未达标而非外推。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Grange et al., Room temperature operation of n-type Ge/SiGe terahertz QCLs predicted by NEGF（NEGF预测，非实测）",
+      "url": "https://doi.org/10.1063/1.5082172",
+      "date": "2019-03-20"
+    },
+    {
+      "title": "arXiv预印本1811.12879，Grange等Ge/SiGe NEGF室温预测摘要",
+      "url": "https://arxiv.org/abs/1811.12879",
+      "date": "2018-11-30"
+    },
+    {
+      "title": "THz intersubband electroluminescence from n-type Ge/SiGe quantum cascade structures（3.4/4.9 THz电致发光实测）",
+      "url": "https://doi.org/10.1063/5.0041327",
+      "date": "2021-03-08"
+    },
+    {
+      "title": "Study of thick active region in a terahertz quantum-cascade laser（III-V厚有源区/热管理基线）",
+      "url": "https://www.frontiersin.org/journals/advanced-optical-technologies/articles/10.3389/aot.2025.1431573/full",
+      "date": "2025-07-22"
+    },
+    {
+      "title": "Terahertz frequency electronics and photonics: materials and devices（工作温度瓶颈综述）",
+      "url": "https://royalsocietypublishing.org/rsta/article/383/2296/20230378/234759/Terahertz-frequency-electronics-and-photonics",
+      "date": "2025-05-08"
+    },
+    {
+      "title": "Room temperature operation of Ge/SixGe1−x−ySny THz QCLs predicted using extended combined resonant tunneling and rate equation model（2025预测）",
+      "url": "https://pubs.aip.org/aip/jap/article/138/23/235703/3374835/Room-temperature-operation-of-Ge-SixGe1-x-ySny",
+      "date": "2025-12-15"
+    },
+    {
+      "title": "Quantum cascade laser roadmap（2026年路线图，Tmax与高湿功率挑战）",
+      "url": "https://arxiv.org/abs/2602.17042",
+      "date": "2026-02-19"
+    },
+    {
+      "title": "Free-space optical communications at 4 Gbit/s data rate with a terahertz laser（0.5 m、2.4 THz QCL、19 K实测）",
+      "url": "https://www.nature.com/articles/s42005-025-02471-w",
+      "date": "2026-02-04"
+    },
+    {
+      "title": "Surpassing kilometer-scale THz wireless communication beyond 300 GHz（335 GHz、2.2 km、3.82 W TWTA实测）",
+      "url": "https://www.nature.com/articles/s41377-026-02321-6",
+      "date": "2026-05-09"
+    },
+    {
+      "title": "Towards a low-loss aluminum nitride on insulator (AlNOI) platform for integrated photonics",
+      "url": "https://doi.org/10.1364/ome.554957",
+      "date": "2025-03-06"
+    },
+    {
+      "title": "Fabrication Process Development for Optical Channel Waveguides in Sputtered Aluminum Nitride（AlN 4.4 dB/cm@1510 nm实测）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12654329/",
+      "date": "2025-11-06"
+    },
+    {
+      "title": "Ultra-wideband integrated photonic devices on silicon platform: from visible to mid-IR（SOI/SiN/AlN损耗口径综述）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11501867/",
+      "date": "2023-01-18"
+    },
+    {
+      "title": "Soref，Silicon waveguided long-wave infrared（旧源，2006年，历史材料边界）",
+      "url": "https://doi.org/10.1088/1464-4258/8/10/004",
+      "date": "2006"
+    },
+    {
+      "title": "THz generation and propagation on thin-film lithium niobate（TFLN片上THz损耗/效率参照）",
+      "url": "https://www.nature.com/articles/s41467-025-65293-y",
+      "date": "2025"
+    },
+    {
+      "title": "Long-Distance Photonics-Assisted THz Wireless Transmission over 2.2 km at 300 GHz（外部距离量级参照）",
+      "url": "https://www.sciengine.com/doi/10.1007/s11431-026-3418-5",
+      "date": "2026-06-17"
+    }
+  ],
+  "open_questions": [
+    "未覆盖：Grange 2019可核验摘要只给「室温可工作/增益温度鲁棒」定性预测与会议记录的T_max,calc>300 K，未拿到逐图可复算数值形式的增益、J_th、功率或WPE预测；本文件不补写这些数值。",
+    "未覆盖：截至2026-11-26检索未见group-IV（SiGe/Ge）THz QCL室温CW激射或原型报告；现有直接实验证据止于3.4/4.9 THz电致发光，不能当作激射。",
+    "未覆盖：2-8 μm内SiN/AlN/离子注入硅在同一厚度、同一粗糙度、同一长度阶梯下的损耗benchmark未找到；B3的数值门槛为预注册Go值而非文献实测汇总。",
+    "未覆盖：2.2 km THz链路论文的补充材料S2.2完整逐项预算表未在本轮全文展开，主文可核值为3.82 W/约52 dB/27.84 Gbit/s净速率/2.2 km/TWTA总效率约3%；跟瞄与天线增益项需按B4自测。",
+    "未覆盖：GeSn 2025室温预测论文正文因出版页验证页限制未取到完整模型参数；仅引用可检索摘要中的「group-IV + 弱极性光学声子散射」方向，不把其预测数并入B1门槛。",
+    "Soref 2006为旧源（2006年），仅用于历史边界说明；其数字未与2025-2026同口径实测混用。"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "direction": "集成量子光子实验压力测试",
+  "generated_at": "2026-11-26",
+  "source_experiment_json": "outputs/deep-research/deevexp_quantum.json",
+  "audit_summary": {
+    "total_blocks": 5,
+    "keep": 1,
+    "revise": 4,
+    "drop": 0,
+    "main_defect": "同尺夹具的可行性未定义：四类源波长/重复频率不同却固定同一滤波通带、同一 SNSPD、同一归一口径；B4 用 51%/(92%×93%) 恒等式推算残差再声称闭合到 51%，属循环论证；B2 的 post-selected 口径来自 headline 本身又回头与 headline 核对，存在为匹配结果而选口径的循环风险。",
+    "confidence": "中"
+  },
+  "block_audits": [
+    {
+      "id": "B1",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "口径",
+          "problem": "夹具写死「同一 1550 nm 波段、同一 3 级 UMZI 通带、同一 1 m SMF-28」，但四源工作波长不同（QD 电信 O 波段见 arXiv 2510.09251；Si3N4 SPDC 为 780 nm 泵浦体系见 Nature 2025-03-19；LN χ2 见 arXiv 2506.23625）。同一通带/同一光纤无法同时适配全部四源，夹具损耗差会被读成源差异，与 key_risks 第 2 条自相矛盾。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B1.design 第③⑤项 + B1.urls；未取得各源实际中心波长的一手确认，标未覆盖，需 M0 冻结夹具前补齐"
+        },
+        {
+          "type": "阈值不可达",
+          "problem": "Go 要求「至少一个源同时满足 光纤后效率≥30% ∧ raw HOM≥90% ∧ ≥10^5 events/s ∧ 1h 漂移≤5%」。已知 QD O 波段样机 raw HOM=83.8±0.1% < 90%，Si3N4 SPDC 探测器端 80.2 kHz < 10^5 events/s；单一源同时过四维阈值的物理先例不存在，阈值组合可能整体不可达。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json selected_bottleneck.current_baseline + B1.success_criterion；80.2 kHz < 100 kHz 直接可判"
+        },
+        {
+          "type": "样本量",
+          "problem": "36 组每组 ≥10^6 符合的统计误差约 1/sqrt(10^6)=0.1% 足以分辨 5 个百分点；但「排序反转超过合并不确定度」未定义合并不确定度的公式（系统误差+装拆重复性如何合成未写死），判据不可机械执行。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B1.sample_size + C1.minimum_convincing_evidence；公式缺失"
+        }
+      ],
+      "recalculation": "QD O 波段：3.9 MHz / 7.6 MHz = 51.3%（入纤→探测器端），扣 93% 探测效率约 55%，>30% 单维可达；但 raw HOM 83.8% < 90%，四维同时达标在已知源上不成立。SPDC：795 kHz × 10^(-9.8/10) = 83.2 kHz，与报告 80.2 kHz 差约 3.6%，可复算一致，但该量级 < 10^5 events/s 无法过 B1 事件率阈值。",
+      "required_fix": "M0 前写死每源中心波长对应的滤波/光纤适配方案（或声明逐源换通带=换口径，放弃跨源同尺）；把四维联合 Go 改为逐维 Go+至少一维反转，并给出合并不确定度的显式公式。",
+      "residual_risk": "即使改判据，跨波长夹具仍可能引入不可分辨的耦合差；需参考源对表 ≤3 个百分点才放行。"
+    },
+    {
+      "id": "B2",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "循环论证",
+          "problem": "post-selected 口径被定义为「按各源 headline 论文所用的后选择/背景扣除/去相位修正流程重算」，再把 ΔHOM 与 headline 报告的口径差做一致性核对。若口径由 headline 反推、又用 headline 当验证锚点，则「ΔHOM 解释 headline 差距 ≥50%」可通过调口径参数人为满足，非独立证据。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B2.design + B2.measurement_protocol ④ + B2.success_criterion"
+        },
+        {
+          "type": "混杂",
+          "problem": "两套后处理共用同一原始数据是对的，但「只切换后处理开关」成立的前提是开关内容在看到结果前冻结；正文未要求预注册各源后选择参数与阈值，存在事后调参空间。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B2.control；仅写「注入已知相干数据验证两分支可复现」，未写口径参数冻结"
+        }
+      ],
+      "recalculation": "headline 口径差可复算示例：QD 不可区分性 headline 0.9856(13) 与 O 波段 raw HOM 83.8±0.1% 相差约 14.8 个百分点；B2 的 ΔHOM≥5 个百分点门槛仅解释其中约 34%，不足 C2 要求的 ≥50%，需至少 ΔHOM≥7.4 个百分点才能覆盖 QD 这一个案例。数字来自本 JSON 内部 headline 栏，未独立核验原文。",
+      "required_fix": "M0 冻结每源 post-selected 算法与全部参数（含背景扣除/去相位修正方程），冻结后再解盲 B1 数据；ΔHOM 门槛按每源 headline 与 raw 的实际差距逐个预注册，不用统一 5 个百分点。",
+      "residual_risk": "即使冻结，post-selected 与 headline 口径仍可能不完全同构，C2 只能给条件支持。"
+    },
+    {
+      "id": "B3",
+      "verdict": "保留",
+      "severity": "minor",
+      "issues": [
+        {
+          "type": "其它",
+          "problem": "24 h 只对通过 1 h 门的源做，样本量声明「每源 ≥3 次重复」与 24 h 长跑的重复次数未对齐；Allan 偏差三档时间与漂移率拟合的判读阈值只在 success_criterion 给出一组，24 h 与 1 h 的判据未分列。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B3.sample_size + B3.success_criterion"
+        }
+      ],
+      "recalculation": "1 h 序列切 1 分钟窗 = 60 个窗；24 h = 1440 个窗，漂移率拟合自由度充足，统计上可支撑 5 个百分点/小时的判读。",
+      "required_fix": "把 1 h 与 24 h 的 Go 阈值分列，注明各档重复次数与参考源每 6 h 回测的判定方式。",
+      "residual_risk": "环境突变与源退化（QD 闪烁、SPDC 电荷光栅）可能使 24 h 数据不可用，失败应归档为该源稳定性 No-Go 而非弃整个块。"
+    },
+    {
+      "id": "B4",
+      "verdict": "修改",
+      "severity": "critical",
+      "issues": [
+        {
+          "type": "循环论证",
+          "problem": "设计用 51%/(92%×93%) 的残差作为线路效率，再用四段相乘闭合到 51%。残差由恒等式定义，则闭合在代数上必然成立（除非另加独立测量），「闭合差 ≤2 个百分点」不构成对归因的检验，反而掩盖未建模损耗。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B4.design 第③项 + B4.success_criterion"
+        },
+        {
+          "type": "数据不可得",
+          "problem": "Jiuzhang 4.0 原始验证统计/代码不足以独立复现完整统计，原文是否公开四组分分解未确认；本 JSON 自身的 open_questions 第 2 条已承认该缺口。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json open_questions 第 2 条 + B4.failure_interpretation"
+        }
+      ],
+      "recalculation": "51%/(0.92×0.93) = 51%/85.56% = 59.6%（推算线路残差，未计滤波 0.998^3）；若把 3 级 UMZI 0.998^3=0.9940 纳入，残差 = 51%/(0.92×0.9940×0.93)=60.0%。两个「推算残差」写法给出不同值（59.6% vs 60.0%），证明该列非唯一，不能当实测。",
+      "required_fix": "把 B4 从 MUST 证据降为 NICE-TO-HAVE 的三列并列（原文报告/本次实测/推算残差），且明确「推算残差不参与闭合判定」；闭合判据只用逐段实测值相乘，原文数字只作外部锚点，残差仅作差额展示。",
+      "residual_risk": "若逐段实测不可独立复现，B4 应整体标「未覆盖：完整验证统计不可独立复现」，不得用恒等式结果充当归因结论。"
+    },
+    {
+      "id": "B5",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "阈值不可达",
+          "problem": "Go 要求跨源 raw HOM ≥90%，但已知 QD-LN 20 源系统双光子可见度仅 0.73，且 B1 中 QD O 波段单源自干涉 raw HOM 也只有 83.8%；跨源可见度通常不超过单源上界，90% 门槛缺乏物理先例。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B5.why_exists（0.73）+ B1 基线（83.8%）+ B5.success_criterion"
+        },
+        {
+          "type": "口径",
+          "problem": "「取 B1 中光纤后效率与 raw HOM 最优的 QD 与 SFWM 各一」是按结果选样本，跨源 HOM 是最优样本上的读数，不能代表一般 QD×SFWM 组合；选样规则须预注册。",
+          "evidence": "outputs/deep-research/deevexp_quantum.json B5.design 第 1 句"
+        }
+      ],
+      "recalculation": "raw 可见度=(C_max−C_min)/C_max；每延时点 ≥10^4 符合 → 统计误差约 1%，不足以区分 90% 与 83.8%（差 6.2 个百分点），统计上可分但需系统误差同步控制；上界推论：跨源可见度 ≤ min(两单源可见度)，已知上界 83.8% < 90%，阈值与已知数据冲突。",
+      "required_fix": "把 Go 阈值改为「跨源 raw HOM ≥ 单源自干涉上界的 90% 且 1 h 漂移 ≤5 个百分点」，绝对阈值按 B1 实测上界事后冻结；选样规则在解盲前写死。",
+      "residual_risk": "失配（波长/偏振/时间窗）与退相干在同表中分离，否则 B5 失败无法归因。"
+    }
+  ],
+  "threshold_checks": [
+    {
+      "metric": "SPDC 片上→探测器端对率一致性",
+      "formula": "795 kHz × 10^(-9.8/10)",
+      "computed": "83.2 kHz，与报告 80.2 kHz 差约 3.6%，一致",
+      "verdict": "可达",
+      "source_url": "https://www.nature.com/articles/s41586-025-08662-3"
+    },
+    {
+      "metric": "QD O 波段入纤→探测器端效率",
+      "formula": "3.9 MHz / 7.6 MHz",
+      "computed": "51.3%，扣 93% 探测效率约 55% > 30% 单维阈值",
+      "verdict": "可达",
+      "source_url": "https://arxiv.org/abs/2510.09251"
+    },
+    {
+      "metric": "B1 raw HOM ≥90%（已知源）",
+      "formula": "headline raw HOM 对照阈值",
+      "computed": "QD O 波段 raw HOM 83.8% < 90%",
+      "verdict": "不可达",
+      "source_url": "https://arxiv.org/abs/2510.09251"
+    },
+    {
+      "metric": "B1 每秒可用事件 ≥10^5 events/s（SPDC）",
+      "formula": "探测器端 80.2 kHz 与 10^5 比较",
+      "computed": "80.2 kHz < 100 kHz，差约 20%",
+      "verdict": "不可达",
+      "source_url": "https://www.nature.com/articles/s41586-025-08662-3"
+    },
+    {
+      "metric": "B4 线路效率推算残差唯一性",
+      "formula": "51%/(0.92×0.93) vs 51%/(0.92×0.998^3×0.93)",
+      "computed": "59.6% vs 60.0%，同叫「残差」给出不同值，不可当实测",
+      "verdict": "不可达",
+      "source_url": "https://www.nature.com/articles/s41586-026-10523-6"
+    },
+    {
+      "metric": "B2 ΔHOM 门槛对本例的解释力",
+      "formula": "0.9856 − 0.838 ≈ 0.148；5 pp / 14.8 pp",
+      "computed": "34% < 50%，需 ΔHOM ≥7.4 pp 才满足 C2",
+      "verdict": "不可达",
+      "source_url": "https://www.nature.com/articles/s41566-025-01639-8"
+    },
+    {
+      "metric": "B5 跨源 raw HOM ≥90% 相对已知上界",
+      "formula": "上界推论：跨源可见度 ≤ min(单源上界)",
+      "computed": "已知 QD-LN 0.73、QD raw 83.8%，均 < 90%",
+      "verdict": "不可达",
+      "source_url": "https://www.nature.com/articles/s41563-025-02398-1"
+    },
+    {
+      "metric": "合并不确定度公式与滤波通带适配",
+      "formula": "无（实验 JSON 未给出公式/波长适配表）",
+      "computed": "未覆盖",
+      "verdict": "待M0冻结",
+      "source_url": "outputs/deep-research/deevexp_quantum.json B1.design + C1.minimum_convincing_evidence"
+    }
+  ],
+  "minimal_pilot": {
+    "hypothesis": "C2 的可证伪核心：同一批原始符合数据按 raw 与 post-selected 两套口径重算，差值 ΔHOM 能否解释 headline 与同尺 raw 的差距；先不做四源全矩阵。",
+    "runs": "M0 夹具对表（参考源 + 已知衰减，1 轮）＋ 单一源对（QD × SFWM）在 1 个泵浦功率点的 raw/post 双口径 HOM，各 1 轮；阳性对照=已知 g2(0) 参考源，阴性对照=同一源重复装拆 3 次，注入已知相干数据验证两分支门可失败。",
+    "sample_size": "2 源 × 1 功率点 × 5 延时点 × 每点 ≥10^4 符合 × 3 次重复；滤波/光纤逐段透射每段 ≥10^6 计数；冻结口径参数后再解盲。",
+    "decisive_metric": "ΔHOM（post-selected − raw，百分点）及其对 headline 与 raw 差距的解释比例；同时记录跨源 raw HOM 相对单源自干涉上界的比值。",
+    "go_threshold": "至少 1 个源 ΔHOM ≥7.4 个百分点且解释该源 headline−raw 差距 ≥50%；参考源复现偏差 ≤3 个百分点；注入错误必红。",
+    "no_go_threshold": "ΔHOM ≈0（两口径一致）或口径参数在解盲前无法冻结，或跨源 raw HOM < 单源上界的 80%；则 C2 否，差距归因回到源本身/夹具，不铺开四源全矩阵。",
+    "prerequisites": [
+      "M0 前冻结各源中心波长对应的滤波通带与光纤适配方案，或声明无法同尺并降级为分口径对照",
+      "预注册每源 post-selected 算法全部参数（背景扣除/去相位修正方程），冻结后解盲",
+      "B4 推算残差列与实测列物理分离，残差不参与闭合判定",
+      "定义合并不确定度公式（系统误差与装拆重复性如何合成）"
+    ],
+    "estimated_effort": "亚分钟量级数据重算 + 单次光学台架装调（小时级）；不新增长周期 24 h 长跑与四源 36 组全矩阵，属编排/复算类，不虚构美元成本。",
+    "stop_rule": "若 M0 参考源对表偏差 >3 个百分点、或口径参数在解盲前无法冻结、或注入错误未使门变红，立刻停止 pilot，先修夹具/门；若 ΔHOM≈0 则判 C2 否并停止后续四源铺开。"
+  }
+}

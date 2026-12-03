@@ -1,0 +1,78 @@
+{
+  "direction": "集成量子光子学",
+  "generated_at": "2026-12-01",
+  "slug": "quantum",
+  "source_experiment_json": "deevexp_quantum.json",
+  "source_audit_json": "audit_quantum.json",
+  "research_question": "四种单光子源（QD/LN/SFWM/SPDC）在统一探测/滤波/线路口径下，raw 与 post-selected HOM 可见度差 ΔHOM 能否解释 headline 与同尺 raw 的差距？",
+  "platform": "OSF Preregistration（验证性；结果盲写 + 口径预冻结）",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "按 raw 与 post-selected 两套口径重算同一批原始数据，≥1 源 ΔHOM≥7.4 pp 且解释该源 headline−raw 差距≥50%；四源在四维上无单一占优者。",
+      "direction": "口径差异显著且排序会变",
+      "rationale": "审计发现51%/(92%×93%)是残差循环；需定量拆出口径贡献。"
+    },
+    {
+      "id": "H0",
+      "statement": "ΔHOM≈0（两口径一致）、口径参数解盲前无法冻结、或跨源 raw HOM 相对单源自干涉上界比例异常低。",
+      "direction": "口径不影响结论",
+      "rationale": "若两口径一致则 headline 可直接比较，C1 被拒绝。"
+    }
+  ],
+  "design": {
+    "type": "单源对双口径 raw/post + M0 夹具对表 + 阴/阳性对照",
+    "iv": "源类型（QD×SFWM）、口径（raw/post-selected）、延时",
+    "dv": "HOM 可见度、ΔHOM、符合计数率、g2(0)",
+    "controls": "固定探测/滤波/线路/温控/重频归一化；同 SNSPD 与同通带",
+    "blinding": "口径参数在解盲前冻结；注入已知相干数据验证两分支门可失败",
+    "randomization": "延时点顺序预冻；装拆重复3次"
+  },
+  "sampling": {
+    "target_n": "2源×1功率点×5延时×≥10^4 符合×3次；每段滤波/光纤透射≥10^6计数",
+    "power_analysis": "ΔHOM 主端点以配对比例检验；7.4 pp 为审计推算的最小可分辨差，n 由每点1e4符合保证统计误差<1 pp",
+    "stopping_rule": "口径未冻结不得解盲；ΔHOM≈0 或无法冻结即停全矩阵",
+    "exclusion_criteria": "预定义：g2(0)参考源复现偏差>3 pp、注入错误未判红→整轮作废；后选择条件须解盲前写死",
+    "missing_data": "缺失延时点不插补，整源重测"
+  },
+  "analysis_plan": {
+    "primary_model": "HOM(t)=A·exp(−|t|/τ)+c 拟合；ΔHOM = V_post − V_raw（百分点）；解释比例 = ΔHOM/(headline−raw)",
+    "assumption_checks": "符合计数泊松，用泊松 bootstrap CI；残差用 Q-Q 检",
+    "multiplicity": "2源×2口径 Bonferroni α=0.025；ΔHOM 与参考源复现为并列必要端点",
+    "effect_size": "ΔHOM、解释比例、跨源 raw/自干涉上界比",
+    "confirmatory": "ΔHOM、参考源复现、注入错误检测为验证性",
+    "exploratory": "跨源四维排序与 headline 排序对比为探索性"
+  },
+  "contingencies": [
+    "若 QD O 波段与 SPDC 780nm 无法共用1550nm夹具→缩减为单源对，不做四源同夹具",
+    "若 ΔHOM 解释比例<50%→停，不宣称口径可解释 headline",
+    "若注入错误未判红→夹具失准，重做 M0"
+  ],
+  "frozen_go_no_go": {
+    "go": "≥1源 ΔHOM≥7.4 pp 且解释 headline−raw≥50%；参考源复现偏差≤3 pp；注入错误必红",
+    "no_go": "ΔHOM≈0 或口径无法预冻结或跨源 raw HOM 不可比→停四源矩阵",
+    "decisive_metric": "ΔHOM、解释比例、参考源复现偏差、注入检测结果"
+  },
+  "results_blind_template": [
+    "[RESULTS TO BE INSERTED: raw/post HOM 与 ΔHOM]",
+    "[RESULTS TO BE INSERTED: 解释比例]",
+    "[RESULTS TO BE INSERTED: Go/No-Go 与排序变动]"
+  ],
+  "deviation_reporting": "解盲后任何口径参数改动均视为偏离，须报告并把结果标 exploratory；讨论先写、结果后插（results-blind）。",
+  "sources": [
+    "https://www.nature.com/articles/s41566-025-01639-8",
+    "https://arxiv.org/abs/2510.09251",
+    "https://www.nature.com/articles/s41586-025-08820-7",
+    "https://www.nature.com/articles/s41586-025-08662-3",
+    "https://arxiv.org/abs/2506.23625",
+    "https://www.nature.com/articles/s41563-025-02398-1",
+    "https://www.nature.com/articles/s41566-025-01752-8",
+    "https://www.nature.com/articles/s41586-026-10523-6",
+    "https://arxiv.org/abs/2508.09092",
+    "https://quantum.ustc.edu.cn/web/node/1227",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12533016/",
+    "https://arxiv.org/abs/2504.05660",
+    "https://arxiv.org/abs/2508.17940",
+    "https://arxiv.org/abs/2511.23232"
+  ]
+}

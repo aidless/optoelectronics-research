@@ -1,0 +1,98 @@
+{
+  "direction": "太赫兹与中红外光子",
+  "generated_at": "2026-12-02",
+  "version": "v2",
+  "slug": "thz",
+  "stage1_verdict_before": "REVISE_BEFORE_IPA",
+  "verdict_after": "READY_AFTER_REVISION",
+  "applied_changes": [
+    {
+      "id": "T1",
+      "from": "'冻结有源区温度判据'未写方法",
+      "to": "写明测温方法优先级：微拉曼（有源区）>电致发光谱峰漂移标定 >红外热像；基座温度不得单独作为'室温'依据，未测有源区温度不得宣称 300 K 激射",
+      "why": "基座 300 K≠有源区 300 K，热发光可能被读成 CW 激射"
+    },
+    {
+      "id": "T2",
+      "from": "'III-V 对照同口径标定后归因'未定义对照品",
+      "to": "冻结对照品型号、封装、功率标定流程与两路功率计交叉偏差≤10% 的判据",
+      "why": "对照未定义则'归因于材料体系'不可复核"
+    },
+    {
+      "id": "T3",
+      "from": "P2 三批各 1 条（可重复性判据模糊）",
+      "to": "写为显式规则：三批各≥1 条满足 P_CW≥1 mW 且 DC 连续≥3600 s 且主模 3–5 THz，三批全过才 Go；2 批过判弱 Go；≤1 批判 No-Go",
+      "why": "无统计规则的'可重复'是可事后解释的措辞"
+    }
+  ],
+  "frozen_go_no_go": "Go：有源区温度实测 300 K±2 K、三批各≥1 条 P_CW≥1 mW/连续≥3600 s/主模 3–5 THz、WPE≥0.1%、墙插≥0.03%。No-Go：三批均无室温 CW 激射或最佳 P_CW<0.1 mW。",
+  "power_note": "1 mW/WPE 0.1% 对应电功率 1 W；墙插 0.03% 对应 3.333 W，为功率预算硬约束。",
+  "carried_over": {
+    "research_question": "group-IV THz QCL 的室温连续激射是材料能力还是测量伪影？先证测量链可判（P0），再在冻结口径下筛查三批器件。",
+    "hypotheses": [
+      {
+        "id": "H1",
+        "statement": "应变补偿 n-Ge/SiGe 在 300 K±2 K 以 DC 连续≥3600 s 激射，主模3–5 THz、P_CW≥1 mW、器件WPE≥0.1%、墙插≥0.03%；III-V 对照同口径标定后归因于材料体系。",
+        "direction": "室温 CW 达标且非伪影",
+        "rationale": "Grange NEGF 预测为理论，须实测；基座300K≠有源区，需温度判据冻结。"
+      },
+      {
+        "id": "H0",
+        "statement": "三批无可重复阈值/无相干谱/低于功率效率门槛；观测为热发光、电致发光、脉冲伪影或III-V残留。",
+        "direction": "室温 CW 不成立",
+        "rationale": "弱信号校准不足会把伪影读成激射。"
+      }
+    ],
+    "design": {
+      "type": "三阶段门 P0 测量链→P1 首批筛查→P2 跨批确认；B4 独立参考臂",
+      "iv": "材料体系（group-IV / III-V对照）、温度、偏置方式（DC/CW）",
+      "dv": "P_CW、中心频率、WPE、墙插效率、连续时长",
+      "controls": "两路功率计交叉标定、弱信号注入、有源区温度判据、335GHz 与2.4THz 配置分离",
+      "blinding": "功率计读数由双人独立记录",
+      "randomization": "标定点顺序预冻结"
+    },
+    "sampling": {
+      "target_n": "P0：1条III-V QCL，3温度×3次CW LIV、≥5功率标定点、0.01/0.1/1 mW弱信号注入；P1：1批6条最多1条做3600s；P2：3独立外延批各1条",
+      "power_analysis": "功率计偏差≤10%、阴性背景<1mW门槛1/10 为测量链可判代理；三批各1条为跨批可重复最小集",
+      "stopping_rule": "P0 任一基线/弱信号校准失败→停 B1 并修测量链（不得解释为材料失败）",
+      "exclusion_criteria": "预定义：基座温度代理未冻结、脉冲占空比数据、335GHz 与2.4THz 混用→剔除；B4 同天线跨频段不可执行",
+      "missing_data": "缺失标定点不插补，重做标定"
+    },
+    "analysis_plan": {
+      "primary_model": "P_CW=f(I) 连续判定；WPE=P_CW/P_elec；墙插=P_CW/P_wall；≥3600s 连续性按无中断时长计",
+      "assumption_checks": "功率计交叉偏差≤10%；弱信号段线性与零点漂移检；阴性背景阈值",
+      "multiplicity": "三批各1条为 intersection-union 必要端点；B4 为独立 NICE 门",
+      "effect_size": "P_CW、WPE、墙插、连续时长、中心频率",
+      "confirmatory": "P0 测量链、P1 首条、P2 三批为验证性；B3 α(λ) 表为探索性",
+      "exploratory": "2–8 μm 吸收谱全表为探索性"
+    },
+    "contingencies": [
+      "若基座温度无法代理有源区→加红外测温或放弃室温判据",
+      "若弱信号段非线性→修探测链，不改功率门",
+      "若 B4 跨频段不可执行→拆为335GHz参考臂单独判"
+    ],
+    "results_blind_template": [
+      "[RESULTS TO BE INSERTED: P0 功率计交叉与弱信号线性]",
+      "[RESULTS TO BE INSERTED: 三批 P_CW/WPE/连续时长]",
+      "[RESULTS TO BE INSERTED: Go/弱Go/No-Go]"
+    ],
+    "deviation_reporting": "P0 未过而继续解释材料=严重偏离，禁止；B4 拆分、温度判据变更须预注册更新后再执行；讨论先写、结果后插。"
+  },
+  "sources": [
+    "https://doi.org/10.1063/1.5082172",
+    "https://arxiv.org/abs/1811.12879",
+    "https://doi.org/10.1063/5.0041327",
+    "https://www.frontiersin.org/journals/advanced-optical-technologies/articles/10.3389/aot.2025.1431573/full",
+    "https://royalsocietypublishing.org/rsta/article/383/2296/20230378/234759/Terahertz-frequency-electronics-and-photonics",
+    "https://pubs.aip.org/aip/jap/article/138/23/235703/3374835/Room-temperature-operation-of-Ge-SixGe1-x-ySny",
+    "https://arxiv.org/abs/2602.17042",
+    "https://www.nature.com/articles/s42005-025-02471-w",
+    "https://www.nature.com/articles/s41377-026-02321-6",
+    "https://doi.org/10.1364/ome.554957",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12654329/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11501867/",
+    "https://doi.org/10.1088/1464-4258/8/10/004",
+    "https://www.nature.com/articles/s41467-025-65293-y",
+    "https://www.sciengine.com/doi/10.1007/s11431-026-3418-5"
+  ]
+}

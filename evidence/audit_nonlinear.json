@@ -1,0 +1,337 @@
+{
+  "audit_target": "outputs/deep-research/deevexp_nonlinear.json",
+  "audit_type": "experiment_design_stress_test",
+  "generated_at": "2026-11-26",
+  "reuse": {
+    "policy": "复用 deevexp_nonlinear.json 内已落盘的检索、基线与复算；本轮不重新检索、不抓新正文。",
+    "reused_sources": [
+      "deevexp_nonlinear.json:selected_bottleneck.current_baseline",
+      "deevexp_nonlinear.json:experiment_blocks.B1-B4",
+      "deevexp_nonlinear.json:go_no_go",
+      "deevexp_nonlinear.json:claim_map",
+      "deevexp_nonlinear.json:open_questions",
+      "deepfront_nonlinear.json:key_insights"
+    ],
+    "new_retrieval": false
+  },
+  "overall_verdict": "NOT_READY",
+  "overall_verdict_reason": "主判据 GO-1 的当前系统级基线 152–162 %/W 距 1000 %/W 差 6.17–6.58 倍，且晶圆级多芯片/零逐器件加热器证据未覆盖；GO-4 的 ≥10 级物理级联与 GO-5 的同口径 χ³/FWM 基线均未覆盖。当前只能判 NO-GO/UNCOVERED，不能判 GO。",
+  "block_count": 4,
+  "verdicts": {
+    "B1": "CONDITIONAL",
+    "B2": "CONDITIONAL",
+    "B3": "UNCOVERED",
+    "B4": "UNCOVERED",
+    "overall": "NOT_READY"
+  },
+  "block_audits": [
+    {
+      "block_id": "B1",
+      "name": "TFLN系统级效率与晶圆级重复性GO/NO-GO实验",
+      "claim_tested": "C1",
+      "priority": "MUST-RUN",
+      "verdict": "CONDITIONAL",
+      "verdict_reason": "设计把验收口径放在光纤-光纤 η_f2f 并禁止逐器件加热器，方向正确；但当前 152–162 %/W 基线到 1000 %/W 的差距没有被现有证据闭合，且 9500 %/W 片内数字与 162 %/W 系统数字不能在同一耦合口径下直接复算。",
+      "fatal_flaws": [
+        "主阈值 1000 %/W 是预注册设计值，不是已发表共识；执行前必须冻结，否则 M4 裁决会被阈值漂移污染。",
+        "同封装 3 片只能证明封装内一致性，不能单独证明晶圆级可复现；必须把 12 片随机筛选与 3 片主测分层报告，不能把 3 片全过写成晶圆级 GO。",
+        "非耗尽区与 1000 %/W 存在量程边界：η=1000 %/W=10/W 时，P_SH=10·P_FH²；若要求 SH 消耗<10%，需 10·P_FH<0.1，即 P_FH<10 mW。高功率点若超过 10 mW 就违反非耗尽假设，必须剔除或单独标注。"
+      ],
+      "recompute": [
+        "1000/152 = 6.5789；1000/162 = 6.1728；即 TFLN 系统级效率需再提升 6.17–6.58 倍。",
+        "0.74×0.516 = 0.38184；538×0.38184 ≈ 205.4 %/W，不等于源 JSON 写的 152 %/W；9500×0.38184 ≈ 3627.5 %/W，不等于 162 %/W。",
+        "162/9500 = 0.01705，即 -17.68 dB；与源 JSON 的 -1.3/-2.9 dB/facet（合计约 -4.2 dB，因子 0.38）不一致。结论：9500 与 162 不能按同一 η_onchip×耦合因子口径直接复算，B1 必须先把两套口径分开冻结。"
+      ],
+      "threshold_checks": [
+        {
+          "check": "每片 η_f2f≥1000 %/W",
+          "status": "UNMET_BASELINE",
+          "evidence": "TFLN 系统级 152 %/W；adapted-poling 系统 162 %/W；片内 538–9500 %/W 不能替代系统级。",
+          "gap": "需 6.17–6.58 倍提升，且必须在光纤连接器处实测。"
+        },
+        {
+          "check": "片间 max/min≤2（<3 dB）",
+          "status": "UNCOVERED",
+          "evidence": "源 JSON 无多芯片片间极差原始数据。",
+          "gap": "需同封装≥3片、同口径、同功率区间的原始曲线。"
+        },
+        {
+          "check": "封装锁定后逐器件加热器调参=0",
+          "status": "UNCOVERED",
+          "evidence": "TFLN 块未给加热器调参记录；InGaP 基线明确依赖 15 个纳米加热器。",
+          "gap": "需把加热器调参次数作为原始字段逐次登记。"
+        },
+        {
+          "check": "≥2晶圆批次、每批12片随机、≥9片通过",
+          "status": "UNCOVERED",
+          "evidence": "源 JSON 只有设计样本量，没有实测批次。",
+          "gap": "最小 pilot 先做 1 批 12 片筛选+3 片同封装主测；2 批留给扩展阶段。"
+        }
+      ],
+      "missing_evidence": [
+        "同封装 3 片的 η_f2f 原始功率-功率曲线与耦合损耗。",
+        "9500 %/W 片内数字对应的泵浦定义、模式面积、器件长度与耦合损耗，无法与 162 %/W 系统数字同口径复算。",
+        "晶圆批次、管芯位置、极化均匀性与良率的原始分布。",
+        "热循环后效率保持率与加热器调参次数。"
+      ],
+      "caliber_risks": [
+        "%/W 与 % 混用：B1 的 η_f2f 是 %/W，InGaP 的 η_ext 是 %，禁止相减或互相替代。",
+        "片内 η_onchip 与光纤-光纤 η_f2f 混用：前者不含耦合，后者含输入/输出耦合与收集损耗。",
+        " adapted-poling 的 9500 %/W 与固定周期波导的 538 %/W 可能不是同一泵浦/归一化约定，必须并列原始定义。"
+      ],
+      "falsification": "若同封装 3 片中任一片 η_f2f<1000 %/W，或片间 max/min>2，或封装锁定后仍需逐器件加热器调参，则 GO-1 判 NO-GO；若只有片内 η_onchip 达标而 η_f2f 不达标，判耦合/封装瓶颈，不判材料 GO。",
+      "minimal_fix": "先冻结 η_f2f/η_onchip/η_norm 三个公式与泵浦定义；用 1 批晶圆 12 片筛选+3 片同封装主测做最小 pilot；把 9500/162 的口径冲突作为 M0 必查项。"
+    },
+    {
+      "block_id": "B2",
+      "name": "InGaP无逐器件调参的频率转换转移实验",
+      "claim_tested": "C1",
+      "priority": "MUST-RUN",
+      "verdict": "CONDITIONAL",
+      "verdict_reason": "InGaP 的 χ²≈220 pm/V 与 11–22% 外效率有吸引力，但高效率依赖 15 个纳米加热器逐器件调谐；去掉调参后能否保持 η_norm,f2f≥1000 %/W 与 η_ext≥22% 没有实测证据。",
+      "fatal_flaws": [
+        "把 11–22% 外效率与 1000 %/W 归一化效率放在同一 GO 条件里，两个量纲不同；必须分别报告，禁止用 η_ext 高来替代 η_norm,f2f。",
+        "15 个纳米加热器逐器件调参是基线的一部分；若 GO 要求调参次数=0，则基线本身不满足 GO，必须先把固定相位匹配器件作为实验组。",
+        "InGaP 11–22% 外效率仍是单源数字，M1 未复现前只能作为 deepfront 基线，不能当独立验证结论。"
+      ],
+      "recompute": [
+        "η_norm,f2f=P_vis,out,fiber/(P_sig,in,fiber×P_pump,in,fiber)，单位 %/W；η_ext=P_vis,out,fiber/P_sig,in,fiber，单位 %。两者分母不同，不能相减。",
+        "若 η_norm,f2f=1000 %/W=10/W、P_pump=50 mW、P_sig=1 mW，则 P_vis=10×0.001×0.05=0.0005 W=0.5 mW，η_ext=50%；在固定泵浦下 η_ext≥22% 与 η_norm≥1000 %/W 可同时成立，但前提是 P_sig 与 P_pump 都在同一光纤口径且非耗尽。",
+        "源 JSON 的 70,000–175,000 %/W/cm² 是片内归一化效率，含 cm² 面积归一；要换成 %/W 必须乘器件长度/模式面积并扣除耦合，不能直接与 1000 %/W 比较。"
+      ],
+      "threshold_checks": [
+        {
+          "check": "加热器调参次数=0",
+          "status": "FAIL_BASELINE",
+          "evidence": "源 JSON 明确 15 个纳米加热器逐器件调谐；固定相位匹配器件数据未给。",
+          "gap": "需先做加热器全关的固定相位匹配对照。"
+        },
+        {
+          "check": "每片 η_norm,f2f≥1000 %/W",
+          "status": "UNCOVERED",
+          "evidence": "只有片内 70,000–175,000 %/W/cm² 拟合值，无光纤-光纤 η_norm,f2f 原始曲线。",
+          "gap": "需同封装≥3片、≥2批、每片≥15功率点。"
+        },
+        {
+          "check": "η_ext≥22% 且片间 max/min≤2",
+          "status": "UNCOVERED",
+          "evidence": "11–22% 为单源；无片间极差。",
+          "gap": "需独立复现与同封装多芯片数据。"
+        },
+        {
+          "check": "无泵浦背景低于信号≥40 dB",
+          "status": "UNCOVERED",
+          "evidence": "源 JSON 未给背景噪声原始谱。",
+          "gap": "需 20 nm 偏置噪声与 OSA 积分窗口记录。"
+        }
+      ],
+      "missing_evidence": [
+        "固定相位匹配（加热器全关）器件的 η_norm,f2f 与 η_ext。",
+        "同封装≥3片、≥2晶圆批次的原始功率曲线。",
+        "15 个加热器的逐通道控制记录与调参次数。",
+        "20 nm 偏置噪声、OSA 积分窗口与背景扣除。"
+      ],
+      "caliber_risks": [
+        "η_norm,f2f（%/W）与 η_ext（%）分母不同；η_int（%/W/cm²）又含面积归一，三者禁止直接比较。",
+        "泵浦 20 mW 与 50 mW 下的 27%/55% 内效率不是同一泵浦条件，不能与 11%/22% 外效率直接拼接。",
+        "片内 SFG 与光纤-光纤 SFG 必须并列，不得用片内高值替代系统值。"
+      ],
+      "falsification": "若只有加热器逐台优化后才达标，判相位匹配容差未解决，GO-1 NO-GO；若 η_ext 高但 η_norm,f2f<1000 %/W，判外效率来自高泵浦而非系统级归一化效率提升；若 11–22% 外效率未脱离单源复现，相关基线降级为未覆盖。",
+      "minimal_fix": "先做加热器全关的固定相位匹配对照；把 η_norm,f2f 与 η_ext 分表报告；M1 先复现单源 11–22% 外效率，再进入多芯片。"
+    },
+    {
+      "block_id": "B3",
+      "name": "≥10级非线性激活级联的端到端能量-误差对照",
+      "claim_tested": "C2",
+      "priority": "NICE-TO-HAVE",
+      "verdict": "UNCOVERED",
+      "verdict_reason": "已核验证据只有单级激活器 4 fJ 阈值、1.05 ps 响应、<4.5 ps 激活，以及 all-optical RNN >100 GHz；没有 ≥10 级物理级联对电子方案的端到端 J/inference 与误差对照。",
+      "fatal_flaws": [
+        "GO-4 要求 ≥10 级真实物理级联，现有证据是单级器件与架构投影，不能外推成 10 级系统优势。",
+        "10^6 TOPs/W/mm² 是依赖 150 fs 片上光源的投影，不是实测系统能效；不能当 GO-4 的 J/inference。",
+        "电子基线未定义具体节点、任务、ADC/DAC 与后处理边界；没有同边界基线，0.9× 阈值不可判。"
+      ],
+      "recompute": [
+        "单级 4 fJ 是激活脉冲能量，不是每 inference 墙插能量；10 级级联若每级 4 fJ，仅光激活就 40 fJ，但激光、偏置、加热、探测、ADC/DAC 未计入，不能直接与电子方案比较。",
+        "GO-4 的 0.9× 电子基线要求同数据、同任务、同误差口径；现有 all-optical RNN >100 GHz 没有给出该对照。",
+        "误差劣化≤0.5 个百分点需要 held-out 错误率与配对 Bootstrap 95% CI；现有证据没有。"
+      ],
+      "threshold_checks": [
+        {
+          "check": "≥10级真实物理级联",
+          "status": "UNCOVERED",
+          "evidence": "只有单级激活器与 all-optical RNN 系统演示，无 10/16 级物理级联。",
+          "gap": "需 10 级与 16 级各≥2套物理级联。"
+        },
+        {
+          "check": "J/inference≤0.9×电子基线",
+          "status": "UNCOVERED",
+          "evidence": "无墙插能量与电子基线原始功耗。",
+          "gap": "需激光+调制/偏置+加热+探测+ADC/DAC+电子后处理的实测电能。"
+        },
+        {
+          "check": "误差劣化≤0.5个百分点",
+          "status": "UNCOVERED",
+          "evidence": "无同任务 held-out 错误率与配对 CI。",
+          "gap": "需≥10,000样本、≥5次独立运行、≥3器件/板卡。"
+        }
+      ],
+      "missing_evidence": [
+        "10 级与 16 级物理级联的实测系统。",
+        "墙插能量分解与电子基线同边界功耗。",
+        "同任务 held-out 误差与配对 Bootstrap 95% CI。",
+        "每级延迟、插损与重复运行 SD。"
+      ],
+      "caliber_risks": [
+        "单级 fJ 与系统 J/inference 不同量纲；禁止把 4 fJ 乘 10 当作系统能耗。",
+        "架构投影 TOPs/W/mm² 不是实测；必须标注 projection。",
+        "光激活级联与电子 ADC+DSP+DAC 必须同数据、同标签、同预处理。"
+      ],
+      "falsification": "若只有仿真或架构投影显示优势，GO-4 判未覆盖而非 GO；若级联误差随级数累积到抵消能效收益，判物理级联优势 NO-GO。",
+      "minimal_fix": "先做 10 级物理级联的 1 个任务、1 个电子基线、5 次重复的 smoke；若 10 级无法在 3 个月内搭起，B3 保持未覆盖，不进入主 GO。"
+    },
+    {
+      "block_id": "B4",
+      "name": "Si/SiN/AlN χ³-FWM同口径baseline补测",
+      "claim_tested": "C2",
+      "priority": "NICE-TO-HAVE",
+      "verdict": "UNCOVERED",
+      "verdict_reason": "Si/SiN/AlN 的 χ³/FWM 文献多给片内效率、频率梳或 FWM 谱线；AlN 近期工作只有 800 mW 片上泵浦 FWM 频率梳，没有同口径光纤-光纤 η_FWM,f2f。缺数据时必须标未覆盖。",
+      "fatal_flaws": [
+        "η_FWM,f2f 单位 %/W²，与 χ² 的 %/W 量纲不同；不能与 B1/B2 直接相减或比较大小。",
+        "800 mW 片上泵浦频率梳不是 f2f 转换效率；把它当 η_FWM,f2f 是口径错误。",
+        "SiN 文献候选只能作设计参考，不能当同口径数据；AlN 同口径数据未覆盖时不得下平台结论。"
+      ],
+      "recompute": [
+        "η_FWM,f2f=P_idler,out,fiber/(P_sig,in,fiber×P_pump,in,fiber²)，单位 %/W²；泵浦在分母平方计入。",
+        "η_conv=P_idler,out/P_sig,in（%）是固定泵浦下的转换效率，与 η_FWM,f2f 分母不同，必须并列报告。",
+        "χ³ 的 %/W² 与 χ² 的 %/W 不同量纲；GO-5 只能判同口径覆盖，不能判平台优劣。"
+      ],
+      "threshold_checks": [
+        {
+          "check": "至少2个平台各有≥3片、≥2批次 η_FWM,f2f 原始数据",
+          "status": "UNCOVERED",
+          "evidence": "无 Si/SiN/AlN 同口径 f2f 原始数据；AlN 只有 800 mW 片上泵浦频率梳。",
+          "gap": "需三平台同标定功率计、同耦合封装、同波段、同数据处理脚本。"
+        },
+        {
+          "check": "片间极差<3 dB",
+          "status": "UNCOVERED",
+          "evidence": "无多芯片数据。",
+          "gap": "每平台≥3片、≥2批。"
+        },
+        {
+          "check": "AlN 同口径数据出现才解除未覆盖",
+          "status": "UNCOVERED",
+          "evidence": "AlN 现有证据为 FWM 频率梳、THG、超连续谱，非 η_FWM,f2f。",
+          "gap": "需光纤连接器处 P_sig,in、P_pump,in、P_idler,out 原始功率。"
+        }
+      ],
+      "missing_evidence": [
+        "Si/SiN/AlN 三平台 η_FWM,f2f 原始功率曲线。",
+        "同封装、同波段、同标定的耦合损耗。",
+        "片间极差与晶圆批次。",
+        "AlN 的 f2f 转换效率（不是频率梳谱线）。"
+      ],
+      "caliber_risks": [
+        "%/W² 与 %/W 混用；χ³ 与 χ² 不能直接比较。",
+        "片内 η_FWM,int 与光纤-光纤 η_FWM,f2f 混用。",
+        "频率梳谱线、THG、超连续谱被误当转换效率。"
+      ],
+      "falsification": "若只能得到片内 FWM、频率梳谱线或投影指标，GO-5 判未覆盖；若把 800 mW 片上泵浦频率梳当作 f2f 转换效率，判证据口径错误。",
+      "minimal_fix": "B4 不进入最小 pilot；先冻结 η_FWM,f2f 公式与同口径测量协议，等有同封装三平台原始数据再解除未覆盖。"
+    }
+  ],
+  "threshold_checks": [
+    {
+      "threshold_id": "GO-1",
+      "source": "go_no_go.go_threshold",
+      "status": "FAIL",
+      "current_evidence": "TFLN 系统级 152–162 %/W；InGaP 外效率 11–22% 且依赖 15 个纳米加热器；无同封装多芯片/晶圆批次原始数据。",
+      "gap": "η_f2f≥1000 %/W 需 6.17–6.58 倍提升；片间<3 dB、≥2批、≥75%通过、零逐器件加热器均未覆盖。",
+      "decision": "任一主判据失败即 NO-GO；当前判 NO-GO/UNCOVERED，不是 GO。"
+    },
+    {
+      "threshold_id": "GO-4",
+      "source": "go_no_go.go_threshold",
+      "status": "UNCOVERED",
+      "current_evidence": "单级 4 fJ/1.05 ps/<4.5 ps；all-optical RNN >100 GHz；无 ≥10 级物理级联端到端能量-误差。",
+      "gap": "需 10/16 级物理级联、墙插 J/inference、同任务 held-out 误差与配对 95% CI。",
+      "decision": "未覆盖；不得判 GO。"
+    },
+    {
+      "threshold_id": "GO-5",
+      "source": "go_no_go.go_threshold",
+      "status": "UNCOVERED",
+      "current_evidence": "Si/SiN/AlN 无同口径 η_FWM,f2f；AlN 只有 800 mW 片上泵浦 FWM 频率梳。",
+      "gap": "需至少 2 平台、每平台≥3片、≥2批、同口径原始功率曲线。",
+      "decision": "未覆盖；不宣布平台优劣。"
+    },
+    {
+      "threshold_id": "CALIBER-1",
+      "source": "B1.recompute",
+      "status": "CONFLICT",
+      "current_evidence": "538×0.74×0.516≈205.4 %/W ≠ 152 %/W；9500×0.38184≈3627.5 %/W ≠ 162 %/W；162/9500=-17.68 dB 与 -1.3/-2.9 dB/facet 不符。",
+      "gap": "9500 %/W 与 162 %/W 的 η_onchip/耦合/泵浦定义必须分开冻结；未冻结前不得用两者做 GO 算术。",
+      "decision": "CALIBER_CONFLICT；B1 M0 必须先解决。"
+    },
+    {
+      "threshold_id": "POWER-1",
+      "source": "B1.measurement_protocol",
+      "status": "BOUNDARY",
+      "current_evidence": "η=1000 %/W=10/W；P_SH=10·P_FH²；SH 消耗<10% 要求 P_FH<10 mW。",
+      "gap": "高功率点若>10 mW 会进入耗尽区，违反非耗尽拟合条件；需把功率点上限写死并报告 R²。",
+      "decision": "BOUNDARY；超 10 mW 的点只能作耗尽区诊断，不能进 η_f2f 拟合。"
+    },
+    {
+      "threshold_id": "STATS-1",
+      "source": "B1.success_criterion",
+      "status": "WEAK",
+      "current_evidence": "同封装 3 片主测+每批 12 片筛选；3 片同封装不能证明晶圆级分布。",
+      "gap": "需报告管芯位置、批次、包封装编号；3 片全过只能判封装内通过，不能判晶圆级 GO。",
+      "decision": "WEAK；最小 pilot 只判 GO-1 是否值得扩展，不判最终 GO。"
+    }
+  ],
+  "minimal_pilot": {
+    "name": "P0-TFLN-1批3片零调参η_f2f筛查",
+    "objective": "用最小样本先判 GO-1 是否值得进入 2 批晶圆扩展：1 个晶圆批次、随机 12 片筛选、同封装 3 片主测、封装锁定后零逐器件加热器调参。",
+    "smallest_decisive_test": "在同一封装内测 3 片 TFLN 的 η_f2f=P_SH,out,fiber/(P_FH,in,fiber)²；每片≥20 个功率点，全部留在非耗尽区（P_FH<10 mW，R²>0.98，SH 消耗<10%），25/40/60 °C 各 3 次循环；同时记录输入/输出耦合损耗、传播损耗、热漂移与加热器调参次数。",
+    "sample": "1 个晶圆批次；随机 12 片筛选；从中选 3 片同一封装主测；每片≥20 功率点×3 温度×3 次重复扫描。",
+    "measurements": [
+      "P_FH,in,fiber、P_SH,out,fiber（光纤连接器处，同一校准功率计/OSA）",
+      "η_f2f、η_onchip（诊断）、FH/SH 耦合损耗 dB/facet、传播损耗 dB/cm",
+      "片间 max/min 与 dB 极差、晶圆通过率、热循环后保持率",
+      "加热器调参次数（目标 0）、R²、SH 消耗比例、不确定度"
+    ],
+    "decision_rule": "若 3 片中任一片 η_f2f<1000 %/W，或片间 max/min>2（≥3 dB），或封装锁定后加热器调参次数>0，则 GO-1 判 NO-GO；若 3 片全过且零调参，进入 2 批晶圆扩展；若仅 1–2 片通过，判 INCONCLUSIVE，补 3 片同封装再判，不得直接 GO。",
+    "estimated_cost": "1 批晶圆+1 个封装+3 片主测；约 M1 单芯片复现与 M2 的 1/2 子集；不启动 B3/B4。",
+    "why_minimal": "主假设是系统级 η_f2f 能否到 1000 %/W 且零逐器件调参；1 批 3 片足以先杀/放行该假设，2 批 24 片是扩展验证而非最小 pilot。B3/B4 是支撑块，未覆盖时不应拖住主 GO 的最小判决。",
+    "kills": [
+      "若 3 片 η_f2f 全部停在 152–162 %/W 量级，直接判 GO-1 NO-GO，不再投 2 批晶圆。",
+      "若只有片内 η_onchip 高而 η_f2f 低，判耦合/封装瓶颈，优先改封装而不是继续堆材料效率。",
+      "若必须逐器件加热器调参才达标，判相位匹配容差未解决，GO-1 NO-GO。"
+    ],
+    "does_not_prove": [
+      "不能证明晶圆级 2 批可复现；只能证明是否值得扩展。",
+      "不能证明 ≥10 级级联优势；B3 仍需独立 10 级物理级联。",
+      "不能证明 Si/SiN/AlN 平台优劣；B4 同口径数据仍缺。"
+    ]
+  },
+  "cross_cutting_failure_modes": [
+    "口径漂移：片内/光纤-光纤、%/W 与 %、%/W 与 %/W² 混用，会把实验室单器件记录误读成系统级突破。",
+    "阈值预注册缺失：1000 %/W、≥75%、CI 下界>50% 是设计值，执行前不冻结会事后调阈值。",
+    "统计功效不足：3 片同封装不能代表晶圆级；12 片筛选+3 片主测只能做最小 pilot。",
+    "单源依赖：InGaP 11–22% 外效率与 9500 %/W 片内数字均未独立复现，不能作为 GO 的独立证据。",
+    "投影冒充实测：10^6 TOPs/W/mm²、>100 GHz 架构投影不能当 GO-4 的 J/inference。",
+    "支撑块拖累主判决：B3/B4 未覆盖不应被写成主卡点通过；主 GO 与支撑块必须分开裁决。"
+  ],
+  "coverage_gaps": [
+    "TFLN 同封装多芯片 η_f2f 原始曲线：未覆盖。",
+    "TFLN 2 批晶圆、12 片随机筛选、≥75% 通过：未覆盖。",
+    "InGaP 加热器全关的固定相位匹配 η_norm,f2f：未覆盖。",
+    "≥10 级物理级联端到端 J/inference 与误差：未覆盖。",
+    "Si/SiN/AlN 同口径 η_FWM,f2f：未覆盖。",
+    "9500 %/W 与 162 %/W 的同口径复算：冲突，未解决。"
+  ],
+  "recommended_next_action": "先执行 minimal_pilot P0-TFLN-1批3片零调参η_f2f筛查；同时冻结三个效率公式、非耗尽区功率上限与加热器调参计数。P0 出结果前不启动 B3/B4，不把 9500 %/W 片内数字当系统级证据。"
+}

@@ -1,0 +1,246 @@
+{
+  "direction": "超表面/平面光学——仿真实测差距归因的可证伪实验",
+  "generated_at": "2026-11-26",
+  "source_frontier_json": "outputs/deep-research/deepfront_metasurface.json",
+  "selected_bottleneck": {
+    "title": "仿真-实测系统性差距缺统一归因实验：消色差低NA约11个百分点、高NA宽带仿真22.4–29.1%→实测约10%，制造偏差 vs 模型不足无机械判据",
+    "why_it_matters": "这是把“纪录效率”变成可工程化指标的前置门槛。两篇一手论文各自把差距归因于制造（Zhang：尺寸偏差/侧壁/粗糙度；Lin：SPDC 台阶偏差），但都是作者定性陈述，没有做“把实测几何代回求解器”的对照，也没有排除模型不足（Zhang 明确在相位模型中忽略 mode coupling 与 end-facet reflection；Lin 用 NOA61 胶层 n=1.56、HSQ 盖层与 VDIM 后处理）。若主因判断错，工艺改良预算会被投到错误环节，或把测量口径问题当成物理问题。只有统一的、可证伪的归因实验才能给出 Go/No-Go。",
+    "current_baseline": "【平台P1 低NA消色差，仿真与实测分列】仿真：Si3N4，NA=0.155，直径30μm，460–650nm 全谱平均聚焦效率 91.2%（Fig.1e；Reticolo RCWA 建库 + Lumerical FDTD 整镜）。实测：同结构 80.39%（超连续激光+带通滤光，焦斑 3×FWHM 半径圆内功率/入射同口径圆内功率）。差距 = 91.2 − 80.39 = 10.81 个百分点≈11 pp。伴随观测量：焦距实测 97.33μm vs 设计 93.5μm（+4.1%），Strehl 0.88，侧壁倾角 89–90°，柱高1300nm/周期350nm/最小feature 40nm/深宽比43.33。【平台P2 高NA宽带，仿真与实测分列】仿真：c-Si+SPDC，NA=0.9，半径20.1μm，650–1000nm，效率 22.4–29.1%；实测约10%。差距 = 22.4−10 = 12.4 pp 至 29.1−10 = 19.1 pp。结构：500nm高/300nm周期/5种对称 meta-atom/最大色散2.20π（常规方案需13.60π），SPDC 六台阶、台阶宽2.7μm、总厚11.76μm，FIB 刻台阶 + EBL/ICP 刻 meta-atom，100×物镜+CMOS(Basler acA2040-90um) 采集。原文明确：“measured focusing efficiencies ... are about 10%, lower than the simulated ... from 22.4% to 29.1% ... caused by the fabrication deviations of the staircase”。【口径警告】P1 是低NA消色差、P2 是高NA宽带、Jung 等 81.2%绝对效率是单波长550nm/NA0.2晶圆级，三者禁止跨条相减；所有归因差只在各自平台内部计算。",
+    "baseline_url": "https://www.nature.com/articles/s41467-025-62539-7"
+  },
+  "hypothesis": "H1（可证伪）：两平台的仿真-实测差距中，≥80% 由制造偏差（CD/侧壁角/高度/台阶深度/粗糙度/材料实际 n,k）造成，而非求解器或物理模型不足。操作判据：把实测几何与实测材料参数代回同一求解器后，as-built 仿真效率向实测收敛，残差 ≤0.2×名义差距（P1 ≤2.16 pp、P2 ≤3.82 pp）；且受控工艺梯度下实测效率对 as-built 预测效率的回归斜率 b∈[0.8,1.2]。",
+  "null_hypothesis": "H0：制造偏差不是主因。把实测几何/材料全部代入后，仍残留 ≥50% 的名义差距（P1 ≥5.41 pp 或 P2 ≥9.55 pp）；或实测效率对受控几何偏差不敏感（b<0.4，R²<0.3）；或仅升级物理模型/求解器即可闭合 ≥70% 的名义差距。三者满足其一即支持模型不足或度量学假象主导。",
+  "claim_map": [
+    {
+      "id": "C1",
+      "claim": "主主张：仿真-实测差距主要由可测量的制造几何偏差定量决定，as-built 仿真可复现实测效率，且效率随受控几何偏差按预测斜率变化。",
+      "minimum_convincing_evidence": "两独立平台同时满足：B1 制造归因份额 F_fab≥0.8；B2 回归斜率 b∈[0.8,1.2] 且 R²≥0.8；测量口径贡献经 B4 界定为 ≤2 pp。仿真值与实测值逐项分列，阈值在 M0 复现名义值后冻结。",
+      "linked_blocks": ["B1", "B2", "B5"]
+    },
+    {
+      "id": "C2",
+      "claim": "支撑/反主张：模型不足与度量学假象不是差距主因（若成立则 C1 被反证：模型升级能闭合大部分差距，或口径差异本身就足以解释数个百分点）。",
+      "minimum_convincing_evidence": "B3 在名义几何上升级求解器与物理层后闭合比例 F_model≤0.3；B4 实验室间标准差 σ_lab≤1 pp、口径极差 Δ_def≤2 pp。反过来 F_model≥0.7 或 σ_lab/Δ_def≥5 pp 即推翻 C1。",
+      "linked_blocks": ["B3", "B4"]
+    }
+  ],
+  "experiment_blocks": [
+    {
+      "id": "B1",
+      "name": "实测几何驱动的数字孪生：as-built 重仿真能否吃掉名义差距",
+      "claim_tested": "C1",
+      "why_exists": "这是对撞两种归因的最直接实验。若制造偏差主导，把逐单元实测的 CD、侧壁角、高度、线宽粗糙度与实际材料 n,k 输入同一求解器，仿真效率应向实测收敛；若模型不足主导，即使几何全对也仍留大残差。两篇原始论文都只做了名义仿真+事后定性归因，没有这一步。",
+      "design": "2平台×3臂。P1=Si3N4 NA0.155 消色差460–650nm（h=1300nm/p=350nm/最小feature 40nm/AR=43.33）；P2=c-Si+SPDC NA0.9 650–1000nm（h=500nm/p=300nm/6台阶/台阶宽2.7μm/SPDC总厚11.76μm）。臂A：名义GDS→求解器，须复现已发表名义值（P1 91.2%；P2 22.4–29.1%）。臂B：as-built，逐单元实测几何→同一求解器。臂C：as-built + 椭偏实测 n,k + HSQ 盖层 + NOA61 胶层(n=1.56) + 粗糙度散射。定义 ΔGAP_A=η_nominal_sim−η_meas；ΔGAP_B=η_asbuilt_sim−η_meas；制造归因份额 F_fab=(ΔGAP_A−ΔGAP_B)/ΔGAP_A。两平台用同一判据，不跨口径相减。",
+      "sample_size": "每平台 2 片晶圆×3 芯片×3 镜=18 器件做几何-效率配对（两平台36）；每器件沿半径分区（中心/中段/边缘）测 ≥200 个 meta-atom 的 CD 与侧壁角，粗糙度取 5 条 ≥2μm 线扫。名义基线 ΔGAP_A 直接取已发表 10.81 pp / 19.1 pp，不必重新测。",
+      "control": "臂A名义仿真为内部对照；仿真执行者对实测效率盲化；保留同批未参与测量的重复片作批间对照；效率积分口径三臂完全一致。",
+      "measurement_protocol": "几何：SEM 顶视+倾转测 CD/侧壁角（对齐 Zhang 报的 89–90°）、AFM 测高度与粗糙度、 scatterometry 交叉验 CD；材料：椭偏测 n,k（P1 原文 SI Fig.S5 报 460–650nm n>2.02、消光系数近零）。效率：P1 沿用原文口径（超连续激光+带通滤光，K-Cube 步进0.1μm 扫 z，焦斑 3×FWHM 半径圆内功率/入射同口径圆内功率）；P2 沿用 100× Olympus 物镜+CMOS、x 偏振、白光 YSL SC-pro 7+滤色片。功率计统一溯源并交叉校准；同时记录焦距、FWHM、Strehl。",
+      "metrics": "决定性：ΔGAP_A、ΔGAP_B、F_fab。次要：焦距偏差（P1 基线 97.33μm vs 93.5μm，+4.1%）、Strehl（P1 基线 0.88）、FWHM（P2 基线 650nm: x=401nm/y=388nm；1000nm: x=656nm/y=574nm）。",
+      "success_criterion": "两平台均 F_fab≥0.8，即 P1 残差≤2.16 pp（as-built 仿真落在 80.39–82.55%）、P2 残差≤3.82 pp（按 29.1% 基线，as-built 仿真落在 10–13.82%）。",
+      "failure_interpretation": "F_fab<0.5（P1 残差≥5.41 pp 或 P2≥9.55 pp）意味着几何测得再准也解释不了差距，C1 被证伪，转向 B3 的模型不足假设与 B4 的口径审计。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41467-025-62539-7",
+        "https://www.nature.com/articles/s41377-024-01731-8",
+        "https://www.nature.com/articles/s41377-025-01858-2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306388/"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "受控工艺梯度交叉实验：实测效率是否随几何偏差按 as-built 预测斜率变化",
+      "claim_tested": "C1",
+      "why_exists": "B1 可能通过把模型误差吸收进实测几何而“拟合成功”。B2 主动制造几何偏差梯度并预注册预测值，用回归斜率识别因果关系，能排除过拟合型假阳。Lin 原文已把差距明确归因于 SPDC 台阶偏差，本块直接检验该归因的强度。",
+      "design": "P1、P2 各设 4 档工艺水平：EBL 剂量与 ICP 刻蚀 CHF3:O2 比（原文由 12.5 动态调到 7.2）系统偏移，制造 CD 偏差约 −20/−10/0/+10 nm、侧壁角约 88°/89°/90°/91°；P2 额外对 FIB 台阶深度做 −15%/−5%/0/+5% 梯度。每档先 SEM 测实际几何→跑 as-built 仿真得到冻结预测 η_pred，再测 η_meas，回归 η_meas = a + b·η_pred。附“同几何不同波长”子矩阵，检验 Zhang 所报短波端效率下降最大的特征是否随几何梯度同步移动。",
+      "sample_size": "每平台 4 档×6 器件=24，两平台共 48；另设零偏差参考组每平台 6 器件（共12）。每档记录 CD/侧壁角分布（n≥50 单元/器件）。",
+      "control": "零偏差参考组；同晶圆内随机化器件位置；η_pred 在 η_meas 回读前写入预注册文件并冻结；功率计每日校准。",
+      "measurement_protocol": "与 B1 完全相同的 SEM/AFM/椭偏几何表征和效率采集 SOP；额外记录每档实际剂量/刻蚀时间/气体比，形成可复算的工艺-几何-效率链。",
+      "metrics": "决定性：回归斜率 b、R²。次要：各档效率均值±标准差、短波/长波效率比、台阶深度偏差与效率的相关系数。",
+      "success_criterion": "两平台 b∈[0.8,1.2] 且 R²≥0.8，零偏差参考组回落到基线（P1≈80.39%、P2≈10%）±2 pp。",
+      "failure_interpretation": "b<0.4 或 R²<0.3：实测效率对几何偏差不敏感，制造偏差主导被否；b>1.5：存在未建模放大机制（近场耦合/导模共振），须转 B3 查模型。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41467-025-62539-7",
+        "https://www.nature.com/articles/s41377-024-01731-8",
+        "https://www.nature.com/articles/s41378-025-01064-5"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "模型充分性反证：在名义几何上升级求解器与物理层能否吃掉差距",
+      "claim_tested": "C2",
+      "why_exists": "直接证伪替代解释。若仅靠升级模型就能复现实测，那么 B1 的 as-built 拟合只是把模型误差吸收进了几何参数，C1 不成立。Zhang 原文在相位模型中明确“不考虑 mode coupling 和 end-facet reflection”，Lin 用 VDIM 后处理与 NOA61 胶层，都是可检验的模型缺口。",
+      "design": "固定名义 GDS，做 2 求解器×3 物理层矩阵：RCWA(Reticolo) vs FDTD(Lumerical)；L0=理想周期单元+无耗材料（复现原文名义模型）；L1=加入实测 n,k 与有限阵列/边缘效应；L2=再加入 HSQ 盖层、NOA61 胶层(n=1.56)、表面粗糙度散射、非局域耦合。对 P1/P2 分别输出 η_model(Li, solver)，计算相对实测的闭合比例 F_model = [η_nominal_sim − η_model(L2,best)] / ΔGAP_A。",
+      "sample_size": "2平台×2求解器×3物理层=12 组仿真，每组 3 个网格收敛点；实测锚点复用 B1 的 36 器件。",
+      "control": "L0 必须复现已发表名义值（P1 91.2%、P2 22.4–29.1%）作为仿真实现正确性门槛；若复现失败先排查实现再继续。",
+      "measurement_protocol": "网格收敛测试（单元最小网格≤5nm）；材料色散用椭偏实测值；效率积分口径与 B1/B2 完全一致；不同求解器间用同一几何文件。",
+      "metrics": "决定性：F_model、各层效率增量。次要：两求解器在 L0 的差值、网格收敛残差。",
+      "success_criterion": "F_model≤0.3，即把所有可想到的物理补齐后最多解释 30% 的名义差距。",
+      "failure_interpretation": "F_model≥0.7 表示模型不足是主因，C1 与 C2 的支撑方向同时被证伪，预算应转向修正仿真物理而非工艺改良。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41467-025-62539-7",
+        "https://www.nature.com/articles/s41377-024-01731-8",
+        "https://doi.org/10.1063/5.0177734",
+        "https://epjam.edp-open.org/articles/epjam/full_html/2022/01/epjam210028/epjam210028.html"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "测量口径与实验室间复测审计：差距里有多少是度量学假象",
+      "claim_tested": "C2",
+      "why_exists": "P1 效率定义为 3×FWHM 圆内功率/入射同口径圆内功率，P2 用物镜+CMOS 采集，口径不同且都非相对效率。若口径或校准本身能解释数个百分点，B1 的归因份额会被系统性抬高，必须先界定度量学上限。",
+      "design": "同一批器件在 3 个独立实验室按统一 SOP 复测，交叉比较 3 种效率定义：3×FWHM 圆内/入射同口径圆、1×FWHM 圆内、焦斑功率/总透射功率（相对效率）。记录功率计校准证书、入射光斑均匀性、背景扣除方式；用广义宽带镜片性能指标做跨口径归一后比较。",
+      "sample_size": "每平台 6 器件×3 实验室×3 口径定义=108 次测量；每器件重复 5 次取均值与标准差。",
+      "control": "已知反射率的标准片随样寄送到三家实验室；实验室对器件来源与平台身份盲化；统一光源波长点与功率档位。",
+      "measurement_protocol": "沿用 B1 的光路但固定功率计型号与积分球几何；每实验室出具不确定度预算（功率计、光斑均匀性、对准、背景）；口径转换公式预注册。",
+      "metrics": "决定性：实验室间效率标准差 σ_lab、口径间极差 Δ_def。次要：各实验室不确定度预算、对准重复性。",
+      "success_criterion": "σ_lab≤1 pp 且 Δ_def≤2 pp，即度量学最多贡献 2 pp，远小于 10.81/19.1 pp 基线。",
+      "failure_interpretation": "σ_lab 或 Δ_def≥5 pp 则相当部分“差距”是口径假象，须先统一度量衡再谈物理归因；此时 C1 的 Go 判定无效。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://www.nature.com/articles/s41467-025-62539-7",
+        "https://www.nature.com/articles/s41377-024-01731-8",
+        "https://www.nature.com/articles/s41378-025-01064-5",
+        "https://www.nature.com/articles/s41467-026-73103-2"
+      ]
+    }
+  ],
+  "go_no_go": {
+    "go_threshold": "MUST-RUN 三块同时满足：（1）B1 两平台 F_fab≥0.8，P1 残差≤2.16 pp、P2 残差≤3.82 pp；（2）B2 两平台 b∈[0.8,1.2] 且 R²≥0.8；（3）B3 F_model≤0.3。若执行 B4，另需 σ_lab≤1 pp、Δ_def≤2 pp。满足即判定“名义差距≥80%来自可测制造偏差”，进入 as-built 设计补偿与工艺窗口收紧。",
+    "no_go_threshold": "任一 MUST 块触发即 No-Go：B1 F_fab<0.5（P1 残差≥5.41 pp 或 P2≥9.55 pp）；或 B2 b<0.4/R²<0.3；或 B3 F_model≥0.7；或 B4 σ_lab/Δ_def≥5 pp。判定“模型不足或度量学假象主导”，预算转向物理模型修正或效率口径统一，不押注工艺改良。",
+    "decision_deadline": "2027-06-30（自 2026-11-26 起 7 个月：M0/M1 各1个月、M2 流片与测量3个月、M3 判决1个月、缓冲1个月）"
+  },
+  "run_order": [
+    {
+      "milestone": "M0",
+      "goal": "Sanity：复现名义仿真并冻结阈值。P1 须复现 91.2%，P2 须复现 22.4–29.1%；锁定效率积分口径。",
+      "runs": "RCWA/FDTD 名义模型复算 + 网格收敛测试",
+      "gate": "名义值复现失败则不进入 M1；先排查求解器实现与材料卡",
+      "risk": "原文名义效率可能含未公开的库筛选规则，复现值偏低"
+    },
+    {
+      "milestone": "M1",
+      "goal": "度量学准备：建立 SEM/AFM/椭偏 as-built 表征流程与三实验室 SOP，预注册 B2 的 η_pred 冻结流程与 B4 口径转换公式。",
+      "runs": "标准片往返测试 + 几何测量重复性评估 + B4 启动",
+      "gate": "几何测量重复性（CD）标准差≤2nm 且功率计交叉校准≤0.5 pp",
+      "risk": "逐单元 SEM 配准耗时超预期；用分区统计与 Au 标记缓解"
+    },
+    {
+      "milestone": "M2",
+      "goal": "主实验：B1 as-built 重仿真与实测配对，产出两平台 ΔGAP_A/ΔGAP_B/F_fab。",
+      "runs": "36 器件几何-效率配对 + 12 组 as-built 仿真",
+      "gate": "若任一平台 F_fab<0.5，提前预警并并行启动 B3 的深度模型排查",
+      "risk": "as-built 仿真过拟合；由 B2 斜率与 B3 矩阵双向夹逼"
+    },
+    {
+      "milestone": "M3",
+      "goal": "判决：B2 工艺梯度流片与回归 + B3 模型矩阵收尾，按 go_no_go 阈值机械判决。",
+      "runs": "60 器件（48 梯度+12 参考）+ 12 组模型矩阵",
+      "gate": "三 MUST 块阈值同时核对；任一 No-Go 立即改向，不追加无效流片",
+      "risk": "流片批次漂移；同片随机化+2片重复+零偏差参考组"
+    },
+    {
+      "milestone": "M4",
+      "goal": "Polish：跨器件/批间鲁棒性、归因份额置信区间、图件与附录，复核预注册阈值未被事后移动。",
+      "runs": "自助法置信区间 + 次要指标图表",
+      "gate": "F_fab 与 b 的 95% CI 下界仍满足 Go 阈值方可写成结论",
+      "risk": "事后调阈值；阈值与 M0 冻结文件逐字比对"
+    }
+  ],
+  "key_risks": [
+    {
+      "risk": "SEM 视场与逐单元配准误差使 as-built 几何代表不了真实参与聚焦的全部 meta-atom。",
+      "mitigation": "中心/中段/边缘分区统计，每器件≥200 单元随机抽样，Au 标记定位；用 scatterometry 交叉验 CD。"
+    },
+    {
+      "risk": "效率口径不统一（3×FWHM 圆内、全透射归一、相对效率）造成数个百分点假差距。",
+      "mitigation": "所有臂统一到 P1 口径并同时报告相对效率；B4 量化 Δ_def，超 2 pp 即暂停归因结论。"
+    },
+    {
+      "risk": "as-built 仿真把模型误差吸收进几何参数，产生过拟合型假阳。",
+      "mitigation": "B2 预注册预测斜率检验 + B3 名义几何模型矩阵双向夹逼；阈值在 M0 冻结。"
+    },
+    {
+      "risk": "CHF3/O2 动态调节与 FIB 台阶引入批间漂移，掩盖受控梯度信号。",
+      "mitigation": "同片内随机化、2 片重复、零偏差参考组随批监控。"
+    },
+    {
+      "risk": "文献基线口径混引：80.39%（低NA消色差）、81.2%（单波长550nm/NA0.2晶圆级）、约10%（高NA宽带）不可跨条相减。",
+      "mitigation": "只在单一平台内部计算 ΔGAP；跨平台仅比较归因份额 F_fab，不比较效率绝对值。"
+    },
+    {
+      "risk": "Zhang 等 Supplementary Note 5 的三因素定量拆分未取到，无法先验知道尺寸/侧壁/粗糙度各占多少。",
+      "mitigation": "用 B2 的受控工艺梯度独立重建三因素贡献，不依赖 SI 表。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "On-chip integration of achromatic metalens arrays（Nat. Commun. 16:7485；91.2% 仿真 vs 80.39% 实测，归因尺寸偏差/侧壁/粗糙度）",
+      "url": "https://www.nature.com/articles/s41467-025-62539-7",
+      "date": "2025-08-12"
+    },
+    {
+      "title": "High-performance achromatic flat lens by multiplexing meta-atoms on a stepwise phase dispersion compensation layer（LSA 14:110；22.4–29.1% 仿真 vs 约10% 实测，归因台阶制造偏差）",
+      "url": "https://www.nature.com/articles/s41377-024-01731-8",
+      "date": "2025-03-05"
+    },
+    {
+      "title": "Broadband achromatic metalens for high-resolution imaging（News & Views，LSA 14:204；复核 22.4–29.1%→约10% 与 stair manufacturing deviation）",
+      "url": "https://www.nature.com/articles/s41377-025-01858-2",
+      "date": "2025-05-22"
+    },
+    {
+      "title": "Jung et al. Adv. Mater. 37:2500327（晶圆级 TiO2 UV-NIL 金属透镜，81.2% 绝对/90.4% 相对效率；用于口径对照，不参与归因相减）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306388/",
+      "date": "2025"
+    },
+    {
+      "title": "Review for optical metalens based on metasurfaces: fabrication and applications（Microsystems & Nanoengineering；制造/应用综述）",
+      "url": "https://www.nature.com/articles/s41378-025-01064-5",
+      "date": "2025-10-21"
+    },
+    {
+      "title": "Time-bandwidth product / 色散工程上界（deepfront JSON 收录；用于理论天花板对照）",
+      "url": "https://doi.org/10.1063/5.0177734",
+      "date": "未取到具体日期（deepfront JSON 收录）"
+    },
+    {
+      "title": "Nonlocal dielectric metasurface 透射效率上限（Laser & Photonics Reviews；deepfront JSON 收录）",
+      "url": "https://doi.org/10.1002/lpor.202300201",
+      "date": "未取到具体日期（deepfront JSON 收录）"
+    },
+    {
+      "title": "Bandwidth bounds for wide-field-of-view dispersion-engineered achromatic metalenses（EPJ Appl. Metamater. 9:16）",
+      "url": "https://epjam.edp-open.org/articles/epjam/full_html/2022/01/epjam210028/epjam210028.html",
+      "date": "2022"
+    },
+    {
+      "title": "Metasurface/flat optics 综述（PMC12617707；deepfront JSON 收录，2π 相控与帕累托约束）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12617707/",
+      "date": "未取到具体日期（deepfront JSON 收录）"
+    },
+    {
+      "title": "Brongersma et al. Nat. Rev. Electrical Eng. 2:125（SWaP-C 与 R2R 纳米压印产业化路线）",
+      "url": "https://www.nature.com/articles/s44287-024-00136-4",
+      "date": "2025"
+    },
+    {
+      "title": "Differentiable library-based inverse design of achromatic metalens for full-color near-eye displays（Nat. Commun.；近12个月相关进展）",
+      "url": "https://www.nature.com/articles/s41467-026-73103-2",
+      "date": "2026-05-11"
+    },
+    {
+      "title": "Single-layer silicon metalens for broadband achromatic focusing and wide field of view（Sci. Rep.；近12个月相关进展）",
+      "url": "https://www.nature.com/articles/s41598-025-27208-1",
+      "date": "2025-12-08"
+    }
+  ],
+  "open_questions": [
+    "未覆盖：Zhang 等 Supplementary Note 5 对“尺寸偏差/侧壁不完美/表面粗糙度”三因素各自的定量贡献拆分表（本轮只取到正文，SI 未取到；改由 B2 受控梯度独立重建）。",
+    "未覆盖：可复算的 as-built 几何（CD/侧壁角/高度/LWR/实测 n,k）与配对实测效率的公开数据集；需自建 B1/B2 数据。",
+    "未覆盖：metalens 聚焦效率的实验室间 round-robin 不确定度预算或统一标准口径（两轮检索未命中可引用的一手标准；B4 自建 SOP 补）。",
+    "未覆盖：4 英寸约95%转移良率随晶圆尺寸变化的完整曲线（s41378-025-01064-5 正文抓取被截断，仅片段）。",
+    "未覆盖：相邻 meta-atom 非局域耦合对效率损失的定量阈值（线宽/侧壁角/RI 偏差→相位误差→效率损失）的一手可复算数据。",
+    "阈值来源说明：B1/B3 的 Go 数值由已发表基线算术推导（91.2−80.39=10.81 pp；29.1−10=19.1 pp；22.4−10=12.4 pp），不是新实验测得；执行前须在 M0 复现名义值后冻结，不得事后调整。"
+  ]
+}

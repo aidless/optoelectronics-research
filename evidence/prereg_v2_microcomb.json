@@ -1,0 +1,99 @@
+{
+  "direction": "光频梳 / 微腔光频梳",
+  "generated_at": "2026-12-02",
+  "version": "v2",
+  "slug": "microcomb",
+  "stage1_verdict_before": "REVISE_BEFORE_IPA",
+  "verdict_after": "READY_AFTER_REVISION",
+  "applied_changes": [
+    {
+      "id": "C1",
+      "from": "n=100、k≥96 即 Go，附带 p≈0.97 声称",
+      "to": "二选一并写入：①保持 k≥96 则明确声明'本门仅在真值≥0.96896 时有 80% 功效'；②改 n=200、门槛 k≥189（CP 下界 0.903722，真值 0.9546 即 80% 功效）",
+      "why": "本轮精确复算：n=100 门在真值 0.90 时通过率 0.0237，功效几乎全压在 0.97"
+    },
+    {
+      "id": "C2",
+      "from": "Pilot k≥18/20 作为进入全量的预测",
+      "to": "改标'可行性筛查'，明确其通过不预测全量 ≥0.90（18/20 对应真值约 0.90，与 n=200 的 0.9546 门槛断层）",
+      "why": "Pilot 与全量门不衔接，等同用弱门结果宣称强假设"
+    },
+    {
+      "id": "C3",
+      "from": "McNemar m=20 未披露功效",
+      "to": "披露 m=20 时真值 b 占比 0.55→0.5914、0.60→0.7553、0.65→0.8782、0.70→0.9520；并要求 m≥30（q=0.65→0.9348）",
+      "why": "弱真实改进在 m=20 下有 12.2% 假阴性，属未披露的判决风险"
+    }
+  ],
+  "frozen_go_no_go": "Go（修订版）：n=200，k≥189（双侧 95% CP 下界 0.903722>0.90），且对 0.41 基线单侧精确二项 p<0.05；McNemar 精确双侧 p<0.05、b>c、b+c≥30。No-Go：k≤188 或 b≤c 或 b+c<30 或任一成功依赖失谐扫描。",
+  "power_note": "本轮复算：真值 0.954620 时 80% 功效；n=300 门槛 281(0.9367)、n=400 门槛 372(0.9300)、n=500 门槛 464(0.9280)、n=600 门槛 555(0.9250)。",
+  "carried_over": {
+    "research_question": "收紧膜厚/波导工艺窗口 + 固定泵功率 turnkey 启动后，室温随机裸片 single 亮 DKS 起梳真值良率能否支持 n=100 时双侧95% CP 下界>0.90？",
+    "hypotheses": [
+      {
+        "id": "H1",
+        "statement": "turnkey 起梳真值 p≈0.97，n=100 观测 k≥96 使 CP 下界 0.90074>0.90；Qi 模态>5×10^6、片内 |ΔFSR|<100 MHz。",
+        "direction": "p 显著优于0.41基线且达标",
+        "rationale": "公开基线 die 级仅26/64=40.6%；工艺收紧若有效应把良率推至90%以上。"
+      },
+      {
+        "id": "H0",
+        "statement": "p≤0.41 或 p≤0.90（主端点）；配对失败→成功 b 与成功→失败 c 同分布（McNemar b≈c）。",
+        "direction": "工艺调整无净收益",
+        "rationale": "b≤c 直接否证工艺改进的配对证据。"
+      }
+    ],
+    "design": {
+      "type": "同 reticle field 旧/新 die 配对 + 盲态交替上机",
+      "iv": "工艺配方（旧/新）、上机顺序（交替）",
+      "dv": "turnkey 起梳成功/失败（五类互斥失败编码）、Qi、|ΔFSR|",
+      "controls": "独立校准片冻结泵功率 mW；禁人工/扫描失谐；一次上电或方波触发",
+      "blinding": "判定者盲于旧/新标签；坐标与测试顺序冻结",
+      "randomization": "预冻 RNG seed 与坐标清单，交替顺序"
+    },
+    "sampling": {
+      "target_n": "Pilot 20对=40片；正式 n=100",
+      "power_analysis": "真值0.90时 k≥96 通过门概率仅0.0237，真值0.95为0.4360、0.97为0.8179——门实际要求 p≈97%，已在预注册披露",
+      "stopping_rule": "k≤95 或 McNemar 失败即停正式试验回 M0；不追加样本救门",
+      "exclusion_criteria": "预定义：任何失谐扫描/人工调谐=turnkey污染，记失败不剔除；入组片一律保留主分析",
+      "missing_data": "原始谱缺失按 No-Go（证据不足），不插补"
+    },
+    "analysis_plan": {
+      "primary_model": "精确二项双侧95% CP 下界(k,n)；对0.41基线单侧精确二项；配对 McNemar 精确双侧(b,c)",
+      "assumption_checks": "独立性由坐标清单与交替顺序保证；失效率用二项区间",
+      "multiplicity": "C1∧C2 为 intersection-union 必要端点，全过即 Go，无需 α 校正；McNemar 与二项为并列必要条件",
+      "effect_size": "k/n、b−c、失效率、Qi 模态 CI 下界",
+      "confirmatory": "k 门、McNemar、Qi 模态、|ΔFSR| 四项为验证性",
+      "exploratory": "五类失败机制（D_int 符号/暗脉冲负对照/LLE）为探索性，与良率门分离"
+    },
+    "contingencies": [
+      "若失效率>20%→查耦合/封装，不改良率门",
+      "若 b+c<20→配对功效不足，延至补足20对再判",
+      "若某片谱质量不足→记失败而非剔除"
+    ],
+    "results_blind_template": [
+      "[RESULTS TO BE INSERTED: k/20 与 CP 下界]",
+      "[RESULTS TO BE INSERTED: McNemar b,c 与精确 p]",
+      "[RESULTS TO BE INSERTED: 失效率与污染数]"
+    ],
+    "deviation_reporting": "任何事后剔除（含 20% 剔除规则）、泵功率调整、判定者解盲须记录；事后剔除结果只作敏感性分析，主分析保留全部入组片。"
+  },
+  "sources": [
+    "https://arxiv.org/abs/2611.31742",
+    "https://arxiv.org/abs/2602.05151",
+    "https://onlinelibrary.wiley.com/doi/10.1002/lpor.202501782",
+    "https://arxiv.org/abs/2512.02739",
+    "https://www.nature.com/articles/s41377-026-02186-9",
+    "https://doi.org/10.1002/lpor.202501659",
+    "https://arxiv.org/abs/2511.06909",
+    "https://arxiv.org/abs/2506.20895",
+    "https://tf.nist.gov/general/pdf/3308.pdf",
+    "https://arxiv.org/abs/2502.10941",
+    "https://doi.org/10.1364/cleo_si.2025.ss180_6",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13383798/",
+    "https://arxiv.org/abs/2309.02280",
+    "https://www.nature.com/articles/s41377-025-01906-x",
+    "https://www.nature.com/articles/s41467-025-57736-3",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12714037"
+  ]
+}

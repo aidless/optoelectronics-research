@@ -1,0 +1,274 @@
+{
+  "direction": "集成量子光子学——四种单光子源同尺对照的可证伪实验",
+  "generated_at": "2026-11-26",
+  "source_frontier_json": "outputs/deep-research/deepfront_quantum.json",
+  "selected_bottleneck": {
+    "title": "QD/LN/SFWM/SPDC 四种单光子源缺少同尺（同口径）对照：光纤后效率、原始多源 HOM、长时稳定性、每秒可用事件四个维度上没有一张可比矩阵",
+    "why_it_matters": "现有头条数字各自使用不同口径：QD 报道 71.2±1.8% 器件系统效率与 0.9856(13) 不可区分性，但其电信 O 波段样机是 52% 发射效率→7.6 MHz 入纤→3.9 MHz 到探测器；SFWM 报道 99.50±0.25% 源间 HOM 却对应约 26% 最大 Klyshko 效率；Si3N4 SPDC 报道 795 kHz 片上对率但芯片到探测器 9.8 dB、探测器端仅 80.2 kHz；LN χ2 源报道 508.5 MHz/mW 对亮度但单源未验证。把不同口径的数字直接相减或排名会得到错误结论。架构选型（容错光子计算/城域网络/存储中继）需要的是同一测量口径下的可用事件率与原始不可区分性，而不是各自最优工作点的拼接。",
+    "current_baseline": "四类 headline（各自口径，不可直接互减）：QD 器件 71.2±1.8% 系统效率 / g2(0)=0.0205(6) / 不可区分性 0.9856(13)（Nature Photonics 2025-02-28）；QD O 波段样机 52% 发射→7.6 MHz 入纤→3.9 MHz 探测器 / g2(0)=0.061(2) / raw HOM 83.8±0.1%（arXiv 2510.09251）；SFWM 99.5±0.1% 无滤波谱纯度 / 源间 HOM 99.50±0.25% / heralded g2(0)=0.00358±0.00024 / CAR 929±4 / 最大 Klyshko≈26%（Nature 2025-02-26）；Si3N4 SPDC 片上 795 kHz 对率 / 芯片到探测器 9.8 dB / 探测器端 80.2 kHz / CAR 50—2500 / 780 nm 泵浦下空间电荷光栅数分钟衰减（Nature 2025-03-19）；LN χ2 508.5 MHz/mW / 纯度 0.901 / fidelity 0.944 / 单源未验证（arXiv 2506.23625）；Jiuzhang 4.0 源子系统 92%、滤波 UMZI 单级透射 99.8%（>40 dB 抑制）、16 只 SNSPD 平均探测效率 93%、含探测总系统效率 51%（Nature 2026-05-13）。",
+    "baseline_url": "https://www.nature.com/articles/s41586-026-10523-6"
+  },
+  "hypothesis": "在固定探测、滤波、线路、温控与重复频率归一化的同一测量口径下，QD/LN/SFWM/SPDC 四种源在「光纤后效率、原始（不后选择）多源 HOM 可见度、长时稳定性、每秒可用事件」四个维度上不存在单一占优者；每种源只在特定维度占优，且头条数字之间的表观差距在同尺重测后会显著缩小或发生排序反转。",
+  "null_hypothesis": "在同一测量口径下，四种源在四个维度上的表现排序与各自 headline 数字给出的排序一致，且差异远大于测量不确定度；即口径差异不影响结论，头条数字可直接比较。",
+  "claim_map": [
+    {
+      "id": "C1",
+      "claim": "四种单光子源不存在全维度占优者；在同尺口径下，任一源在至少一个维度上被另一源超过，且排序随口径（原始 vs 后选择、器件 vs 光纤后）改变。",
+      "minimum_convincing_evidence": "一张 4 源 × 4 维度的同尺矩阵，每格带 1σ 误差棒与预注册阈值；至少存在一对源在「原始 HOM」与「光纤后效率」两个维度上排序相反，且反转幅度超过合并不确定度；原始（不后选择、不扣背景）HOM 与光纤后效率同表给出。",
+      "linked_blocks": ["B1", "B2", "B5"]
+    },
+    {
+      "id": "C2",
+      "claim": "headline 数字之间的表观差距主要来自口径差异（后选择、背景扣除、去相位修正、器件 vs 系统、片上 vs 光纤后），而非源本身性能差距；把同一原始数据按两种口径重算，差距会按可量化比例收缩。",
+      "minimum_convincing_evidence": "对同一批原始符合数据同时给出 raw 与 post-selected 两套 HOM/效率，二者差值与 headline 口径差一致；跨源比较仅在同一口径列内进行，且明确标注不可跨口径相减。",
+      "linked_blocks": ["B2", "B4"]
+    }
+  ],
+  "experiment_blocks": [
+    {
+      "id": "B1",
+      "name": "四源同口径对照矩阵（固定探测/滤波/线路，只换源）",
+      "claim_tested": "C1：同尺下无全维度占优者，排序随维度改变。",
+      "why_exists": "现有头条数字口径互不相同，无法支撑架构选型；必须先把四源拉到同一测量口径上重测，才能得到可证伪的排序。",
+      "design": "同尺定义（固定变量，逐条写死）：①探测——同一台 SNSPD（同批次、原位级联自校准定标）、同 1550 nm 波段、同 43 ns 恢复时间工作点；②滤波——同一滤波组（3 级级联非平衡 UMZI，单级透射 99.8%、>40 dB 抑制），同通带；③线路——同一光纤长度（1 m SMF-28）与同一端耦合、同一片上/同一环路，禁止逐源改线路；④泵浦——同一重复频率归一化（同时报 per-pulse 与 per-second 两套），同一平均泵浦功率扫描点；⑤环境——同一温控 ±10 mK、同一 1 小时连续窗口；⑥口径——raw：不后选择、不扣背景、不做去相位修正，所有探测到的符合计数全部计入；heralding 只做物理上真实施加的（如 SPDC/SFWM 的 partner 探测），不做数值修正。四源：QD（确定性，微腔 Purcell+波形激发）、SFWM（Si3N4 级联谐振腔）、SPDC（Si3N4 χ2 微腔）、LN（χ2 铌酸锂芯片）。每源在同一夹具上只更换源模块，其余不动。",
+      "sample_size": "4 源 × 3 个泵浦功率点 × 3 次独立 1 小时连续采集 = 36 组；每组 ≥10^6 个符合事件；光纤后效率每点 ≥10^5 个单光子计数；稳定性用同一 1 小时序列切 1 分钟窗。",
+      "control": "同一 SNSPD、同一滤波组、同一光纤与耦合、同一温控、同一重复频率归一化；阴性对照=同一源模块重复装拆 3 次（测夹具重复性）；阳性对照=一个已知效率的标准衰减+已知 g2(0) 的参考源，验证测量链无系统偏移。",
+      "measurement_protocol": "①先用级联 SNSPD 原位自校准定标探测效率；②测源到探测器全链路：源→滤波→光纤→探测器，分别记录滤波前/滤波后/光纤后/探测器端四段计数；③光纤后效率=探测器端计数率/(泵浦重复频率×每脉冲光子数)，扣除探测器效率后给出光纤后交付效率；④raw HOM：两源/双路符合扫描延时，不后选择、不扣背景，直接报可见度与误差；⑤每秒可用事件=heralded 单光子率×HOM 门控融合成功率（同一口径下计算）；⑥长时稳定性：1 小时连续计数序列的 Allan 偏差与可见度漂移。",
+      "metrics": "光纤后效率（%，探测器端/泵浦重复频率，扣探测效率后）、raw HOM 可见度（%，不后选择）、每秒可用事件（events/s）、长时稳定性（1 h Allan 偏差、可见度漂移 %/h）。",
+      "success_criterion": "Go：至少一个源在同尺下同时满足 光纤后效率 ≥30%、raw HOM ≥90%、每秒可用事件 ≥10^5 events/s、1 h 漂移 ≤5%；且四源在四维度上无单一全胜者（存在排序反转且超合并不确定度）。",
+      "failure_interpretation": "若所有源光纤后效率 <10% 或 raw HOM <80%，说明同尺夹具本身引入不可接受损耗/退相干，先修夹具再判源；若排序与 headline 完全一致且差异远超误差，则拒绝 C1、支持 null。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41566-025-01639-8",
+        "https://arxiv.org/abs/2510.09251",
+        "https://www.nature.com/articles/s41586-025-08820-7",
+        "https://www.nature.com/articles/s41586-025-08662-3",
+        "https://arxiv.org/abs/2506.23625",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12533016/"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "raw 与 post-selected 双口径分解（同数据两套算法）",
+      "claim_tested": "C2：headline 差距主要来自口径差异，而非源性能差距。",
+      "why_exists": "QD 的 0.9856 不可区分性、T 中心 92% 后选择 SPAM、SFWM 99.5% HOM 与 26% Klyshko 的落差，都提示口径在制造差距；必须把同一批原始数据按 raw 与 post-selected 各算一遍，量化口径贡献。",
+      "design": "复用 B1 采集的原始符合数据（不新采），对每个源、每个功率点：raw 口径=全部符合、不扣背景、不去相位修正；post-selected 口径=按 headline 论文所用的后选择/背景扣除/去相位修正流程重算。两口径共用同一原始数据，只改后处理。明确禁止把 raw 与 post-selected 的数字相减后与另一源跨口径比较；所有跨源比较只在同列（同口径）内进行。",
+      "sample_size": "与 B1 同批 36 组原始数据；每组同时产出 raw 与 post-selected 两套结果，共 72 条结果记录。",
+      "control": "同一原始数据、同一代码路径、只切换后处理开关；用注入已知相干的模拟数据验证 raw 与 post-selected 两分支都能复现输入值（门本身可失败）。",
+      "measurement_protocol": "①冻结 B1 原始符合列表与元数据；②实现两套后处理：raw（无修正）与 post-selected（按各源 headline 口径）；③对每源每功率点输出 raw HOM、post-selected HOM、二者差值及误差传播；④把差值与 headline 报告的口径差做一致性核对（同量级即支持 C2）。",
+      "metrics": "raw HOM 可见度、post-selected HOM 可见度、口径差 ΔHOM（百分点）、口径差占 headline 差距的比例。",
+      "success_criterion": "Go：至少两个源的 ΔHOM ≥5 个百分点，且 ΔHOM 能解释其 headline 与同尺 raw 之间差距的 ≥50%。",
+      "failure_interpretation": "若 ΔHOM ≈0（raw 与 post-selected 一致），说明口径不是差距来源，C2 被否，差距应归因于源本身或夹具。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41566-025-01639-8",
+        "https://arxiv.org/abs/2510.09251",
+        "https://www.nature.com/articles/s41586-025-08820-7",
+        "https://arxiv.org/abs/2503.23755"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "长时稳定性与占空比（1 h / 24 h 连续）",
+      "claim_tested": "C1 的稳定性维度：长时稳定性是否改变排序。",
+      "why_exists": "QD 有闪烁（关闭 5%/开启 95%）、Si3N4 SPDC 有空间电荷光栅数分钟衰减需刷新、LN 单源未验证；短时头条数字掩盖了占空比差异，必须连续长跑才能暴露。",
+      "design": "对 B1 的四个源，在同一夹具上各做 1 小时与 24 小时连续采集（24 h 仅对通过 1 h 门的源做）。固定探测/滤波/线路/温控同 B1。记录计数率、raw HOM（每 10 分钟一次）、温控与泵浦功率日志。稳定性用 Allan 偏差与线性漂移率表征；占空比=有效出光时间/总时间。",
+      "sample_size": "4 源 × 1 h = 4 组；通过 1 h 门的源 × 24 h；每源 ≥3 次重复。",
+      "control": "同一参考源在 24 h 内周期性回测（每 6 h 一次），校正慢漂移；温控与泵浦日志作为协变量。",
+      "measurement_protocol": "①连续采集计数与符合；②每 10 分钟插一次 HOM 扫描；③计算 1 s/1 min/10 min 三档 Allan 偏差；④拟合线性漂移率（%/h）；⑤统计占空比与刷新/重启次数。",
+      "metrics": "1 h 与 24 h Allan 偏差、可见度漂移 %/h、占空比 %、刷新次数/24 h。",
+      "success_criterion": "Go：至少一个源 24 h 内 光纤后效率漂移 ≤10%、raw HOM 漂移 ≤5 个百分点、占空比 ≥90%。",
+      "failure_interpretation": "若所有源 24 h 漂移 >20% 或占空比 <50%，说明当前封装/温控不足以支撑架构运行，稳定性维度不构成选型依据，需先解决工程稳定性。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/2510.09251",
+        "https://www.nature.com/articles/s41586-025-08662-3",
+        "https://arxiv.org/abs/2506.23625",
+        "https://www.nature.com/articles/s41563-025-02398-1"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "Jiuzhang 4.0 51% 系统效率的组分归因（源/滤波/线路/探测）",
+      "claim_tested": "C2 的支撑：headline 系统效率是乘积账本，组分不可从单一数字反推；需实测四组分。",
+      "why_exists": "open_questions 第 4 条：51% 中源、滤波、线路、探测各占多少未公开分解；论文只给源子系统 92%、滤波 UMZI 单级透射 99.8%、探测 93%、含探测总 51%，未给四组分直接分解。必须实测，且区分「原文直接报告」与「同run 预算恒等式推算残差」。",
+      "design": "在同一台 Jiuzhang 4.0 类装置（或同架构测试平台）上：①源子系统效率——测 OPO 出光到滤波前的可用压缩光效率（原文口径 92%）；②滤波——逐级测 3 级 UMZI 透射与抑制（原文单级 99.8%、>40 dB）；③线路——测芯片/环路端到端透射（原文未直接给，用 51%/(92%×93%) 的残差仅作同 run 预算恒等式推算，明确标注为「推算残差，不是原文直接给出的线路效率」，禁止跨论文相减）；④探测——16 只 SNSPD 平均效率 93%、恢复 43 ns 实测。四组分用同一 run 的计数链逐段测量，闭合到 51%。",
+      "sample_size": "同一 run 逐段计数，每段 ≥10^6 计数；四组分各 ≥3 次重复；残差闭合误差 ≤2 个百分点。",
+      "control": "用已知衰减片+已知效率参考探测器做链路对表；原文报告值（92%/99.8%/93%/51%）作为外部锚点，实测复现偏差 ≤3 个百分点才算对表通过。",
+      "measurement_protocol": "①按 源→滤波→线路→探测 顺序逐段插入/移除，测每段透射；②四段相乘与 51% 闭合；③把「原文直接报告」「本次实测」「推算残差」三列分开列表，禁止混列相减；④原始数据与代码归档，供独立复现。",
+      "metrics": "源效率 %、滤波透射 %（逐级）、线路透射 %（实测/推算残差分列）、探测效率 %、四段乘积与 51% 的闭合差（百分点）。",
+      "success_criterion": "Go：四段实测乘积与 51% 闭合差 ≤2 个百分点，且原文报告值可复现（偏差 ≤3 个百分点），四组分各占多少被唯一确定。",
+      "failure_interpretation": "若闭合差 >5 个百分点，说明存在未建模损耗（耦合/模式失配/暗计数），归因不成立，需补测未建模项；若原始数据/代码不足以复现，则标注「未覆盖：完整验证统计不可独立复现」。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://www.nature.com/articles/s41586-026-10523-6",
+        "https://arxiv.org/abs/2508.09092",
+        "https://quantum.ustc.edu.cn/web/node/1227"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "跨源原始双光子 HOM（最佳 QD × 最佳 SFWM，同条件）",
+      "claim_tested": "C1 的关键子句：多源原始 HOM 是否可稳定保持（对应 open_questions 第 5 条 QD-LN 0.73 可见度）。",
+      "why_exists": "架构真正需要的是不同源之间的原始不可区分性，而不是单源自干涉；QD-LN 20 源系统双光子可见度仅 0.73，需在同尺下测 QD×SFWM 跨源 raw HOM，判断多源干涉是否够用于融合。",
+      "design": "取 B1 中光纤后效率与 raw HOM 最优的 QD 与 SFWM 各一，接入同一 50:50 分束器与同一双探测器，扫延时测跨源 raw HOM；不后选择、不扣背景。固定探测/滤波/线路/温控同 B1。同时测各自单源自干涉作为对照。",
+      "sample_size": "≥5 个延时点 × 每点 ≥10^4 符合 × 3 次重复；单源自干涉对照同规模。",
+      "control": "单源自干涉（同装置）作为上界对照；可区分光子对照（distinguishable）作为下界；温控 ±10 mK。",
+      "measurement_protocol": "①两源独立锁定到同一波长/偏振/时间窗；②扫延时记录符合；③raw 可见度=(C_max−C_min)/C_max，不后选择；④与单源自干涉 raw 可见度同表对比；⑤记录两源波长/偏振失配与漂移。",
+      "metrics": "跨源 raw HOM 可见度 %、单源自干涉 raw HOM %、波长/偏振失配、1 h 内可见度漂移。",
+      "success_criterion": "Go：跨源 raw HOM ≥90% 且 1 h 漂移 ≤5 个百分点；若 80%—90% 为条件 Go（需波长/偏振锁定）；<80% 为 No-Go。",
+      "failure_interpretation": "若跨源 raw HOM <80% 且单源自干涉高，说明失配来自源间波长/偏振/时间不可控，多源融合路线受阻；若单源自干涉也低，说明源本身退相干，回到 B2 查口径。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://www.nature.com/articles/s41563-025-02398-1",
+        "https://www.nature.com/articles/s41586-025-08820-7",
+        "https://arxiv.org/abs/2510.09251"
+      ]
+    }
+  ],
+  "go_no_go": {
+    "go_threshold": "B1 中至少一个源同时满足 光纤后效率 ≥30%、raw HOM ≥90%、每秒可用事件 ≥10^5 events/s、1 h 漂移 ≤5%；且 B2 至少两源 ΔHOM ≥5 个百分点并解释 headline 差距 ≥50%；且 B5 跨源 raw HOM ≥90%（或 80%—90% 条件 Go）。",
+    "no_go_threshold": "所有源光纤后效率 <10% 或 raw HOM <80%；或 B1 排序与 headline 完全一致且差异远超合并不确定度（拒绝 C1）；或 B5 跨源 raw HOM <80% 且单源自干涉高（多源融合受阻）。",
+    "decision_deadline": "2027-05-31"
+  },
+  "run_order": [
+    {
+      "milestone": "M0",
+      "goal": "夹具对表与测量链定标：SNSPD 原位自校准、滤波/线路/光纤逐段透射、参考源验证 raw 与 post-selected 两分支。",
+      "runs": "B1 的 control + B2 的模拟注入 + B4 的链路对表（各 1 轮）",
+      "gate": "参考源复现偏差 ≤3 个百分点、两分支门可失败（注入错误必红），否则先修夹具。",
+      "risk": "夹具损耗/温漂被误当成源差异；用参考源与重复装拆对照拦截。"
+    },
+    {
+      "milestone": "M1",
+      "goal": "四源同尺矩阵主测（B1）+ 双口径分解（B2）。",
+      "runs": "B1 36 组 + B2 72 条结果",
+      "gate": "B1 四源四维度矩阵带误差棒；存在排序反转即支持 C1，否则转 M4 复核。",
+      "risk": "源模块更换引入对准误差；用重复装拆对照量化。"
+    },
+    {
+      "milestone": "M2",
+      "goal": "长时稳定性（B3）：1 h 全源 + 24 h 过门源。",
+      "runs": "B3 4×(1 h) + 过门源 24 h",
+      "gate": "至少一个源 24 h 漂移 ≤10%、占空比 ≥90%。",
+      "risk": "24 h 长跑中环境突变；温控/泵浦日志作协变量，参考源周期回测。"
+    },
+    {
+      "milestone": "M3",
+      "goal": "跨源原始 HOM（B5）+ Jiuzhang 4.0 组分归因（B4）。",
+      "runs": "B5 5 延时点×3 + B4 逐段 3 次",
+      "gate": "B5 raw HOM ≥90%（或条件 Go）；B4 闭合差 ≤2 个百分点。",
+      "risk": "B4 原始数据/代码不足；不足则标注未覆盖，不补写。"
+    },
+    {
+      "milestone": "M4",
+      "goal": "裁决与可证伪结论：汇总四维度矩阵，按 go/no-go 阈值判 C1/C2；不一致则复核口径而非加实验。",
+      "runs": "汇总 + 1 轮独立复算",
+      "gate": "结论与阈值一致；跨口径数字未相减；未覆盖项显式列出。",
+      "risk": "口径混用导致假结论；强制同列比较与三列（原文/实测/推算）分离。"
+    }
+  ],
+  "key_risks": [
+    {
+      "risk": "把不同口径数字直接相减或排名（器件 vs 光纤后、片上 vs 探测器端、raw vs post-selected），得出错误占优结论。",
+      "mitigation": "强制同尺矩阵同列比较；B2 双口径同表；B4 三列（原文报告/本次实测/推算残差）分离；任何跨口径算术在产物中显式禁止并标注。"
+    },
+    {
+      "risk": "夹具（探测/滤波/线路/耦合）损耗与温漂被误归因为源性能差异。",
+      "mitigation": "M0 参考源对表 + 重复装拆对照 + 温控/泵浦日志协变量；参考源复现偏差 >3 个百分点即阻塞。"
+    },
+    {
+      "risk": "24 h 长跑中环境突变或源退化（QD 闪烁、SPDC 电荷光栅、LN 未验证）导致数据不可用。",
+      "mitigation": "1 h 门先过再 24 h；参考源每 6 h 回测；占空比与刷新次数显式记录；退化即判该源稳定性 No-Go 而非弃整个实验。"
+    },
+    {
+      "risk": "Jiuzhang 4.0 原始数据/代码不足以独立复现完整验证统计，组分归因无法闭合。",
+      "mitigation": "B4 标注「未覆盖：完整验证统计不可独立复现」；只用原文直接报告值 + 同 run 实测 + 明确标注的推算残差，不外推。"
+    },
+    {
+      "risk": "跨源 HOM 需要波长/偏振/时间窗锁定，锁定失败被误读为源不可区分性差。",
+      "mitigation": "B5 同时报单源自干涉上界与可区分下界；失配量（波长/偏振/漂移）与 raw HOM 同表，区分「失配」与「退相干」。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "High-efficiency single-photon source above the loss-tolerant threshold for efficient linear optical quantum computing",
+      "url": "https://www.nature.com/articles/s41566-025-01639-8",
+      "date": "2025-02-28"
+    },
+    {
+      "title": "A quantum-coherent photon–emitter interface in the original telecom band",
+      "url": "https://arxiv.org/abs/2510.09251",
+      "date": "2025-10-10"
+    },
+    {
+      "title": "A manufacturable platform for photonic quantum computing",
+      "url": "https://www.nature.com/articles/s41586-025-08820-7",
+      "date": "2025-02-26"
+    },
+    {
+      "title": "Down-converted photon pairs in a high-Q silicon nitride microresonator",
+      "url": "https://www.nature.com/articles/s41586-025-08662-3",
+      "date": "2025-03-19"
+    },
+    {
+      "title": "Integrated bright source of polarization-entangled photons using lithium niobate photonic chips",
+      "url": "https://arxiv.org/abs/2506.23625",
+      "date": "2025-06-30"
+    },
+    {
+      "title": "Large-scale quantum dot–lithium niobate hybrid integrated photonic circuits enabling on-chip quantum networking",
+      "url": "https://www.nature.com/articles/s41563-025-02398-1",
+      "date": "2025-11-04"
+    },
+    {
+      "title": "Electrically triggered spin–photon devices in silicon",
+      "url": "https://www.nature.com/articles/s41566-025-01752-8",
+      "date": "2025-09-11"
+    },
+    {
+      "title": "Gaussian boson sampling with 1,024 squeezed states in 8,176 modes (Jiuzhang 4.0)",
+      "url": "https://www.nature.com/articles/s41586-026-10523-6",
+      "date": "2026-05-13"
+    },
+    {
+      "title": "Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling",
+      "url": "https://arxiv.org/abs/2508.09092",
+      "date": "2025-08-12"
+    },
+    {
+      "title": "Raw data of “Robust quantum computational advantage with programmable 3050-photon Gaussian boson sampling” (USTC)",
+      "url": "https://quantum.ustc.edu.cn/web/node/1227",
+      "date": "2025-08-20"
+    },
+    {
+      "title": "Surpassing 99% detection efficiency by cascading two superconducting nanowires on one waveguide with self-calibration",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12533016/",
+      "date": "2025-10"
+    },
+    {
+      "title": "Entangling quantum memories over 420 km in fiber",
+      "url": "https://arxiv.org/abs/2504.05660",
+      "date": "2025-04-08"
+    },
+    {
+      "title": "A Metropolitan-scale Multiplexed Quantum Repeater with Bell Nonlocality",
+      "url": "https://arxiv.org/abs/2508.17940",
+      "date": "2025-08-25"
+    },
+    {
+      "title": "Deterministic quantum dot single-photon sources: operational principles and state-of-the-art specifications",
+      "url": "https://arxiv.org/abs/2511.23232",
+      "date": "2025-11-28"
+    }
+  ],
+  "open_questions": [
+    "未覆盖：arXiv 2604.12330（经典近似算法对 2026 实验的适用边界）本次 URL 无法解析（curl 返回 000），未取得原文，故不引用其结论；2604.12330 只验证到 1152 模式、不能直接外推到 8176 模式这一点沿用 frontier JSON 记录，未独立复核。",
+    "未覆盖：Jiuzhang 4.0 的 51% 系统效率缺少原文直接给出的源/滤波/线路/探测四组分分解；本设计用同 run 逐段实测 + 明确标注的推算残差闭合，原文是否公开完整分解仍未确认。",
+    "未覆盖：99.73% 片上 SNSPD 的晶圆良率、低温封装功耗、阵列一致性与系统暗计数仍缺公开数据（open_questions 第 2 条），本实验只把 SNSPD 当固定探测环节，不回答其可制造性。",
+    "未覆盖：2025 年 4×4 mesh 校准扩展到 64/256 端口单光子线路的重构时间/热漂移/控制线标度（open_questions 第 3 条），本设计固定线路不扫端口数。",
+    "未覆盖：硅 T 中心电注入能否同时提升 209 cps 与非后选择 SPAM 并完成远程自旋纠缠（open_questions 第 6 条）；本设计只对 QD/SFWM/SPDC/LN 四源做同尺，不含 T 中心。",
+    "未覆盖：城域 QKD 现场优势是否来自去除同步硬件本身（open_questions 第 7 条）与 14.5 km/420 km 存储的运维指标（open_questions 第 8 条），属于网络层，不在四源同尺范围内。",
+    "口径提醒：本产物所有跨源比较均在同一口径列内进行；QD 71.2% 器件效率、SFWM 26% Klyshko、SPDC 795 kHz 片上对率、LN 508.5 MHz/mW 分属不同口径，禁止直接相减或排名。"
+  ]
+}

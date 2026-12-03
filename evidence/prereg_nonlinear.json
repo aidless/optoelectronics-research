@@ -1,0 +1,79 @@
+{
+  "direction": "非线性光子与拓扑光子",
+  "generated_at": "2026-12-01",
+  "slug": "nonlinear",
+  "source_experiment_json": "deevexp_nonlinear.json",
+  "source_audit_json": "audit_nonlinear.json",
+  "research_question": "TFLN 能否在同一封装内≥3片、零逐器件调参条件下把光纤-光纤 χ² 效率稳定做到>1000 %/W（较152 %/W基线6.58倍）并跨批可复现？",
+  "platform": "OSF Preregistration（验证性；筛选用 P0）",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "同一封装≥3片 η_f2f 每片≥1000 %/W、片间极差<3 dB、零加热器调参、跨2晶圆批可复现。",
+      "direction": "系统级效率达标且可复现",
+      "rationale": "审计复算1000/152=6.58倍；效率乘积205.4/3627.5不闭合，须先实测闭合。"
+    },
+    {
+      "id": "H0",
+      "statement": "η_f2f≤1000 %/W 或仅片内达标/片间极差≥3 dB/需逐器件调参/仅单晶圆批通过。",
+      "direction": "高效率不可复现或不可系统集成",
+      "rationale": "逐器件调参或单批通过不构成平台结论。"
+    }
+  ],
+  "design": {
+    "type": "单批随机12片筛选→同封装3片主测（非耗尽区二次拟合）",
+    "iv": "晶圆批、片、温度（25/40/60°C）",
+    "dv": "η_f2f=P_SH,out,fiber/(P_FH,in,fiber)²",
+    "controls": "同封装、同校准功率计/OSA、锁定后零加热器调参；P_FH<10 mW",
+    "blinding": "筛选者盲于片在晶圆上的位置",
+    "randomization": "12片随机抽取，预冻清单"
+  },
+  "sampling": {
+    "target_n": "1批随机12片筛选→3片同封装主测；每片≥20功率点×3温度×3次重复",
+    "power_analysis": "二次拟合 R²>0.98、SH消耗<10% 为功效代理；3片为审计定的最小可判样本",
+    "stopping_rule": "任一片<1000 %/W 或片间≥3 dB 或调参>0→No-Go，不进2批扩展",
+    "exclusion_criteria": "预定义：非耗尽区外点、R²≤0.98、SH消耗≥10% 的点剔除；剔除在拟合前完成",
+    "missing_data": "缺温度点不插补，整片重测"
+  },
+  "analysis_plan": {
+    "primary_model": "P_SH = η·P_FH²（非耗尽区最小二乘）；η_f2f 为光纤连接器处比值；报告 η_onchip 为诊断",
+    "assumption_checks": "残差检异方差；功率计交叉校准；R² 与 SH 消耗比阈",
+    "multiplicity": "3片 max/min 极差为单一判据；批间为第二必要端点，intersection-union",
+    "effect_size": "η_f2f、片间 dB 极差、热循环保持率",
+    "confirmatory": "3片效率、片间极差、零调参为验证性",
+    "exploratory": "η_onchip 诊断、热漂移为探索性"
+  },
+  "contingencies": [
+    "若二次拟合 R²<0.98→缩窄功率窗重测，不改 η 门",
+    "若热循环后保持率<90%→附加稳定性门，仍以主效率为 Go 必要",
+    "若效率乘积仍不闭合→保留 CALIBER_CONFLICT 标注，不宣称机制"
+  ],
+  "frozen_go_no_go": {
+    "go": "3片全部 η_f2f≥1000 %/W 且片间 max/min≤2（<3 dB）且逐器件加热器调参次数=0",
+    "no_go": "任一片<1000 %/W 或片间极差≥3 dB 或需逐器件调参或仅单批→停2批扩展",
+    "decisive_metric": "η_f2f、片间极差、调参次数、通过率"
+  },
+  "results_blind_template": [
+    "[RESULTS TO BE INSERTED: 各片 η_f2f 与 R²]",
+    "[RESULTS TO BE INSERTED: 片间极差与调参次数]",
+    "[RESULTS TO BE INSERTED: Go/No-Go]"
+  ],
+  "deviation_reporting": "任何功率窗调整、片替换、温度点增删须记录；改 η 定义（f2f↔onchip）视为口径变更，结果标 exploratory。",
+  "sources": [
+    "https://arxiv.org/abs/2511.17327",
+    "https://doi.org/10.1364/OL.561750",
+    "https://doi.org/10.1038/s41565-023-01525-w",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12714032/",
+    "https://www.nature.com/articles/s41467-026-71688-2",
+    "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-71688-2/MediaObjects/41467_2026_71688_MOESM1_ESM.pdf",
+    "https://www.nature.com/articles/s41377-024-01653-5",
+    "https://www.nature.com/articles/s41377-025-02175-4",
+    "https://arxiv.org/abs/2501.05756",
+    "https://www.nature.com/articles/s41586-025-09620-9",
+    "https://www.nature.com/articles/s42254-025-00889-3",
+    "https://arxiv.org/abs/2510.23796",
+    "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-9-19546",
+    "https://doi.org/10.1515/nanoph-2025-0105",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12960216/"
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "direction": "超表面/平面光学实验压力测试",
+  "generated_at": "2026-11-26",
+  "source_experiment_json": "outputs/deep-research/deevexp_metasurface.json",
+  "audit_summary": {
+    "total_blocks": 4,
+    "keep": 0,
+    "revise": 4,
+    "drop": 0,
+    "main_defect": "B1/B2 的 Go 判据把“as-built 重仿真残差”与“受控梯度回归斜率”当成两个独立确认，但二者共用同一批 as-built 几何输入与同一求解器，误差同向；B3 的 L2 与 B1 臂C 物理层重叠，F_model 与 F_fab 不是独立证伪；B2 的 η_pred 在 4 档内由同一 as-built 模型生成，斜率 b 的置信区间未预注册，df=22 下 b∈[0.8,1.2] 不是无假设可达；B4 为 NICE-TO-HAVE 却出现在 Go 条件里，形成“可选块否决必选结论”。",
+    "confidence": "中"
+  },
+  "block_audits": [
+    {
+      "id": "B1",
+      "verdict": "修改",
+      "severity": "critical",
+      "issues": [
+        {
+          "type": "循环论证",
+          "problem": "臂B/臂C 用实测几何驱动同一求解器，若几何表征系统偏差（SEM CD 偏差、AFM 高度偏差、椭偏 n,k 拟合误差）与效率测量偏差同向，F_fab 会被系统性抬高；B2 虽用受控梯度夹逼，但 B2 的 η_pred 同样来自 as-built 模型，不能独立排除 B1 的几何吸收误差。",
+          "evidence": "deevexp_metasurface.json B1 design: ΔGAP_B=η_asbuilt_sim−η_meas; F_fab=(ΔGAP_A−ΔGAP_B)/ΔGAP_A；B2 design: η_pred 由 as-built 仿真冻结后回归 η_meas=a+b·η_pred；两处 as-built 输入同源。"
+        },
+        {
+          "type": "样本量",
+          "problem": "36 器件（两平台）做 F_fab 点估计可行，但 Go 要求两平台同时 F_fab≥0.8 且未给 F_fab 的置信区间或最小可检测效应；若批间 σ 为 1–2 pp，单平台 18 器件对 0.8 的 95% CI 下界可能低于 0.5，No-Go/Go 边界会被噪声翻转。",
+          "evidence": "B1 sample_size: 2片×3芯片×3镜=18/平台；success_criterion 只写点估计 F_fab≥0.8，无 CI；run_order M4 才补自助法 CI，晚于判决。"
+        },
+        {
+          "type": "口径",
+          "problem": "P2 基线写成 22.4–29.1% 区间，但 success_criterion 只用 29.1% 算残差≤3.82 pp；若以 22.4% 为基线，同样 F_fab≥0.8 对应残差≤2.48 pp，阈值宽 1.34 pp，判决对基线选择敏感。",
+          "evidence": "current_baseline: P2 仿真 22.4–29.1%；B1 success_criterion: 按 29.1% 基线，残差≤3.82 pp；实算 0.2×(29.1−10)=3.82，0.2×(22.4−10)=2.48。"
+        },
+        {
+          "type": "数据不可得",
+          "problem": "逐单元 as-built 几何（CD/侧壁角/高度/LWR/实测 n,k）与配对效率无公开数据集，全部依赖自建；若 SEM/AFM/椭偏排期滑期，B1 无法在 7 个月内完成，但 run_order 未给 M1/M2 的几何表征产能下限（器件/周）。",
+          "evidence": "open_questions[1]: 未覆盖可复算 as-built 几何与配对效率；B1 measurement_protocol 要求每器件≥200 单元 CD+侧壁角、5 条≥2μm 粗糙度线扫；run_order M1 仅 1 个月。"
+        }
+      ],
+      "recalculation": "输入：P1 91.2−80.39=10.81 pp；P2 29.1−10=19.1 pp。公式：Go 残差=0.2×ΔGAP_A。算得 P1≤2.162 pp（文档 2.16）、P2≤3.820 pp（文档 3.82）；No-Go 残差=0.5×ΔGAP_A，P1≥5.405 pp（文档 5.41）、P2≥9.55 pp。算术自洽，但 P2 若取 22.4% 下限，Go 残差≤2.48 pp，文档未声明取上限。",
+      "required_fix": "预注册 F_fab 的 95% CI 下界≥0.8 而非点估计；明确 P2 判决用 29.1% 还是 22.4% 并冻结；补充 M1 几何表征产能下限与滑期 stop-rule；增加与 as-built 独立的弱形式检验（如仅测 CD 不测 n,k 的臂B'）以暴露几何吸收。",
+      "residual_risk": "即使加 CI，36 器件仍可能不足以把 F_fab 的 CI 压到 Go/No-Go 边界外；需 M0 用历史数据做功效分析。"
+    },
+    {
+      "id": "B2",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "样本量",
+          "problem": "4 档×6 器件/平台，回归 df=22；未给斜率 b 的标准误或最小可检测斜率。若 η_pred 的档间 spread 小（例如 CD ±10 nm 只动 1–2 pp），b 的 95% CI 会横跨 0.8–1.2，Go 不可达。",
+          "evidence": "B2 design: CD −20/−10/0/+10 nm、侧壁角 88/89/90/91°；sample_size 4×6=24/平台；success b∈[0.8,1.2] 且 R²≥0.8；无 se(b) 公式。实算 df=24−2=22。"
+        },
+        {
+          "type": "混杂",
+          "problem": "工艺梯度同时改 EBL 剂量与 ICP CHF3:O2 比，CD、侧壁角、粗糙度、材料损伤同向变化；回归 η_meas~η_pred 的 b 是“几何+材料+损伤”的混合响应，不能单独归因给几何。",
+          "evidence": "B2 design: EBL 剂量与 ICP 刻蚀 CHF3:O2 比系统偏移，制造 CD 偏差约 −20/−10/0/+10 nm、侧壁角约 88/89/90/91°；metrics 只列 b、R²。"
+        },
+        {
+          "type": "阈值不可达",
+          "problem": "R²≥0.8 与 b∈[0.8,1.2] 同时成立，要求 η_pred 与 η_meas 近似 1:1 且档间噪声小；但 η_pred 来自同一 as-built 模型，若模型有系统偏置 a≠0，b 仍可在区间而 R² 被 a 拉低，或反之；文档未预注册 a 的可接受范围。",
+          "evidence": "B2 design: η_meas=a+b·η_pred；success_criterion 只约束 b 与 R²，未约束 a；control 只写 η_pred 冻结。"
+        }
+      ],
+      "recalculation": "输入：4 档×6×2 平台=48，加零偏差 6×2=12，合计 60（与 M3 60 一致）。df=24−2=22。若 η_pred 档间极差为 Δ，粗略 se(b)≈σ_resid/(sqrt(Σ(x−x̄)^2))；文档未给 σ_resid 与 Δ，无法判定 b∈[0.8,1.2] 可达。",
+      "required_fix": "预注册 se(b) 与最小档间 Δη_pred；把 a 纳入等价区间（如 |a|≤1 pp）；增加单因素臂（只变 CD、固定侧壁/粗糙度）或把材料损伤作为协变量；否则把 B2 降级为支持性而非 MUST。",
+      "residual_risk": "即使加单因素臂，流片 4 档仍可能档间 Δη_pred 太小，需要 M0 先做 1 档试片估 Δ。"
+    },
+    {
+      "id": "B3",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "循环论证",
+          "problem": "B3 的 L2（实测 n,k + HSQ + NOA61 + 粗糙度 + 非局域耦合）与 B1 臂C 物理层重叠；若 B1 的 F_fab 高是因为 as-built 吸收模型误差，B3 的 F_model 也会因同一 L2 而偏高，两个“独立”判据不独立。",
+          "evidence": "B1 臂C: as-built + 椭偏 n,k + HSQ + NOA61(n=1.56) + 粗糙度散射；B3 L2: 再加入 HSQ 盖层、NOA61 胶层、表面粗糙度散射、非局域耦合；F_model=[η_nominal_sim−η_model(L2,best)]/ΔGAP_A。"
+        },
+        {
+          "type": "口径",
+          "problem": "L0 要求复现 P1 91.2%、P2 22.4–29.1% 作为正确性门槛，但原文 P2 是区间且可能含未公开库筛选；若 L0 复现失败，文档说先排查实现，却未定义“排查多久算失败”与 M0 stop-rule，B3 会无限期挂起。",
+          "evidence": "B3 control: L0 必须复现已发表名义值；run_order M0 gate: 名义值复现失败则不进入 M1；risk: 原文名义效率可能含未公开库筛选规则。"
+        },
+        {
+          "type": "阈值不可达",
+          "problem": "F_model≤0.3 要求 L2 最多解释 30% 名义差距；但若 L0 本身比发表值低 2–3 pp（网格/材料卡），F_model 的分母 ΔGAP_A 与分子 η_nominal_sim 都漂移，0.3 阈值失去绝对意义。",
+          "evidence": "B3 metrics: F_model、各层效率增量；success F_model≤0.3；无 L0 偏差容忍带。"
+        }
+      ],
+      "recalculation": "无原始仿真数据，未复算 F_model；仅核公式：F_model=[η_nominal_sim−η_model(L2,best)]/ΔGAP_A，与 B1 F_fab 分母相同，分子均依赖 as-built/L2 输入。",
+      "required_fix": "把 B3 改为“名义几何+仅加材料色散”与“名义几何+仅加盖层/胶层”分层，避免与 B1 臂C 完全重叠；为 L0 设复现窗口（如 P1 90–92%、P2 21–30%）与最长排查时限；预注册 L0 偏差下 F_model 的敏感性。",
+      "residual_risk": "分层后 F_model 可能更小，导致 C2 更容易通过，需同时报告每层增量而非只报 best。"
+    },
+    {
+      "id": "B4",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "口径",
+          "problem": "B4 标 NICE-TO-HAVE，但 go_threshold 写“若执行 B4，另需 σ_lab≤1 pp、Δ_def≤2 pp”，no_go_threshold 又写 B4 σ_lab/Δ_def≥5 pp 即 No-Go；可选块能否决必选结论，逻辑不一致。",
+          "evidence": "B4 priority: NICE-TO-HAVE；go_threshold: 若执行 B4，另需…；no_go_threshold: 或 B4 σ_lab/Δ_def≥5 pp。"
+        },
+        {
+          "type": "样本量",
+          "problem": "6 器件×3 实验室×3 口径=54/平台，108 总；但 σ_lab 是实验室间标准差，3 实验室只有 2 个自由度，σ_lab≤1 pp 的估计极不稳定；Δ_def 是 3 口径极差，n=3 的极差抽样分布很宽。",
+          "evidence": "B4 sample_size: 每平台 6×3×3=54，两平台 108；metrics: σ_lab、Δ_def；success σ_lab≤1 pp 且 Δ_def≤2 pp。实算 6×3×3×2=108。"
+        },
+        {
+          "type": "数据不可得",
+          "problem": "三独立实验室 SOP、标准片往返、功率计溯源未在 M0/M1 落实；若 B4 真执行，7 个月内与 B1/B2/B3 抢同一批器件，排期冲突未建模。",
+          "evidence": "B4 design: 同一批器件在 3 个独立实验室按统一 SOP 复测；run_order M1 仅 1 个月做 SOP；M2 3 个月主实验。"
+        }
+      ],
+      "recalculation": "输入 6×3×3×2=108，与文档一致。σ_lab 自由度=3−1=2；Δ_def 为 n=3 极差。未给原始测量，未复算 σ_lab/Δ_def。",
+      "required_fix": "把 B4 从 Go/No-Go 主判据中摘出，改为“若 σ_lab≥5 pp 则暂停归因”的旁路审计；或把 B4 升为 MUST 并给 3 实验室×6 器件的功效分析；明确 B4 不否决 B1–B3 的 Go。",
+      "residual_risk": "若降级为旁路，口径假象可能仍抬高 F_fab；需至少保留单实验室双口径对照。"
+    }
+  ],
+  "threshold_checks": [
+    {
+      "metric": "P1 B1 Go 残差",
+      "formula": "0.2×(91.2−80.39)",
+      "computed": "2.162 pp（文档 2.16）",
+      "verdict": "可达",
+      "source_url": "https://www.nature.com/articles/s41467-025-62539-7"
+    },
+    {
+      "metric": "P2 B1 Go 残差（按 29.1% 基线）",
+      "formula": "0.2×(29.1−10)",
+      "computed": "3.820 pp（文档 3.82）",
+      "verdict": "可达",
+      "source_url": "https://www.nature.com/articles/s41377-024-01731-8"
+    },
+    {
+      "metric": "P2 B1 Go 残差（按 22.4% 基线）",
+      "formula": "0.2×(22.4−10)",
+      "computed": "2.480 pp（文档未声明）",
+      "verdict": "待M0冻结",
+      "source_url": "https://www.nature.com/articles/s41377-024-01731-8"
+    },
+    {
+      "metric": "B2 回归自由度",
+      "formula": "4×6−2",
+      "computed": "df=22；未预注册 se(b) 与最小 Δη_pred，b∈[0.8,1.2] 可达性未定",
+      "verdict": "待M0冻结",
+      "source_url": "outputs/deep-research/deevexp_metasurface.json"
+    },
+    {
+      "metric": "B3 L0 复现窗口",
+      "formula": "P1 91.2%、P2 22.4–29.1%",
+      "computed": "未给容忍带；若 L0 偏低 2–3 pp，F_model≤0.3 阈值漂移",
+      "verdict": "待M0冻结",
+      "source_url": "https://www.nature.com/articles/s41467-025-62539-7"
+    },
+    {
+      "metric": "B4 σ_lab 自由度",
+      "formula": "3−1",
+      "computed": "df=2；σ_lab≤1 pp 估计不稳定；Δ_def 为 n=3 极差",
+      "verdict": "待M0冻结",
+      "source_url": "outputs/deep-research/deevexp_metasurface.json"
+    },
+    {
+      "metric": "Go 联合判据独立性",
+      "formula": "B1∩B2∩B3",
+      "computed": "B1 臂C 与 B3 L2 共享 as-built/材料/盖层输入；B2 η_pred 与 B1 as-built 同源；联合 Go 不是三次独立确认",
+      "verdict": "不可达",
+      "source_url": "outputs/deep-research/deevexp_metasurface.json"
+    }
+  ],
+  "minimal_pilot": {
+    "hypothesis": "H1 的可证伪切片：在单平台（P1）上，as-built 重仿真残差≤0.2×名义差距，且一档受控 CD 偏移产生可分辨的 η_meas 变化；不要求两平台同时闭合。",
+    "runs": "P1 单平台：3 器件×2 臂（臂A 名义仿真、臂B as-built 仿真+实测）+ 1 档 CD 偏移（0/+10 nm）×3 器件；同一求解器、同一效率口径；仿真者对实测盲化。",
+    "sample_size": "9 器件（3 基线配对 + 3 CD+10nm + 3 重复片），每器件≥200 单元 SEM CD + 1 条 AFM 粗糙度线扫；n=3 仅作可行性，不作判决。",
+    "decisive_metric": "ΔGAP_A、ΔGAP_B、F_fab 点估计；CD+10nm 档 η_meas 与 η_pred 的方向一致性（不要求 b 区间）。",
+    "go_threshold": "3 个基线器件 as-built 残差均≤3 pp（≈0.28×10.81，pilot 放宽）且 CD+10nm 档 η_meas 下降方向与 η_pred 一致；否则停，先修几何/效率 SOP。",
+    "no_go_threshold": "基线 as-built 残差均>5.41 pp（0.5×gap）或 CD 档方向不一致；停，转查求解器/口径，不进入 M2 全量流片。",
+    "prerequisites": [
+      "M0 名义仿真 P1 复现 91.2%±1 pp 并冻结效率积分口径",
+      "SEM CD 重复性 σ≤2 nm（3 器件×5 次）",
+      "功率计交叉校准≤0.5 pp",
+      "预注册 as-built 几何与 η_pred 冻结表"
+    ],
+    "estimated_effort": "仿真：RCWA/Lumerical 各 1 套名义+as-built，网格收敛 3 点；流片：1 批 P1 3+3 器件，EBL/ICP 单档偏移；测量：SEM/AFM/椭偏各 1 台机时约 3 天，效率+几何配对 9 器件×2 次；人力：仿真 0.5 人月、工艺 0.5 人月、测量 0.5 人月；不含美元。",
+    "stop_rule": "M0 名义复现失败或 CD 重复性>2 nm 或 pilot Go 未达，即停并冻结复盘；pilot 通过才申请 M2 全量 36 器件+48 梯度器件。"
+  },
+  "open_questions": [
+    "未覆盖：Zhang SI Note 5 三因素定量拆分表；本轮未取到 SI，B2 受控梯度替代。",
+    "未覆盖：可复算 as-built 几何与配对效率公开数据集；需自建。",
+    "未覆盖：metalens 效率实验室间 round-robin 标准口径；B4 自建 SOP，但 3 实验室 df=2。",
+    "未覆盖：B2 档间 η_pred 极差与残差 σ 的先验估计；无 M0 试片数据，b 可达性待冻结。",
+    "未覆盖：P2 判决基线取 22.4% 还是 29.1%；文档 success_criterion 只按 29.1% 算，需 M0 明确。"
+  ]
+}

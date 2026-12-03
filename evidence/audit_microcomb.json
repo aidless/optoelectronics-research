@@ -1,0 +1,275 @@
+{
+  "direction": "微腔光频梳实验压力测试",
+  "generated_at": "2026-11-26",
+  "source_experiment_json": "outputs/deep-research/deevexp_microcomb.json",
+  "audit_summary": {
+    "total_blocks": 5,
+    "keep": 0,
+    "revise": 5,
+    "drop": 0,
+    "main_defect": "统计阈值本身可复算且内部一致，但推断链有三处断点：field级26/64被用作die级主张的背景比较、20%事后剔除和M0未冻结的固定泵功率/失谐启动定义可改变分子、Qi模态与FSR零失败的判据缺预注册口径。k≥96/100在真实良率0.90时通过概率仅约2.4%，门实际要求真值约97%，原文已写出该功效却没有把它转成预注册功效分析。",
+    "confidence": "中"
+  },
+  "block_audits": [
+    {
+      "id": "B1",
+      "verdict": "修改",
+      "severity": "critical",
+      "issues": [
+        {
+          "type": "口径",
+          "problem": "26/64是reticle field级起梳计数，B1主端点是裸片级turnkey成功；原文虽声明不得合并检验，却仍把0.41基线写进C1「从约41%提升」并被go_no_go采用，缺同foundry die级旧配方基线。",
+          "evidence": "outputs/deep-research/deevexp_microcomb.json selected_bottleneck.current_baseline + B1.control；26/64=0.4062；原文open_questions[0]已标未覆盖。"
+        },
+        {
+          "type": "样本量",
+          "problem": "允许≤20%入组片因耦合/探针失效剔除；若剔除与工艺相关，96/100分析样本在最坏情形仅为96/120=0.800，CP下界0.71719远低于0.90。",
+          "evidence": "outputs/deep-research/deevexp_microcomb.json B1.design/sample_size；重算 CP lower=Beta^{-1}(0.025,96,25)=0.71719。"
+        },
+        {
+          "type": "阈值不可达",
+          "problem": "k≥96是严格门：真实p=0.90时通过概率0.0237，p=0.95时0.4360，p=0.97时0.8179；若主张可达>90%但按80%功效设计，目标真值须接近0.97。",
+          "evidence": "B1.design 功效反算；独立重算 P(K≥96|n=100,p)=binom.sf(95,100,p)。"
+        },
+        {
+          "type": "混杂",
+          "problem": "固定泵功率mW与失谐扫描范围留到M0，但又要求turnkey=单次触发且人工微调记失败；若启动序列包含失谐扫描，判据自相矛盾，且用主样本定标会按结果改参数。",
+          "evidence": "B1.design/success_criterion 与 open_questions[5]；需独立校准片冻结mW与触发定义。"
+        }
+      ],
+      "recalculation": "CP lower=Beta^{-1}(0.025,k,101-k)：k=96→0.90074（>0.90），k=95→0.88717（<0.90），k=94→0.87397；单侧k=96→0.91080。对0.41单侧精确二项：k=50→0.04279，k=96→0.00000000。P(K≥96)：p=0.90 0.0237，0.95 0.4360，0.97 0.8179，0.99 0.9966。",
+      "required_fix": "M0用独立校准片冻结泵功率、触发定义和失谐规则，明确turnkey不得含人工/扫描失谐；主分析按入组120全样本计（剔除=失败），敏感性另报；补同lot旧配方die级基线或把C1改为「相对field级背景的探索性观察」，不得直接宣称从41%提升。把约97%真值写入预注册功效目标。",
+      "residual_risk": "即使通过，仍只覆盖盲态单次启动，不覆盖封装后稳定性；field分层若与配方共变，die级因果仍依赖B2。"
+    },
+    {
+      "id": "B2",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "循环论证",
+          "problem": "B2被B1列为Go必要条件，但B2使用的是同一批旧/新晶圆；若B1抽片坐标与B2配对坐标重叠，两次检验共享样本，McNemar不能独立排除抽片偏差。",
+          "evidence": "B1.success_criterion 引用 B2；B2.design「与B1同批晶圆」；需预注册样本互斥或联合分析。"
+        },
+        {
+          "type": "样本量",
+          "problem": "b+c≥20只防极少不一致对凑显著，未给效应量对应功效；b=20,c=8恰好显著但净翻转仅12/100，不足以单独支撑强因果。",
+          "evidence": "B2.metrics；McNemar重算 b=25,c=5 p=0.00032，20,8 p=0.03570，22,10 p=0.05010。"
+        },
+        {
+          "type": "混杂",
+          "problem": "旧/新晶圆即使同lot仍有工艺批次外差异；field编号配对只在两片间平衡坐标，不能区分配方效应与晶圆间随机差。",
+          "evidence": "B2.control；公开基线 https://arxiv.org/abs/2506.20895 仅给field级统计。"
+        }
+      ],
+      "recalculation": "McNemar精确双侧以 b|(b+c)~Bin(b+c,0.5)：(25,5) p=0.00032；(20,8) p=0.03570；(22,10) p=0.05010，与原文一致。",
+      "required_fix": "预注册B1主样本与B2配对样本互斥；若共享则用一次联合模型并说明多重比较；补效应量与功效（至少给b+c分布假设下的检出率），保留第三片未调整晶圆负对照。",
+      "residual_risk": "无法排除晶圆间未测差异，因果词只能限定为「同lot旧/新配方相关改善」。"
+    },
+    {
+      "id": "B3",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "口径",
+          "problem": "Qi模态对0.1×10^6 bin宽和KDE带宽敏感，但「不稳时改用中位数」写在判定之后，构成事后换尺风险；2000次bootstrap只反映抽样变异，不覆盖拟合模型偏差。",
+          "evidence": "B3.design/success_criterion + open_questions[6]。"
+        },
+        {
+          "type": "数据不可得",
+          "problem": "公开基线仅给TE0模态0.84×10^6、TM0 0.69×10^6，无原始Qi分布或晶圆级>5×10^6样本，无法先验校准模态CI或设定合理剔除率。",
+          "evidence": "selected_bottleneck.current_baseline，https://arxiv.org/abs/2506.20895；open_questions[2]标未覆盖。"
+        },
+        {
+          "type": "混杂",
+          "problem": "每片1–3个谐振先平均再以片为单位可避免伪重复，但未预注册模交叉/spike剔除与拟合残差阈值；不同谐振若D_int符号不同，平均值会掩盖双峰。",
+          "evidence": "B3.measurement_protocol。"
+        }
+      ],
+      "recalculation": "6位目标倍率=5e6/0.84e6≈5.95；原文无原始Qi数组，无法独立复算bootstrap CI，标未覆盖；仅能核对阈值与基线比值。",
+      "required_fix": "M0固定唯一主口径（建议中位数/Qi>5e6比例作为主端点，模态仅探索），冻结bin宽、KDE带宽、剔除和残差规则；用仿真注入已知双峰/漂移检验bootstrap是否报不稳；报告拟合残差分层。",
+      "residual_risk": "Q_i提取仍受模交叉和耦合模型影响；若分布多峰，单数字「模态」不能代表晶圆级品质。"
+    },
+    {
+      "id": "B4",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "口径",
+          "problem": "rule-of-three给出的是随机抽样下失败率95%上界，不是「全片所有die都满足|ΔFSR|<100 MHz」的保证；把100片0失败写成全片一致性会越界。",
+          "evidence": "B4.design/success_criterion；1−0.05^(1/100)=0.0295，n=120→0.0247。"
+        },
+        {
+          "type": "阈值不可达",
+          "problem": "预注册目标FSR未给数值，|ΔFSR|相对目标的偏差无法复算；泵模单点FSR也不能代表全波段色散一致性。",
+          "evidence": "B4.design 与 open_questions；https://arxiv.org/abs/2506.20895 基线未给FSR偏差分布。"
+        },
+        {
+          "type": "样本量",
+          "problem": "要求100片max<100 MHz等价于对100个同时成立的联合判断，任一离群即No-Go；原文未说明这是设计目标还是观测统计，也未给测量误差/重复性。",
+          "evidence": "B4.metrics/success_criterion。"
+        }
+      ],
+      "recalculation": "0失败失败率95%上界：n=100 1−0.05^(1/100)=0.02951；n=120 1−0.05^(1/120)=0.02466。该数仅适用于随机抽取的独立die，不适用于分层配额或全片枚举推断。",
+      "required_fix": "冻结目标FSR、泵模序号、频率参考和温度；明确总体是「随机die样本」还是「全部die」，前者用rule-of-three并随机抽样，后者全量测量；增加重复测量误差上界与跨波段若干FSR点作为次要一致性指标。",
+      "residual_risk": "厚度/几何代理与FSR关系若非线性，单一泵模通过仍可能隐藏其他波段色散异常。"
+    },
+    {
+      "id": "B5",
+      "verdict": "修改",
+      "severity": "major",
+      "issues": [
+        {
+          "type": "循环论证",
+          "problem": "用实测几何算D_int再预测起梳态，若同一几何/谱数据同时进入拟合与验证，>80%一致率只是拟合优度，不是独立因果证据。",
+          "evidence": "B5.design/success_criterion；需留出验证片与盲预测。"
+        },
+        {
+          "type": "混杂",
+          "problem": "正常色散负对照若按观测失败反选，或亮/暗分类用仿真预期辅助，会人为制造一致率；原文只说双盲但未冻结选择顺序。",
+          "evidence": "B5.measurement_protocol/design。"
+        },
+        {
+          "type": "其它",
+          "problem": "一致率未给机会校正；当某一观测态占多数时，朴素>80%可低信息量通过。",
+          "evidence": "B5.metrics；需Cohen kappa或条件一致率+95% CI。"
+        }
+      ],
+      "recalculation": "公开基线约10 nm厚度差可翻转D_int符号（selected_bottleneck.current_baseline）；原文无列联表，无法复算一致率或kappa，标未覆盖。仿真值必须与B1/B3/B4实测值分列。",
+      "required_fix": "先冻结仿真输入与符号阈值，用独立验证片做盲预测；报2×2列联表、kappa与95% CI；负对照按预注册D_int阈值入组，不可按结果挑选；维持NICE定位，不改Go判决。",
+      "residual_risk": "即使一致率高，也只能支持机制相容性，不能证明工艺调整通过D_int路径导致良率提高。"
+    }
+  ],
+  "threshold_checks": [
+    {
+      "metric": "双侧95% CP良率下界",
+      "formula": "lower=Beta^{-1}(0.025,k,n-k+1), n=100",
+      "computed": "k=96 0.90074 >0.90；k=95 0.88717 <0.90；门方向正确",
+      "verdict": "可达",
+      "source_url": "https://arxiv.org/abs/2506.20895"
+    },
+    {
+      "metric": "门对真实良率的功效",
+      "formula": "P(K≥96|n=100,p)=binom.sf(95,100,p)",
+      "computed": "p=0.90 0.0237；p=0.95 0.4360；p=0.97 0.8179；p=0.99 0.9966",
+      "verdict": "可达",
+      "source_url": "outputs/deep-research/deevexp_microcomb.json"
+    },
+    {
+      "metric": "vs 41%基线单侧精确二项",
+      "formula": "binomtest(k,100,0.41,alternative=\"greater\")",
+      "computed": "k=50 p=0.04279；k=96 p=0.00000000；但0.41为field级口径，不可当die级真值检验",
+      "verdict": "不可达",
+      "source_url": "https://arxiv.org/abs/2506.20895"
+    },
+    {
+      "metric": "McNemar精确双侧",
+      "formula": "b|(b+c)~Bin(b+c,0.5)",
+      "computed": "b=25,c=5 p=0.00032；20,8 p=0.03570；22,10 p=0.05010",
+      "verdict": "可达",
+      "source_url": "outputs/deep-research/deevexp_microcomb.json"
+    },
+    {
+      "metric": "20%剔除后的最坏CP下界",
+      "formula": "CP lower=Beta^{-1}(0.025,96,120-96+1)",
+      "computed": "96/120=0.800，CP lower=0.71719，不达>0.90",
+      "verdict": "不可达",
+      "source_url": "outputs/deep-research/deevexp_microcomb.json"
+    },
+    {
+      "metric": "FSR零失败失败率上界",
+      "formula": "1−0.05^(1/n)",
+      "computed": "n=100 0.02951；n=120 0.02466；仅对随机样本成立",
+      "verdict": "待M0冻结",
+      "source_url": "https://arxiv.org/abs/2502.10941"
+    },
+    {
+      "metric": "Qi模态相对基线倍率",
+      "formula": "5e6/0.84e6",
+      "computed": "≈5.95倍；无原始Qi样本，bootstrap CI无法独立复算",
+      "verdict": "待M0冻结",
+      "source_url": "https://arxiv.org/abs/2506.20895"
+    },
+    {
+      "metric": "turnkey判据一致性",
+      "formula": "单次触发成功 vs 含失谐扫描启动",
+      "computed": "原文同时写「固定失谐扫描范围」和「单次上电/方波触发、人工微调失败」，定义冲突不可直接执行",
+      "verdict": "待M0冻结",
+      "source_url": "https://arxiv.org/abs/2511.06909"
+    }
+  ],
+  "minimal_pilot": {
+    "hypothesis": "若新配方die级单次触发turnkey良率仍接近field级基线0.41，或旧/新配对无方向性翻转，则正式100片>90%主张不值得启动；若≥18/20且b>c，才进入正式试验。该Pilot只筛可行性，不验证>90%。",
+    "runs": "20对同reticle field旧/新die（共40片）交替上机盲测；独立校准片先冻结固定泵功率；单次上电/方波触发，禁止人工或扫描失谐；逐片OSA谱+重频电谱，失败按MI/无梳/多孤子/暗脉冲/耦合五类互斥编码；每对坐标、测试顺序与判定者盲态锁定。",
+    "sample_size": "20对=40片；入组片一律保留，失效按失败计主分析，另报剔除后敏感性。",
+    "decisive_metric": "新配方k/20、配对不一致对数b/c、失效率、turnkey污染数（含任何失谐扫描即污染）。",
+    "go_threshold": "k≥18/20 且 b>c 且失效率≤20% 且turnkey污染数=0；仅授权进入正式100片设计，不宣称达到>90%。",
+    "no_go_threshold": "k≤17/20、或b≤c、或失效率>20%、或任一成功依赖失谐扫描/人工调谐；立即停止正式试验并回M0修订。",
+    "prerequisites": [
+      "冻结RNG seed与坐标清单",
+      "独立校准片定标泵功率mW和触发定义",
+      "双盲判定与kappa≥0.8",
+      "分析代码与拟合脚本哈希落盘",
+      "原始谱与失败分类留存"
+    ],
+    "estimated_effort": "同一foundry晶圆40片+1次独立基线校准+2名盲态判定，OSA/重频电谱数小时至数日测试量级；未估美元。",
+    "stop_rule": "达到no_go任一条件即停；达到go_threshold仍须完整预注册正式试验，并明示Pilot为探索性筛查、不并入主检验。"
+  },
+  "open_questions": [
+    "同foundry、同lot的die级旧配方turnkey基线未覆盖，26/64 field级不能替代。",
+    "M0固定泵功率mW、失谐范围与单次触发定义尚未冻结，当前不能预注册主检验。",
+    "Qi原始分布与bootstrap实现未提供，模态CI无法独立复算。",
+    "FSR目标值与测量重复性未给出，零失败rule-of-three仅对随机样本成立。",
+    "B5预测-观测列联表与负对照选择规则未提供，无法复算一致率/kappa。",
+    "B1与B2样本是否互斥未说明，共享样本会让两个必要条件失去独立性。"
+  ],
+  "sources": [
+    {
+      "title": "Mechanisms of turnkey soliton generation in self-injection-locked photonic-crystal ring resonators（arXiv:2611.31742）",
+      "url": "https://arxiv.org/abs/2611.31742",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Self-aligned optical microcomb emerging between octave separated lasers（arXiv:2602.05151）",
+      "url": "https://arxiv.org/abs/2602.05151",
+      "date": "2026-10-02"
+    },
+    {
+      "title": "Engineered mode coupling in high-Q microresonators enables deterministic low-repetition-rate soliton microcombs（arXiv:2512.02739）",
+      "url": "https://arxiv.org/abs/2512.02739",
+      "date": "2026-03-27"
+    },
+    {
+      "title": "Compact Turnkey Soliton Microcombs at Microwave Rates via Wafer-Scale Fabrication（arXiv:2502.10941）",
+      "url": "https://arxiv.org/abs/2502.10941",
+      "date": "2025-02-16"
+    },
+    {
+      "title": "Integrated soliton microcombs beyond the turnkey limit（arXiv:2511.06909）",
+      "url": "https://arxiv.org/abs/2511.06909",
+      "date": "2025-11-22"
+    },
+    {
+      "title": "300 mm Wafer-Scale SiN Platform for Broadband Soliton Microcombs Compatible with Alkali Atomic References（arXiv:2506.20895，良率门基线）",
+      "url": "https://arxiv.org/abs/2506.20895",
+      "date": "2025-06-26"
+    },
+    {
+      "title": "Superefficient microcombs at the wafer level（arXiv:2309.02280）",
+      "url": "https://arxiv.org/abs/2309.02280",
+      "date": "2023-09-05"
+    },
+    {
+      "title": "Foundry manufacturing of octave-spanning microcombs（PMC13383798）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13383798/",
+      "date": "2024-09-15"
+    },
+    {
+      "title": "Normal-dispersion TFLN dark pulse / platicon with pulley coupler（Nature Communications 16:2389）",
+      "url": "https://www.nature.com/articles/s41467-025-57736-3",
+      "date": "2025"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "direction": "非线性光子——系统级χ²效率与级联优势的可证伪实验",
+  "generated_at": "2026-11-26",
+  "source_frontier_json": "outputs/deep-research/deepfront_nonlinear.json",
+  "selected_bottleneck": {
+    "title": "GO/NO-GO-1（首选下注）：系统级光纤-光纤χ²效率能否在3年内跨越1000%/W并实现晶圆级可复现",
+    "why_it_matters": "部署价值由系统级光纤-光纤效率与良率决定，片内效率再高也可能被耦合、封装、热漂移和逐器件调参吃掉。验收只看系统级口径：同一封装内≥3片芯片、片间差异<3 dB、无逐器件加热器调参；否则只能算实验室单器件记录，不构成可规模化的前沿突破。",
+    "current_baseline": "TFLN：arXiv:2511.17327 报告含片内与光纤-芯片损耗的光纤-光纤η_sys=152 %/W（NIR→VIS），由η_coup,FH=0.74、η_coup,SH=0.516反推片内η_SHG≈538 %/W；Adapted-poling TFLN 报告片内9500 %/W、系统162 %/W。InGaP：20 mW泵浦下6 mm器件内转换27%、外效率11%，50 mW泵浦下2.5 mm器件内转换55%、外效率22%，拟合归一化内效率70,000–175,000 %/W/cm²，但依赖15个纳米加热器。%/W与%是不同量纲，禁止直接相减或互相替代。",
+    "baseline_url": "https://arxiv.org/abs/2511.17327"
+  },
+  "hypothesis": "H1：在2029-11-26前，TFLN或InGaP可在同一封装内≥3片芯片上把单器件系统级光纤-光纤χ²效率稳定做到>1000 %/W，且≥2个独立晶圆批次可复现，片间极差<3 dB，封装锁定后不需要任何逐器件加热器调参；≥10级非线性激活级联的端到端能量/误差在同等任务上优于电子方案，但Si/SiN/AlN的χ³/FWM同口径基线只在有实测数据时才下结论。",
+  "null_hypothesis": "H0：3年内未同时满足η_f2f>1000 %/W、≥3片同封装片间极差<3 dB、跨晶圆可复现、零逐器件加热器调参；高片内效率仅存在于单芯片或依赖窄线宽谐振/逐器件调谐；≥10级级联没有端到端能量-误差优势；Si/SiN/AlN同口径χ³/FWM基线缺失时不得宣称平台优势。",
+  "claim_map": [
+    {
+      "id": "C1",
+      "claim": "单器件系统级光纤-光纤χ²效率可跨过1000 %/W并在晶圆级、同封装多芯片上可复现，且不依赖逐器件加热器调参。",
+      "minimum_convincing_evidence": "至少2个独立晶圆批次；每批同封装≥3片芯片；每片在统一光纤-光纤口径下η_f2f≥1000 %/W（非耗尽区拟合、泵浦计入分母）；片间max/min≤2（<3 dB）；封装锁定后0次逐器件加热器调参；每批≥75%随机抽样管芯通过；原始功率-功率曲线、耦合损耗和不确定度可复算。",
+      "linked_blocks": [
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "物理级联≥10级非线性激活在端到端能量/误差上优于电子方案；Si/SiN/AlN同口径χ³/FWM基线只能在实测支持时成立。",
+      "minimum_convincing_evidence": "≥10级真实物理级联而非仿真投影，与电子基线同数据、同任务、同误差口径；端到端墙插能量含激光、偏置、加热、ADC/DAC与探测；给出能效比与误差差的95%置信区间。χ³/FWM平台比较必须给出同一η_f2f,FWM口径的原始数据；AlN同口径数据未覆盖时只标注未覆盖，不下结论。",
+      "linked_blocks": [
+        "B3",
+        "B4"
+      ]
+    }
+  ],
+  "experiment_blocks": [
+    {
+      "id": "B1",
+      "name": "TFLN系统级效率与晶圆级重复性GO/NO-GO实验",
+      "claim_tested": "C1：TFLN能否把光纤-光纤效率从152 %/W推到>1000 %/W，并在同封装多芯片、跨晶圆条件下零逐器件调参复现。",
+      "why_exists": "现有高片内效率（如9500 %/W）与系统效率（162 %/W）之间存在数量级落差，且周期极化均匀性、耦合和热漂移会引入片间差；唯一验收指标必须是系统级、可重复、可封装的效率。",
+      "design": "变量：晶圆批次（2批）、管芯位置（每批随机12片）、极化方案（adapted poling为实验组；固定周期波导为对照）、封装状态（锁定后禁止逐器件加热器）。水平：低/中/高输入功率共≥20点，全部留在非耗尽区；25/40/60 °C热循环。对照：同片先测片内η_onchip并单独测输入/输出耦合损耗，另测同批次固定周期器件。统计口径：每片用P_SH,fiber=η_f2f×P_FH,fiber²线性拟合得η_f2f；报告每批η_f2f的均值±SD、min、max、max/min(dB)与通过比例Clopper-Pearson单侧95%下界。",
+      "sample_size": "2个独立晶圆批次×每批12片随机管芯=24片 screened；每批从中同一封装3片=6片做主验收；每片≥20个功率点、≥3次热循环、每次≥3次重复扫描。",
+      "control": "（a）同批固定周期TFLN波导；（b）同片片内SHG拟合与光纤-光纤拟合并列；（c）封装锁定后禁用加热器，热调仅用全局温控；（d）功率计与OSA交叉校准。",
+      "measurement_protocol": "统一光纤-光纤口径：η_f2f,SHG=P_SH,out,fiber/(P_FH,in,fiber)^2，单位%/W。P_FH,in,fiber为输入光纤连接器处实测基频功率；在SHG中它就是被平方的泵浦，泵浦计入分母。P_SH,out,fiber为输出光纤连接器处实测二次谐波功率。该η已包含输入耦合、片上传输、输出耦合与收集损耗。η_onchip=P_SH,wg,out/(P_FH,wg,in)^2只在诊断时报告，绝不与η_f2f相减或互换。SFG/量子频率转换的η_ext与η_norm另列口径。每片记录FH/SH耦合损耗(dB/facet)、传播损耗(dB/cm)、温度与漂移；拟合仅取R²>0.98且SH消耗<10%的非耗尽区数据。",
+      "metrics": "η_f2f(%/W)、η_onchip(%/W)、FH/SH耦合损耗(dB/facet)、片间极差(dB)、晶圆通过率(%)、热循环后效率保持率(%)、加热器调参次数(目标0)、拟合不确定度。",
+      "success_criterion": "GO：每批同封装≥3片中每片η_f2f≥1000 %/W；每批片间max/min≤2（<3 dB）；≥2批复现；每批随机12片中≥9片（≥75%）通过且其单侧95% CI下界>50%；封装锁定后逐器件加热器调参次数=0；热循环后每片η_f2f保持率≥90%。",
+      "failure_interpretation": "若η_onchip高而η_f2f低，瓶颈在耦合/封装而非χ²材料；若单芯片>1000 %/W但片间极差≥3 dB或需加热器逐台调参，则晶圆级可复现性判NO-GO；若仅1个晶圆批次通过，证据不足以宣告GO。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://arxiv.org/abs/2511.17327",
+        "https://doi.org/10.1038/s41565-023-01525-w",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12714032/",
+        "https://doi.org/10.1364/OL.561750"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "InGaP无逐器件调参的频率转换转移实验",
+      "claim_tested": "C1：InGaP能否在取消15个纳米加热器逐器件调参后，仍达到系统级归一化转换效率>1000 %/W，并把11–22%外效率在≥3片同封装芯片上复现。",
+      "why_exists": "InGaP有χ(2)≈220 pm/V和高拟合内效率，但当前高效率依赖可编程纳米加热器补偿相位匹配；不证明去掉逐器件调参仍能复现，不计入GO/NO-GO-1。",
+      "design": "变量：相位匹配方案（晶圆设计固定匹配 vs 15加热器逐器件调谐）、器件长度（2.5/6 mm）、泵浦（20/50 mW）。水平：1550 nm信号→780 nm可见光，固定泵浦下扫信号功率；每片≥15个功率点。对照：加热器全关的固定相位匹配器件；加热器逐器件优化器件仅作上界参照，不参与GO。统计口径：非线性拟合P_vis,out=η_norm×P_sig,in×P_pump,in；外效率η_ext=P_vis,out/P_sig,in；两者分开报告，不作差。",
+      "sample_size": "同一封装≥3片InGaP芯片，来自≥2个晶圆批次；每片≥15个功率点、3次升/降温循环；加热器调参次数逐次登记。",
+      "control": "（a）同片片内SFG效率与光纤-光纤效率并列；（b）泵浦关闭背景；（c）加热器上界参照；（d）同封装固定耦合，禁止实验中对单器件重新调参。",
+      "measurement_protocol": "光纤-光纤SFG口径：η_norm,f2f=P_vis,out,fiber/(P_sig,in,fiber×P_pump,in,fiber)，单位%/W，泵浦功率在分母中计入；外效率η_ext=P_vis,out,fiber/P_sig,in,fiber，单位%，在固定泵浦下报告，绝不与%/W数值相减。片内η_int另报；所有功率在光纤连接器处用同一校准功率计/OSA测量，记录20 nm偏置噪声与光谱积分窗口。",
+      "metrics": "η_norm,f2f(%/W)、η_ext(%)、η_int(%/W/cm²)、泵浦功率、3 dB带宽、噪声、片间极差(dB)、加热器调参次数。",
+      "success_criterion": "GO：≥2批、每批同封装≥3片，加热器调参次数=0；每片η_norm,f2f≥1000 %/W；固定泵浦下每片η_ext≥22%且片间max/min≤2（<3 dB）；无泵浦时背景低于信号≥40 dB。",
+      "failure_interpretation": "若只有加热器逐台优化后才达标，说明相位匹配容差未解决，GO-1判NO-GO；若η_ext高但η_norm<1000 %/W，说明外效率来自高泵浦而非系统级归一化效率提升；若InGaP 11–22%外效率未脱离单源复现，则相关基线降级为未覆盖。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://www.nature.com/articles/s41467-026-71688-2",
+        "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-71688-2/MediaObjects/41467_2026_71688_MOESM1_ESM.pdf",
+        "https://www.nature.com/articles/s41377-024-01653-5"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "≥10级非线性激活级联的端到端能量-误差对照",
+      "claim_tested": "C2：GO/NO-GO-4，物理级联≥10级后，全光非线性激活路径的端到端能耗/误差是否仍优于电子方案。",
+      "why_exists": "Graphene-silicon PhC激活器实测了4 fJ阈值、1.05 ps响应、<4.5 ps激活，但>100 GHz时钟与10^6 TOPs/W/mm²属于架构投影；all-optical RNN实测>100 GHz也没有给出≥10级级联对电子的端到端能量-误差裁决。",
+      "design": "变量：级联级数（1/4/10/16级）、任务（同一波形分类或二值数据集）、实现（光激活级联 vs 电子ADC+DSP+DAC）。水平：固定输入速率与批大小，固定误码/分类指标。对照：10级纯线性光链路、10级电子基线、单级激活上界。统计口径：每级能量按墙插计入；误差用同一测试集、同一损失函数，配对Bootstrap给95% CI。",
+      "sample_size": "每种级数×实现≥5次独立运行，≥3个不同器件/板卡；测试集≥10,000样本；10级与16级各≥2套物理级联。",
+      "control": "同数据、同标签、同预处理；电子基线使用固定功耗记录；光路禁止把仿真精度或投影TOPs当实测。",
+      "measurement_protocol": "端到端墙插能量=激光+调制/偏置+加热器+探测+ADC/DAC+电子后处理（若存在）的实测电能；链路内光功率和插损逐点记录。误差为同一任务held-out错误率；能效为J/inference。片内激活脉冲能量只是诊断量，不等于系统能耗。",
+      "metrics": "J/inference、错误率、每级延迟、插损、重复运行SD、加速比、误差差95% CI。",
+      "success_criterion": "GO：≥10级真实物理级联下，光路径J/inference≤0.9×电子基线，且错误率不高于电子基线>0.5个百分点；10级与16级趋势不反转；结果有原始功耗记录与held-out误差可复算。",
+      "failure_interpretation": "若只有仿真或架构投影显示优势，GO/NO-GO-4判未覆盖而非GO；若级联误差随级数累积到抵消能效收益，说明物理级联优势NO-GO。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://www.nature.com/articles/s41377-025-02175-4",
+        "https://arxiv.org/abs/2501.05756",
+        "https://www.nature.com/articles/s41467-026-70834-0"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "Si/SiN/AlN χ³-FWM同口径baseline补测",
+      "claim_tested": "C2：GO/NO-GO-5，Si/SiN/AlN平台χ³/FWM能否在同一光纤-光纤口径下给出可比较baseline。",
+      "why_exists": "χ³/FWM文献多报告片内效率、频率梳或FWM谱线，而非同一光纤-光纤归一化转换效率；AlN近期工作给出800 mW片上泵浦的FWM频率梳，但没有同口径光纤-光纤转换效率基线。缺数据时必须标未覆盖，避免把不同口径数字拼接成平台排名。",
+      "design": "变量：平台（Si/SiN/AlN）、泵浦（同波长、同光纤端功率，覆盖低/中/高三档）、器件长度/谐振类型（波导与微环分层）。水平：简并FWM波长转换，固定信号功率扫泵浦；每片≥12个功率点。对照：无泵浦背景、无信号背景、同封装空波导；SiN文献候选作设计参考但不作为同口径数据。统计口径：η_FWM,f2f=P_idler,out,fiber/(P_sig,in,fiber×P_pump,in,fiber²)，单位%/W²；同时报告固定泵浦下η_conv=P_idler,out/P_sig,in（%）。",
+      "sample_size": "每平台≥3片芯片，来自≥2个晶圆批次；每片≥12个功率点；泵浦三档；每档≥3次重复扫描。",
+      "control": "三平台使用同一标定功率计、同一耦合封装、同一波段和同一数据处理脚本；片内η_FWM,int只作诊断。",
+      "measurement_protocol": "η_FWM,f2f=P_idler,out,fiber/(P_sig,in,fiber×P_pump,in,fiber²)，%/W²，泵浦在分母平方计入；P_sig,in和P_idler,out均在光纤连接器处测量，η已含输入/输出耦合损耗。η_FWM,int=P_idler,wg,out/(P_sig,wg,in×P_pump,wg,in²)仅诊断。χ³的%/W²与χ²的%/W量纲不同，不得与B1/B2直接相减或比较大小。",
+      "metrics": "η_FWM,f2f(%/W²)、η_FWM,int(%/W²)、η_conv(%)、耦合损耗(dB/facet)、泵浦阈值、热漂移、片间极差(dB)。",
+      "success_criterion": "GO：Si/SiN/AlN中至少2个平台各有≥3片芯片、≥2批次的η_FWM,f2f原始数据，且片间极差<3 dB；AlN同口径数据出现即可解除'未覆盖'标记。若同口径数据仍缺，输出'未覆盖'，不宣布平台优劣。",
+      "failure_interpretation": "若只能得到片内FWM、频率梳谱线或投影指标，GO/NO-GO-5判未覆盖；若把文献中800 mW片上泵浦频率梳当作f2f转换效率，则判证据口径错误。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12960216/",
+        "https://doi.org/10.1038/s44310-026-00107-7",
+        "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-9-19546",
+        "https://doi.org/10.1515/nanoph-2025-0105"
+      ]
+    }
+  ],
+  "go_no_go": {
+    "go_threshold": "GO-1（首选下注）：≥2晶圆批次，每批同封装≥3片，单器件光纤-光纤χ²效率每片≥1000 %/W，片间max/min≤2（<3 dB），逐器件加热器调参次数=0，每批≥75%管芯通过。GO-4：≥10级物理级联J/inference≤0.9×电子且误差劣化≤0.5个百分点。GO-5：Si/SiN/AlN至少2平台有同口径η_FWM,f2f原始数据才解除未覆盖。",
+    "no_go_threshold": "任一主判据失败即NO-GO：η_f2f≤1000 %/W或只有片内达标；片间极差≥3 dB；需要逐器件加热器调参；仅单晶圆批次通过；InGaP 11–22%外效率未脱离单源复现；≥10级级联优势只在仿真/投影中出现；χ³/FWM同口径数据缺失却给出平台结论。",
+    "decision_deadline": "2029-11-26（自generated_at起3年）"
+  },
+  "run_order": [
+    {
+      "milestone": "M0",
+      "goal": "冻结口径与预注册，防止片内/系统级、%/W与%混用",
+      "runs": "校准功率计与OSA；写死η_f2f/η_onchip/η_norm/η_FWM公式；定义非耗尽区、排除规则、抽样与统计检验。",
+      "gate": "所有设备有校准记录；4个效率公式与单位经双人复核；预注册文件冻结后才开跑。",
+      "risk": "口径漂移会把片内效率误读成系统效率。"
+    },
+    {
+      "milestone": "M1",
+      "goal": "单芯片复现已发表基线",
+      "runs": "复现TFLN 152 %/W与InGaP 11–22%外效率；测量耦合损耗与泵浦/信号功率曲面。",
+      "gate": "基线在耦合损耗、拟合区间和不确定度可复算；若单源数字未复现，标注未覆盖。",
+      "risk": "泵浦耗尽、热漂移或OSA积分窗口造成假阳性。"
+    },
+    {
+      "milestone": "M2",
+      "goal": "执行GO-1主实验的多芯片/晶圆验收",
+      "runs": "B1与B2：2批晶圆、每批12片筛选、同封装3片主测；禁用逐器件调参；热循环复测。",
+      "gate": "GO-1全部数值阈值同时满足才进入GO；任一失败进入NO-GO诊断分支。",
+      "risk": "封装耦合差异冒充材料良率；需并行记录片内/耦合损耗禁止混算。"
+    },
+    {
+      "milestone": "M3",
+      "goal": "执行支撑块B3/B4并给出边界",
+      "runs": "10级物理级联能耗-误差对照；Si/SiN/AlN同口径FWM baseline补测或标未覆盖。",
+      "gate": "GO-4需实测墙插能量；GO-5需同口径原始功率曲线，AlN缺数据直接标未覆盖。",
+      "risk": "把架构投影或频率梳谱线当实测系统指标。"
+    },
+    {
+      "milestone": "M4",
+      "goal": "汇总判决",
+      "runs": "按claim_map逐条回填证据，列出未覆盖项与失败解释。",
+      "gate": "C1与C2分别判定GO/NO-GO/未覆盖；不同口径数字不得出现在同一减法式。",
+      "risk": "支撑块未覆盖被误读为主卡点通过。"
+    }
+  ],
+  "key_risks": [
+    {
+      "risk": "片内η_SHG与光纤-光纤η_sys混用，或把InGaP外效率%与TFLN %/W相减。",
+      "mitigation": "预注册四套效率公式与单位；所有表格列口径列；禁止跨量纲计算差值；报告时并列原始功率曲线。"
+    },
+    {
+      "risk": "逐器件加热器调参提升单芯片峰值但掩盖晶圆级相位匹配容差。",
+      "mitigation": "GO实验锁定封装后加热器调参次数必须为0；加热器优化数据只作上界参照。"
+    },
+    {
+      "risk": "高泵浦下耗尽、热透镜或损伤导致非耗尽区拟合失真。",
+      "mitigation": "只用SH消耗<10%的数据拟合；记录温度与漂移；设置泵浦上限并公开剔除规则。"
+    },
+    {
+      "risk": "耦合损耗波动冒充材料或设计差异。",
+      "mitigation": "每片记录FH/SH耦合损耗与传播损耗；片内诊断与系统验收分开；同封装同耦合器。"
+    },
+    {
+      "risk": "InGaP效率数字来自单源，完整正文未独立复核。",
+      "mitigation": "把效率数字标为deepfront JSON基线；补做M1复现；若复现失败则降级未覆盖，不作为GO证据。"
+    },
+    {
+      "risk": "级联实验把仿真精度或100 GHz/10^6 TOPs/W/mm²投影当实测。",
+      "mitigation": "只接受物理≥10级级联的墙插能量与held-out误差；投影数字只写入背景，不进判决。"
+    },
+    {
+      "risk": "AlN χ³/FWM同口径baseline缺失。",
+      "mitigation": "B4明确标未覆盖；已有800 mW片上FWM频率梳只作定性背景，不换算为f2f效率。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "High system efficiency nonlinear frequency conversion on thin-film lithium niobate（152 %/W光纤-光纤基线，abs页已核验）",
+      "url": "https://arxiv.org/abs/2511.17327",
+      "date": "2025-11-21"
+    },
+    {
+      "title": "High system efficiency nonlinear frequency conversion on thin-film lithium niobate（Opt. Lett. 50, 3844–3847，相关DOI）",
+      "url": "https://doi.org/10.1364/OL.561750",
+      "date": "2025-11-21"
+    },
+    {
+      "title": "Adapted poling to break the nonlinear efficiency limit in nanophotonic lithium niobate waveguides",
+      "url": "https://doi.org/10.1038/s41565-023-01525-w",
+      "date": "2023-10-26"
+    },
+    {
+      "title": "Squeezed light generation in periodically poled thin-film lithium niobate waveguides（片内918±24 %/W，耦合损耗等诊断）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12714032/",
+      "date": "2025-10-31"
+    },
+    {
+      "title": "Efficient bidirectional quantum frequency conversion between telecom and visible bands using adaptively phase-matched III-V nanophotonic waveguides（URL/题名/日期经Exa核验；效率数字来自deepfront JSON，正文未独立重取）",
+      "url": "https://www.nature.com/articles/s41467-026-71688-2",
+      "date": "2026-04-08"
+    },
+    {
+      "title": "Supplementary Information for adaptively phase-matched III-V nanophotonic waveguides（15个纳米加热器及NI 9264逐通道控制）",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-71688-2/MediaObjects/41467_2026_71688_MOESM1_ESM.pdf",
+      "date": "2026-04-08"
+    },
+    {
+      "title": "InGaP χ(2) integrated photonics platform for broadband, ultra-efficient nonlinear conversion and entangled photon generation（χ(2)≈220 pm/V）",
+      "url": "https://www.nature.com/articles/s41377-024-01653-5",
+      "date": "2024-10-15"
+    },
+    {
+      "title": "Femto-joule threshold reconfigurable all-optical nonlinear activators for picosecond pulsed optical neural networks",
+      "url": "https://www.nature.com/articles/s41377-025-02175-4",
+      "date": "2026-02-27"
+    },
+    {
+      "title": "All-optical computing with beyond 100-GHz clock rates（v2；无≥10级级联对电子能耗裁决）",
+      "url": "https://arxiv.org/abs/2501.05756",
+      "date": "2025-01-25"
+    },
+    {
+      "title": "Programmable on-chip nonlinear photonics（χ²动态范围0.47 pm/V；指出制造不完美降低良率）",
+      "url": "https://www.nature.com/articles/s41586-025-09620-9",
+      "date": "2025-10-08"
+    },
+    {
+      "title": "Limitations and possibilities of topological photonics（拓扑保护是近似的）",
+      "url": "https://www.nature.com/articles/s42254-025-00889-3",
+      "date": "2025-10-31"
+    },
+    {
+      "title": "Spectrally Robust Photon-Pair Generation in Topological Waveguide Arrays（SSH SPDC共振波长波动降低>1个数量级）",
+      "url": "https://arxiv.org/abs/2510.23796",
+      "date": "2025-10-27"
+    },
+    {
+      "title": "Silicon-nitride photonic integrated waveguide for dual-polarization traveling-wave four-wave-mixing applications",
+      "url": "https://opg.optica.org/oe/fulltext.cfm?uri=oe-33-9-19546",
+      "date": "2025-05-05"
+    },
+    {
+      "title": "Nonlinear multimode photonics on-chip（SiN FWM候选；非同口径f2f效率）",
+      "url": "https://doi.org/10.1515/nanoph-2025-0105",
+      "date": "2025-06-26"
+    },
+    {
+      "title": "Simplified aluminum nitride processing for low-loss integrated photonics and nonlinear optics（800 mW片上泵浦FWM频率梳；非f2f转换效率）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12960216/",
+      "date": "2026-03-04"
+    }
+  ],
+  "open_questions": [
+    "AlN χ³/FWM同口径光纤-光纤转换效率baseline：未覆盖；近期AlN文献只有800 mW片上泵浦FWM频率梳、THG、超连续谱，不换算为η_FWM,f2f，不下平台结论。",
+    "Si与SiN χ³/FWM同口径baseline：未覆盖；已找到SiN FWM候选文献，但未取得可与B1/B2同验收的光纤-光纤归一化η_FWM,f2f原始数据。",
+    "InGaP 11–22%外效率及拟合内效率：来源URL/题名/日期已核验，效率正文未独立重取；M1复现前只作为deepfront JSON基线，不当作独立验证结论。",
+    "≥10级非线性激活级联端到端能量/误差优于电子方案：已核验的光激活器与all-optical RNN页面均未提供该直接对照，未覆盖；B3为补测设计。",
+    "晶圆级良率的数值阈值（≥75%管芯、单侧95% CI下界>50%）是本次预注册设计值，不是已发表共识；执行前需冻结。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "direction": "超表面 / 平面光学",
+  "generated_at": "2026-12-01",
+  "slug": "metasurface",
+  "source_prereg_json": "prereg_metasurface.json",
+  "importance": {
+    "score": 4,
+    "r": "名义仿真-实测差10.81pp是高NA超表面产业化的真实卡点；闭合后可做as-built补偿，价值明确。"
+  },
+  "rigor": {
+    "score": 3,
+    "r": "Pilot明言n=3不作判决，但Go阈值（残差≤3pp）与全量H1（≤2.16pp）口径不一；Pilot通过不能作为H1的验证性证据。同一器件200个SEM CD点非独立观测，独立性边界未写。"
+  },
+  "specificity": {
+    "score": 3,
+    "r": "模型公式r、F_fab、回归b完整；但η_asbuilt依赖实测几何代入，SEM/AFM采样与求解器版本冻结未写入分析计划。"
+  },
+  "kill_argument": "最强反驳：Pilot与全量门槛不成比例（3pp vs 2.16pp），Stage1若批准等于允许'用宽松门的结果宣称严格假设'，验证链断裂。",
+  "ipa_verdict": "REVISE_BEFORE_IPA",
+  "required_revisions": [
+    "把Pilot Go阈值与全量H1统一为残差≤0.2×gap；若Pilot放宽则明写'仅作可行性、不进入验证性统计'",
+    "写明SEM CD点的独立性单元=器件，200点仅用于器件内均值，不作独立样本",
+    "冻结求解器版本与n,k数据来源并写入分析计划"
+  ]
+}

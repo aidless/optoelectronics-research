@@ -1,0 +1,25 @@
+{
+  "direction": "非线性光子与拓扑光子",
+  "generated_at": "2026-12-01",
+  "slug": "nonlinear",
+  "source_prereg_json": "prereg_nonlinear.json",
+  "importance": {
+    "score": 5,
+    "r": "系统级光纤-光纤效率>1000%/W是光计算非线性激活与频率转换的产业门槛。"
+  },
+  "rigor": {
+    "score": 3,
+    "r": "效率乘积不闭合（538×耦合=205.4、9500×耦合=3627.5 vs 152/162 %/W）被标CALIBER_CONFLICT，但协议未把'效率口径统一'列为Pilot前置门；口径未统一前测η_f2f数值不可比。"
+  },
+  "specificity": {
+    "score": 3,
+    "r": "P_SH=η·P_FH²公式完整，非耗尽区判据（R²>0.98、SH消耗<10%）清楚；但H0混入InGaP 11–22%外效率细节，与TFLN主假设不聚焦。"
+  },
+  "kill_argument": "最强反驳：在已知效率口径冲突未解决时直接预注册η_f2f门，等于把未定义的量当判决量；Stage1应要求口径先统一。",
+  "ipa_verdict": "REVISE_BEFORE_IPA",
+  "required_revisions": [
+    "把'效率口径统一（f2f vs onchip vs 耦合损耗归位）'列为M0前置门并写入排除标准",
+    "H0移出InGaP细节，保持TFLN单一对象",
+    "η_onchip与η_f2f的换算关系写成显式公式并冻结"
+  ]
+}

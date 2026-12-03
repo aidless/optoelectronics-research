@@ -1,0 +1,314 @@
+{
+  "direction": "二维材料光子学——晶圆级良率与可靠性的可证伪实验",
+  "generated_at": "2026-11-26",
+  "source_frontier_json": "outputs/deep-research/deepfront_2dmaterial.json",
+  "selected_bottleneck": {
+    "title": "200 mm二维材料光子器件的器件级良率、1000 h湿热/热循环可靠性、耦合与图形化良率公开统计缺位；石墨烯-LN/超表面在真实封装后的插损、湿热稳定性与规模重复性尚未支撑系统级Go",
+    "why_it_matters": "深读基线已给出材料级正能量：200 mm MoS2分子直接键合开层速度10→1 μm/s时转移率93%，七片批次目标片96%，CEA-Leti机构口径>95%；但这只是材料覆盖/PL良率，不是光子器件级良率，更不是寿命。M6的决策阈值明确要求晶圆级器件良率、1000 h湿热/热循环封装寿命、系统插损与耦合重复性三项同时过线，任一缺位即维持实验室投入。当前公开文献里，唯一给出200 mm石墨烯光探测器电学良率统计的是Sci Rep 15:14706（2025-04-27，648颗抽样96%、三批96–98%），但它测的是GFET电学参数与10 ms慢响应成像器件，没有波导耦合、图形化CD与1000 h可靠性，不能外推为光子链路Go。因此必须把'材料转移率'和'器件/系统级可交付'拆成两个可证伪命题单独验。",
+    "current_baseline": "材料转移基线（2025，明确为材料级）：200 mm MoS2直接键合最佳93%、七片批次96%（2D Materials 12, 035013），CEA-Leti>95%（机构新闻）；未见公开的200 mm二维材料光子器件级良率、1000 h湿热/热循环寿命或耦合/图形化良率统计。器件基线（2025一手，已核验）：硅光子晶体波导上非易失石墨烯p-i-n结探测器，零偏零栅193 mA/W@1560–1630 nm、17 GHz（示波器受限）、IQE 14.8%、28 h保持（Light Sci Appl 14, 238）。仿真基线（2025）：硅微环零偏石墨烯探测器230 V/W、17.6 GHz、NEP 43.3 pW/√Hz@1550 nm，为计算值非流片实测（Sci Rep 15, 27701）。历史基线（显式标年份，不冒充现状）：105 Gbit/s NRZ、120 Gbit/s PAM4光热探测=2021 Nat Commun 12, 806；110 GHz等离激元探测器=2020 Nanophotonics；波导探测器50 Gbit/s晶圆级=2014 ACS Photon.。hBN参考：B中心HOM双光子干涉可见度0.93(+0.07/-0.21)/0.92(+0.08/-0.26)为2026 Nat Commun 17, 1843直接测量，但条件是3.5 K、436 nm蓝光，非室温NIR。",
+    "baseline_url": "https://doi.org/10.1088/2053-1583/addf5b"
+  },
+  "hypothesis": "H1（可证伪）：在200 mm二维材料光子平台上，若材料转移率≥93%的工艺窗口被稳定控制，则[器件级综合良率的下侧95%置信界≥90%]、[Telcordia类1000 h 85°C/85%RH湿热与500次-40↔85°C热循环后失效比例单侧95%上界<6%、B10寿命>1000 h]、[真实封装后每光栅耦合插损95分位≤6 dB且耦合重复性σ≤0.5 dB]三项可同时成立；此时可判定系统级Go。",
+  "null_hypothesis": "H0：三项门槛不能同时成立——器件级良率的下侧95%置信界<90%，或应力后失效比例上界≥6%/B10≤1000 h，或封装插损吞掉链路预算/耦合σ>0.5 dB；观测到的单器件带宽、响应度或材料转移率差异落在批次与测量噪声内，不能从单器件历史数字（2020/2021）或仿真数字外推到晶圆级统计。",
+  "claim_map": [
+    {
+      "id": "C1",
+      "claim": "200 mm二维材料光子器件能把93–96%的材料级转移率转化为≥90%的器件级良率，并在Telcordia类湿热/热循环后保持可靠性，同时使真实封装插损与耦合重复性进入链路预算，从而支撑系统级Go。",
+      "minimum_convincing_evidence": "≥3独立批次、每批3片200 mm晶圆、每片200颗随机空间抽样（n=1800）的器件级良率Wilson 95%置信下界≥90%且最差片≥85%；125颗/应力 Cell 的1000 h 85/85与500次循环应力中失效≤2（单侧95%上界<6%）且Weibull B10>1000 h；≥90颗/平台的封装模块插损95分位≤6 dB、5次插拔重复性σ≤0.5 dB。三项需同时满足且预注册分析口径未被事后更改。",
+      "linked_blocks": ["B1", "B2", "B3"]
+    },
+    {
+      "id": "C2",
+      "claim": "支撑数字必须更新到2025–2026一手：石墨烯探测器带宽/响应度已有可替代2021/2020历史基线的新实测数字；但hBN NIR缺陷在室温下的光子不可区分性仍无直接HOM测量，只能标未覆盖。",
+      "minimum_convincing_evidence": "2025一手实测193 mA/W@1560–1630 nm、17 GHz（仪器受限）、零偏零栅、IQE 14.8%（Light Sci Appl 14, 238）被列为新器件基线；230 V/W/17.6 GHz明确标注为仿真值（Sci Rep 15, 27701）；2021的105/120 Gbit/s与2020的110 GHz仅在'历史基线'栏出现。室温NIR HOM直接测量：检索到2026 B中心可见光3.5 K HOM可见度0.92–0.93，未检索到室温NIR直接HOM，落盘为未覆盖，不补写数字。",
+      "linked_blocks": ["B4", "B5"]
+    }
+  ],
+  "experiment_blocks": [
+    {
+      "id": "B1",
+      "name": "200 mm晶圆级器件良率与耦合/图形化良率统计（MUST）",
+      "claim_tested": "C1的器件级良率与耦合/图形化口径；证伪对象为'材料转移率93–96%≈光子器件良率'这一偷换。",
+      "why_exists": "深读基线M5明确写'材料覆盖率≠光子器件良率'，且未检索到公开的200 mm二维材料光子器件级良率统计；Sci Rep 15:14706只给GFET电学良率96%/三批96–98%，无波导耦合与CD统计，必须补一个把四段工艺（转移、图形化、接触、耦合）分开计分的抽样实验。",
+      "design": "抽样：3独立批次×3片200 mm晶圆/批=9片；每片5空间位点（中心+四象限中边缘位）×40颗=200颗，总n=1800颗光子器件（RFID式唯一die ID绑定批次/片号/坐标）。四段分别判定：①转移完整性（Raman I_2D/I_G≈3、D峰弱、AFM粗糙度≤0.36 nm）②图形化CD（CD-SEM，容差±10%，抽10%即n=180）③接触/电学（接触电阻、片电阻、Dirac点漂移）④波导耦合（光栅耦合插损IL≤6 dB、模场重叠）。统计口径：逐片报 Wilson 95% CI，汇总用lot为随机效应的广义线性混合模型；Gates用下侧95%界而非点估计。失效判定：任一段超容差即该die判Fail，不允许'拼接通过'。",
+      "sample_size": "n=1800颗（3批×3片×200颗）；CD子样本n=180；耦合IL对所有1800颗全测。按p=0.90、n/片=200，单片Wilson下界≈0.853，可支持'最差片≥85%'；汇总n=1800的半宽约±1.4个百分点。",
+      "control": "每批插入1片商用硅光晶圆作量具对照（同一探针台/耦合台、同一操作员），用于判定测试系统本身的重复性σ_sys≤0.3 dB；另留1片只做材料转移不做图形化，作'材料级良率'对照，与器件级良率直接作差。",
+      "measurement_protocol": "自动探针台+可调激光器+光功率计逐die扫IL；Raman 532 nm（WITec类）与AFM按S1位点在转移后、图形化后各测一次；CD-SEM在显影后测线宽；电学用TLM结构（L=9–89 μm）提接触/片电阻，与2025 GFET-QD论文方法同尺；所有原始谱与CD图存档，分析脚本预注册后才读目标良率。",
+      "metrics": "四段分良率（转移/图形化/电学/耦合）与综合器件良率；每片与汇总的Wilson 95% CI；批次间方差分量；耦合IL均值/σ/95分位；CD偏差分布；材料级-器件级良率差Δ。",
+      "success_criterion": "汇总器件良率下侧95% CI≥90%，且最差片点估计≥85%、其CI下界≥80%；图形化良率≥95%；耦合IL 95分位≤6 dB且σ≤0.5 dB；材料级-器件级Δ≤8个百分点；批间方差分量≤2个百分点。",
+      "failure_interpretation": "若汇总CI下界<90%或Δ>8个百分点，拒绝'材料转移率可代表器件良率'；按失效段归因——转移段主导=回工艺（开层速度/水暴露/生长均匀性），图形化主导=回光刻/刻蚀，耦合主导=回光栅设计与对准，不得用'取最好die'重算良率。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://doi.org/10.1088/2053-1583/addf5b",
+        "https://www.nature.com/articles/s41598-025-96207-z",
+        "https://www.leti-cea.com/cea-tech/leti/english/Pages/What's-On/News/Direct-Bonding-Technique-for-Industry-Scalable-2D-materials.aspx",
+        "https://pubs.aip.org/aip/app/article/10/4/040903/3344234/2D-material-integrated-photonics-Toward-industrial"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Telcordia类1000 h湿热与500次热循环可靠性（MUST）",
+      "claim_tested": "C1的1000 h湿热/热循环可靠性门槛；证伪对象为'材料级稳定=封装后寿命达标'。",
+      "why_exists": "深读基线M5/M6的kill threshold要求>1000 h湿热/热循环寿命，但公开资料里200 mm二维材料光子器件仍无该数据；BP墨水膜给出的封装3600 h/未封装312 h、400°C封装120 h/未封装25 h只是柔性成像器件的材料级代理，不能替代Telcordia类应力下的波导/耦合器件判定。",
+      "design": "应力条件（Telcordia GR-468-CORE类，Issue 2）：Cell-A湿热85°C/85%RH偏置1000 h，读出点0/168/500/1000 h；Cell-B温度循环-40↔+85°C、500次、驻留≥15 min、升降温≥10°C/min（GR-468 §5.20做法），读出点0/100/300/500次。每Cell n=125（从B1的3批通过die按34/33/33配额抽取，避免单批偏倚），另有同批n=50未应力对照（25°C/50%RH、同封装同时长）用于扣除自然漂移。失效判定（任一即Fail）：响应度或器件插损退化>10%、暗电流倍增>2×、栅耦合IL增加>1 dB、或开路/短路灾难失效；50°C以下回复测试用于区分可逆吸湿与永久退化。统计：逐读出点报失效数、Kaplan-Meier与Weibull拟合（右删失），单侧95% Clopper-Pearson上界与B10寿命。",
+      "sample_size": "应力n=125/Cell×2 Cell=250；未应力对照n=50；合计300颗。n=125且0失效时单侧95%失效率上界≈2.4%，允许≤2失效时上界仍<6%，可支撑C1的'<6%'判据。",
+      "control": "未应力对照n=50（25°C/50%RH同封装）；另设裸die（无Al2O3/无气密封装）n=50作负对照，预期湿热下明显退化——若裸die也不退化则判定加速应力无效（门必须能红）。",
+      "measurement_protocol": "湿热箱与热循环箱各配在线监控样品；每次读出在25°C/50%RH恢复2 h后测同一套指标（IL、响应度、暗电流、g²若有），测量口径与B1一致；应力前后做Raman/XPS检查氧化与界面变化；失效die开封做SEM定位（刀口裂纹/金属迁移/去润湿）。分析脚本在1000 h终点数据封存前预注册。",
+      "metrics": "各读出点失效率与单侧95%上界；Weibull形状参数β与尺度参数η；B10寿命（90%置信）；退化率分布（ΔIL、ΔR）；对照漂移；失效物理分类占比。",
+      "success_criterion": "1000 h湿热Cell与500次循环Cell各≤2/125失效（单侧95%上界<6%），Weibull B10>1000 h（90%置信），应力组退化中位数≤10%且未应力对照漂移≤3%；负对照裸die失效率显著高于封装组（差异≥20个百分点）。",
+      "failure_interpretation": "若B10≤1000 h或失效上界≥6%，系统级Go被否决；按失效物理归因——界面氧化/XPS增强=改非氧化液体与缩短水暴露（M5已知风险），金属迁移=改接触stack，光栅IL漂移=封装应力/对准胶层问题。若负对照不退化，整轮应力判无效并重设条件，不得记作通过。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://telecom-info.njdepot.ericsson.net/site-cgi/ido/docs.cgi?DOCUMENT=GR-468&ID=SEARCH",
+        "https://espec.com/na/chamber_faq/answer/gr-468_core/",
+        "https://www.ipec-std.org/wp-content/uploads/2025/07/IPEC-Reliability-IA-V1.0-2025.pdf",
+        "https://www.nature.com/articles/s41467-025-60942-8",
+        "https://www.nature.com/articles/s41598-025-96207-z"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "石墨烯-LN/超表面真实封装后插损、湿热稳定性与规模重复性（MUST）",
+      "claim_tested": "C1的系统插损与耦合重复性门槛；证伪对象为'综述转引的单一器件高增益/大角度数字可当产品保证'（M6 No_Go）。",
+      "why_exists": "深读基线M6给出的LN数字（TO开关VπL=1.12 V·cm、光热探测2.92×10⁶ A/W但23 ms、综述转引NPDR 3×10⁶ W⁻¹/40 GHz未回原文）与超表面数字（THz 360°相位、MIR>90% directivity）都是裸片/仿真级，PMMA残留、应变、污染、规模重复性、长期湿热可靠性被明确列为制造缺口；必须把器件放进真实气密/非气密封装后重测。",
+      "design": "两平台各3批、每批30个封装模块（n=90/平台）：平台L=石墨烯-TFLN波导器件（含透明电极/SPP/SAW子结构），平台M=石墨烯超表面（2.6 THz相位/幅度 or MIR波束切换）。每模块测①光纤-光纤插损IL（分解出耦合IL与传播IL）②500 h 85/85后的ΔIL与 resonant wavelength漂移③5次光纤插拔/热插拔后的重复性④同批90颗的规模分布。基线对照：同封装的空载硅光/TFLN波导（无2D层）n=30/平台，用于扣除封装本身插损。统计：报中位数、95分位、非参数10分位单侧90%置信界；平台间比较用置换检验（不声称因果）。",
+      "sample_size": "n=90模块/平台（2平台共180）+空载封装对照n=30/平台（共60）；每模块5次插拔=900次重复性读数/平台。",
+      "control": "空载封装对照（无2D材料，同管壳/同耦合器）n=30/平台；另设'裸片未封装'n=30/平台，用于量化封装引入的额外插损与湿热增益。",
+      "measurement_protocol": "同一自动耦合台与同一批单模光纤阵列，校准到≤0.1 dB；IL用可调激光+功率计扫1550 nm（LN）与目标THz/MIR频段（超表面用相应源与探测器）；湿热前后同点位复测；插拔重复性记录每次对准后的最大IL；所有封装批次号与管壳号绑定。",
+      "metrics": "IL中位数/95分位/10分位置信界；耦合IL与传播IL分解；ΔIL@500 h；波长漂移nm；插拔σ；空载对照IL；平台间分布差异。",
+      "success_criterion": "每平台封装IL 95分位≤6 dB（LN C-band）或≤链路预算分配值（超表面按频段定义），10分位单侧90%置信界≥预算下限；500 h 85/85后ΔIL≤1 dB；5次插拔σ≤0.5 dB；≥90%模块在规内；空载对照IL显著低于含2D层模块（差值=2D层真实代价，须写入链路预算）。",
+      "failure_interpretation": "若封装IL或ΔIL吞掉链路预算，或规模分布10分位越界，判定该平台不作系统级Go、退回实验室投入；按归因区分PMMA残留/应变（转移工艺）、封装胶层吸湿（封装）、对准公差（耦合结构）。单一文献40 GHz/NPDR数字不得用来覆盖本失败判据。",
+      "priority": "MUST-RUN",
+      "urls": [
+        "https://journal.hep.com.cn/fop/EN/10.15302/frontphys.2025.044301",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147551/",
+        "https://pubs.aip.org/aip/apl/article/127/13/130401/3365603/Hybrid-and-heterogeneous-integration-in-photonics",
+        "https://arxiv.org/html/2604.03153",
+        "https://www.nature.com/articles/s44310-025-00072-7"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "石墨烯探测器带宽/响应度新数字的一手复核与历史基线隔离（支撑，NICE-TO-HAVE）",
+      "claim_tested": "C2的'新一手数字替代历史基线'；证伪对象为把2021/2020单器件数字或2025仿真数字包装成现状/实测。",
+      "why_exists": "前沿JSON的open_question明确问'2025–2026是否有经全文核验的石墨烯光电探测器新带宽/响应度数字'。本轮检索已找到2025一手实测（Light Sci Appl 14, 238：193 mA/W、17 GHz、零偏零栅、IQE 14.8%、28 h保持）与2025仿真（Sci Rep 15, 27701：230 V/W、17.6 GHz、NEP 43.3 pW/√Hz，为calculated非流片实测）；需在自研200 mm片上复核，并强制把105/120 Gbit/s(2021)与110 GHz(2020)锁在历史栏。",
+      "design": "从B1的3批晶圆各取10颗通过die（n=30）测：①零偏响应度（1560–1630 nm扫波长，光功率依赖线性区取斜率）②3 dB带宽（S21或脉冲响应，注明仪器上限）③IQE由R×hc/(qλ)复算；与本轮锁定的2025一手基线（193 mA/W/17 GHz）和2025仿真基线（230 V/W/17.6 GHz）分别比较，仿真值不得当实测门槛。历史数字仅在元数据字段标'2021/2020历史基线'出现。",
+      "sample_size": "n=30器件（3批×10颗）；波长点≥8个/器件；每器件重复3次取均值与σ。",
+      "control": "同片商业Ge波导探测器n=5作带宽量具对照，确认示波器/VNA上限；无石墨烯的空白波导n=5扣暗电流与背景。",
+      "measurement_protocol": "与B1同一耦合台与功率计；脉冲响应用5 ps激光+实时示波器时带宽上限由示波器定（2025一手即因此报17 GHz而非本征值），须显式写'仪器受限'；仿真论文的方法学差异（电压响应度vs电流响应度）在对比表中单列。",
+      "metrics": "响应度中位数与95% CI；带宽中位数与仪器上限；IQE；批间变异系数CV；与193 mA/W/17 GHz基线的比值；历史数字隔离检查（正文中出现次数）。",
+      "success_criterion": "自研片响应度中位数≥100 mA/W（即2025一手基线的~50%）且带宽≥15 GHz（仪器受限需标注），批间CV≤20%；历史数字（2021/2020）在'当前基线/指标'字段出现次数=0；仿真230 V/W不得写为实测。",
+      "failure_interpretation": "若自研片响应度<100 mA/W或带宽<15 GHz，说明2025一手数字不可迁移到本平台，C2支撑臂降级；若历史数字混入现状栏，视为证据卫生失败并回退重写。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://www.nature.com/articles/s41377-025-01832-y",
+        "https://doi.org/10.1038/s41598-025-13649-1",
+        "https://doi.org/10.1109/lpt.2025.3556025",
+        "https://www.nature.com/articles/s44310-025-00072-7"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "hBN NIR缺陷室温光子不可区分性直接测量（支撑，NICE-TO-HAVE；相关读数为未覆盖）",
+      "claim_tested": "C2的'室温NIR不可区分性未覆盖'；证伪对象为把3.5 K可见光B中心的HOM可见度外推到室温NIR。",
+      "why_exists": "前沿JSON open_question点名要'室温下光子不可区分性和时间相干性的直接测量'。本轮检索到直接HOM测量（Nat Commun 17, 1843, 2026-02-11，B中心、436 nm、3.5 K、可见度0.93/0.92）与室温时间相干性摘要级（ACS Photonics 5c02227, 2025-05-15，单源未验证），未找到室温NIR直接HOM——按规则标未覆盖、不补写数字，并把本实验作为补证设计。",
+      "design": "选取氧等离子体+1000°C/20 min RTA制备的NIR发射体（700–971 nm，近半>800 nm，面密度2×10⁶ cm⁻²，基线见2512.16197），在298 K下做共振/准共振激发；用HOM干涉仪（光纤分束器+可调延迟）测两独立发射体的ZPL双光子干涉可见度，同时测g²(0)与Temporal coherence。判据预注册：仅在'429→室温'与'可见→NIR'两个边界都跨越后才把可见度写入室温NIR栏。",
+      "sample_size": "≥10对发射体（从≥300颗统计池中按ZPL波长与线宽筛），每对HOM积分到统计误差≤0.05；室温与3.5 K各测一轮作自身对照。",
+      "control": "同一B中心在3.5 K的已知可见度0.92–0.93作正对照（验证干涉仪能测出高可见度）；两不同波长的非天鹅发射体作负对照（预期可见度≈0）。",
+      "measurement_protocol": "共振激发+交叉偏振抑制背反射（参2026 Nat Commun做法），ZPL/PSB分臂；HOM延迟扫描记录符合计数并对背景与光谱扩散做回归扣除；温度由闭环控温台锁定298±1 K；所有原始符合计数存档。",
+      "metrics": "室温NIR HOM可见度及95% CI；g²(0)；相干时间T2；与3.5 K/436 nm对照的差值；覆盖率检查（是否已跨温度与波长两个边界）。",
+      "success_criterion": "≥10对中多数对的室温NIR HOM可见度>0.5（经典上限）且最高值95% CI下界>0.5，方判'室温NIR不可区分性已直接观测'；当前状态按未覆盖处理，只有本实验产出后才可改写C2。",
+      "failure_interpretation": "若室温NIR可见度≤0.5或未取得足够纯ZPL，则维持未覆盖，禁止用3.5 K B中心0.92或室温时间相干性摘要替代；若负对照也显高可见度，判干涉仪系统误差并重测。",
+      "priority": "NICE-TO-HAVE",
+      "urls": [
+        "https://doi.org/10.1038/s41467-026-68555-5",
+        "https://doi.org/10.1021/acsphotonics.5c02227",
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adom.202402508",
+        "https://arxiv.org/html/2512.16197v2",
+        "https://www.nature.com/articles/s41467-025-57584-1"
+      ]
+    }
+  ],
+  "go_no_go": {
+    "go_threshold": "三项同时达标才Go：①器件级综合良率汇总Wilson下侧95% CI≥90%且最差片点估计≥85%、材料级-器件级Δ≤8个百分点（B1）；②1000 h 85/85与500次-40↔85°C循环各≤2/125失效、单侧95%上界<6%、Weibull B10>1000 h@90%置信、退化中位数≤10%（B2）；③石墨烯-LN与超表面封装IL 95分位≤6 dB或≤各自链路预算、500 h 85/85后ΔIL≤1 dB、插拔σ≤0.5 dB、≥90%模块在规（B3）。支撑块B4/B5为NICE-TO-HAVE，不作为Go硬门槛，但不得反向污染Go判据。",
+    "no_go_threshold": "任一硬门槛未过即No_Go：良率CI下界<90%或Δ>8个百分点；或应力失效上界≥6%/B10≤1000 h；或封装IL吞掉链路预算/耦合σ>0.5 dB；或负对照不退化导致应力门无效、或量具对照σ_sys>0.3 dB导致数据不可用。按深读M6 kill_threshold：三项缺一即维持实验室投入而非产品线投入。",
+    "decision_deadline": "2028-05-26（自2026-11-26起18个月；含3批晶圆制备与抽样、1000 h湿热≈42天、500次热循环、500 h封装复测、Weibull与CI判读；M4终点冻结数据后一次裁决）"
+  },
+  "run_order": [
+    {
+      "milestone": "M0",
+      "goal": "预注册与量具对齐：冻结C1/C2判据、抽样种子、失效定义、分析脚本版本；确认测试系统σ_sys≤0.3 dB。",
+      "runs": "读源前沿JSON与已核验URL清单；按B1–B5写analysis plan并算demo版CI/功效；校准探针台与耦合台。",
+      "gate": "预注册哈希落盘且不可事后改；量具对照σ_sys≤0.3 dB，否则先修量具不进M1。",
+      "risk": "口径漂移与事后HARKing；量具本身不稳会把系统噪声误判为工艺差异。"
+    },
+    {
+      "milestone": "M1",
+      "goal": "拿到器件级良率与材料级-器件级Δ的统计结论（B1）。",
+      "runs": "3批×3片×200颗=1800颗四段判定；CD子样本180；耦合IL全测。",
+      "gate": "汇总CI下界≥90%、最差片点估计≥85%且Δ≤8个百分点才进M2/M3的Go统计；否则先工艺归因整改并重跑受影响批次，不整体重来。",
+      "risk": "只挑好die重算良率；批次效应被空间位点混淆（靠5位点均匀抽样与lot随机效应控制）。"
+    },
+    {
+      "milestone": "M2",
+      "goal": "拿到Telcordia类应力下的失效率上界与B10寿命（B2）。",
+      "runs": "Cell-A 1000 h 85/85（4读出点）+Cell-B 500次循环（4读出点），各n=125；对照n=50+裸die负对照n=50。",
+      "gate": "两Cell各≤2/125失效且B10>1000 h、负对照显著退化才判可靠性通过；否则按失效物理整改并重跑该Cell。",
+      "risk": "1000 h墙钟长；吸湿可逆性被误判为永久失效（用恢复2 h复测与开封SEM区分）。"
+    },
+    {
+      "milestone": "M3",
+      "goal": "拿到真实封装后的插损、湿热漂移与规模重复性（B3）。",
+      "runs": "2平台×90模块+空载对照60；500 h 85/85复测；5次插拔×180模块。",
+      "gate": "IL 95分位≤预算、ΔIL≤1 dB、σ≤0.5 dB、≥90%在规才判平台可进系统级；否则退回实验室投入。",
+      "risk": "封装胶层/应变引入的IL被算到2D层头上（靠空载封装对照扣除）；THz/MIR频段量具不齐时需另配源。"
+    },
+    {
+      "milestone": "M4",
+      "goal": "支撑块复核与终裁（B4/B5）。",
+      "runs": "B4：30颗复核193 mA/W/17 GHz一手基线并锁历史数字；B5：室温NIR HOM≥10对；汇总C1/C2证据链。",
+      "gate": "B4/C2历史隔离检查通过；B5若仍未覆盖则保持标注不补写；三项硬门槛同时过线才签发Go，否则No_Go并写归因。",
+      "risk": "NICE-TO-HAVE结果反向污染Go判据；室温NIR样本不足时把3.5 K数字误写为室温。"
+    }
+  ],
+  "key_risks": [
+    {
+      "risk": "把材料转移率93–96%当成光子器件级良率（深读M5的已知失效模式）",
+      "mitigation": "B1四段分判定并报Δ；材料级对照片与器件级同批同位点；发现Δ>8个百分点立即拒绝该偷换。"
+    },
+    {
+      "risk": "1000 h应力墙钟长、加速模型外推不确定、吸湿可逆性混淆",
+      "mitigation": "B2设0/168/500/1000 h多点读出与恢复2 h复测；Weibull右删失；负对照裸die必须显著退化否则门判无效。"
+    },
+    {
+      "risk": "封装耦合台本身σ>0.5 dB，把量具噪声算成2D层失效",
+      "mitigation": "M0先卡σ_sys≤0.3 dB；B3设空载封装对照与同批单模光纤阵列；校准记录随批次存档。"
+    },
+    {
+      "risk": "单器件历史数字（2021 105/120 Gbit/s、2020 110 GHz）或2025仿真数字（230 V/W/17.6 GHz）冒充现状/实测",
+      "mitigation": "C2与B4强制年份标签与'calculated'标签；历史数字在'当前基线/指标'字段出现次数必须为0，否则证据卫生失败。"
+    },
+    {
+      "risk": "hBN室温NIR不可区分性未覆盖，被3.5 K/436 nm的0.92 HOM或室温时间相干性摘要替代",
+      "mitigation": "B5设温度×波长双边界检查，只有都跨越且可见度CI下界>0.5才改写状态；否则维持未覆盖。"
+    },
+    {
+      "risk": "批次间/片内空间不均匀（M5已见一片因原始生长不均偏低）被汇总掩盖",
+      "mitigation": "B1五位点均匀抽样+lot随机效应+最差片单独门槛；不使用'取最好die'的选择性报告。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "2D material fab-scale transfer of 200 mm wafer using molecular direct bonding（2D Materials 12, 035013；93%最佳/96%七片批次）",
+      "url": "https://doi.org/10.1088/2053-1583/addf5b",
+      "date": "2025-06-02"
+    },
+    {
+      "title": "Direct Bonding Technique for Industry-Scalable 2D materials（CEA-Leti新闻，转移良率>95%）",
+      "url": "https://www.leti-cea.com/cea-tech/leti/english/Pages/What's-On/News/Direct-Bonding-Technique-for-Industry-Scalable-2D-materials.aspx",
+      "date": "2025-05-20"
+    },
+    {
+      "title": "Graphene-PbS quantum dot hybrid photodetectors from 200 mm wafer scale processing（Sci Rep 15, 14706；648颗96%、三批96–98%、10 ms响应）",
+      "url": "https://www.nature.com/articles/s41598-025-96207-z",
+      "date": "2025-04-27"
+    },
+    {
+      "title": "On-chip graphene photodetectors with a nonvolatile p-i-n homojunction（Light Sci Appl 14, 238；193 mA/W、17 GHz、零偏零栅、IQE 14.8%）",
+      "url": "https://www.nature.com/articles/s41377-025-01832-y",
+      "date": "2025-07-07"
+    },
+    {
+      "title": "Zero-biased graphene photodetector with high responsivity integrated into silicon microring resonator（Sci Rep 15, 27701；230 V/W、17.6 GHz、NEP 43.3 pW/√Hz，calculated）",
+      "url": "https://doi.org/10.1038/s41598-025-13649-1",
+      "date": "2025-07-29"
+    },
+    {
+      "title": "Bandwidth Characteristics of a Graphene/Silicon Schottky-Junction Photodetector（IEEE Photonics Technology Letters，仅摘要级）",
+      "url": "https://doi.org/10.1109/lpt.2025.3556025",
+      "date": "2025-04-01"
+    },
+    {
+      "title": "Resonance fluorescence and indistinguishable photons from a coherently driven B centre in hBN（Nat Commun 17, 1843；HOM可见度0.93/0.92，3.5 K、436 nm）",
+      "url": "https://doi.org/10.1038/s41467-026-68555-5",
+      "date": "2026-02-11"
+    },
+    {
+      "title": "Temporal coherence of single photons emitted by hexagonal Boron Nitride defects at room temperature（ACS Photonics，单源未验证）",
+      "url": "https://doi.org/10.1021/acsphotonics.5c02227",
+      "date": "2025-05-15"
+    },
+    {
+      "title": "Quantum Optics Applications of Hexagonal Boron Nitride Defects（Adv. Optical Materials，提及B中心双光子干涉）",
+      "url": "https://doi.org/10.1002/adom.202402508",
+      "date": "2025-02-13"
+    },
+    {
+      "title": "High-Performance Near-Infrared Quantum Emission from Color Centers in hBN（arXiv:2512.16197v2；700–971 nm、室温、2×10⁶ cm⁻²）",
+      "url": "https://arxiv.org/html/2512.16197v2",
+      "date": "2026-04-23"
+    },
+    {
+      "title": "Ultrafast phonon-mediated dephasing of color centers in hBN probed by electron beams（Nat Commun 16, 2325；T2约200 fs，与PL ns级不可混用）",
+      "url": "https://www.nature.com/articles/s41467-025-57584-1",
+      "date": "2025"
+    },
+    {
+      "title": "2D material integrated photonics: Toward industrial manufacturing and commercialization（APL Photonics 10, 040903；制造良率与重复性缺口）",
+      "url": "https://pubs.aip.org/aip/app/article/10/4/040903/3344234/2D-material-integrated-photonics-Toward-industrial",
+      "date": "2025-04-04"
+    },
+    {
+      "title": "Review on graphene-lithium niobate integration-based acoustoelectric, photonic, and optic devices（Front. Phys. 20, 044301）",
+      "url": "https://journal.hep.com.cn/fop/EN/10.15302/frontphys.2025.044301",
+      "date": "2025"
+    },
+    {
+      "title": "Graphene-based metasurface: dynamic optical control in ultrathin flat optics（Nanophotonics 14, 2103–2132）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147551/",
+      "date": "2025"
+    },
+    {
+      "title": "Hybrid and heterogeneous integration in photonics（APL 127, 130401；摘要/单源未验证）",
+      "url": "https://pubs.aip.org/aip/apl/article/127/13/130401/3365603/Hybrid-and-heterogeneous-integration-in-photonics",
+      "date": "2025"
+    },
+    {
+      "title": "Telcordia GR-468-CORE, Generic Reliability Assurance Requirements for Optoelectronic Devices（Issue 2, Sep 2004；湿热85/85、热循环做法）",
+      "url": "https://telecom-info.njdepot.ericsson.net/site-cgi/ido/docs.cgi?DOCUMENT=GR-468&ID=SEARCH",
+      "date": "2004-09"
+    },
+    {
+      "title": "GR-468-CORE chamber FAQ（ESPEC；§5.20 thermal cycling，≥10°C/min）",
+      "url": "https://espec.com/na/chamber_faq/answer/gr-468_core/",
+      "date": "2025"
+    },
+    {
+      "title": "Carrier-grade Optical Modules Reliability Implementation Agreement V1.0（IPEC，2025-07；行业可靠性框架）",
+      "url": "https://www.ipec-std.org/wp-content/uploads/2025/07/IPEC-Reliability-IA-V1.0-2025.pdf",
+      "date": "2025-07"
+    },
+    {
+      "title": "Mechanically flexible mid-wave infrared imagers using black phosphorus ink films（Nat Commun 16, 5972；封装3600 h/312 h、热应力120 h/25 h对照）",
+      "url": "https://www.nature.com/articles/s41467-025-60942-8",
+      "date": "2025"
+    },
+    {
+      "title": "Wideband integrated high-speed graphene-silicon slot-waveguide electro-absorption modulator at 2 μm and 1.5 μm（arXiv:2604.03153；1.55 μm >70 GHz/50 Gbit/s，2 μm >40 GHz）",
+      "url": "https://arxiv.org/html/2604.03153",
+      "date": "2026-04-03"
+    },
+    {
+      "title": "Graphene-advanced functional devices for integrated photonic platforms（npj Nanophotonics 2, 31；综述与历史引用）",
+      "url": "https://www.nature.com/articles/s44310-025-00072-7",
+      "date": "2025"
+    }
+  ],
+  "open_questions": [
+    "未覆盖：200 mm二维材料光子器件级良率、1000 h湿热/热循环可靠性、耦合与图形化良率的公开统计——本设计B1/B2即为补证方案；截至检索边界仅见材料转移率（93–96%/>95%）与GFET电学良率（96%，2025）。",
+    "未覆盖：石墨烯-LN/超表面在真实气密/非气密封装后的插损、湿热稳定性与规模重复性的公开统计；现有数字均为裸片/仿真/综述转引，B3为补证方案。",
+    "未覆盖：hBN NIR缺陷在室温下的光子不可区分性直接测量（HOM）。已核实的直接HOM为3.5 K/436 nm的B中心可见度0.93/0.92（2026 Nat Commun），室温时间相干性仅摘要级（ACS Photonics 2025-05-15，单源未验证）；按规则标未覆盖、不补写数值。",
+    "部分覆盖：石墨烯探测器新一手数字已找到2025实测193 mA/W/17 GHz（仪器受限）与2025仿真230 V/W/17.6 GHz，需在自研平台复核（B4）；2021光热105/120 Gbit/s与2020等离激元110 GHz严格锁为历史基线。",
+    "未覆盖（前沿既有）：TMD单光子源原子缺陷身份、kHz→MHz亮度提升与封装后多次热循环稳定性；hBN NIR缺陷ODMR/自旋相干验证；BP异质结偏振消光比、晶圆均匀性与长期封装退化模型——均不在本次硬门槛内，维持标注不补写。"
+  ]
+}

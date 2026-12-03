@@ -1,0 +1,25 @@
+{
+  "direction": "二维材料光子学",
+  "generated_at": "2026-12-01",
+  "slug": "2dmaterial",
+  "source_prereg_json": "prereg_2dmaterial.json",
+  "importance": {
+    "score": 4,
+    "r": "200mm二维材料转移率≥93%已有报道，但器件级良率与可靠性统计缺失，是产业化真缺口。"
+  },
+  "rigor": {
+    "score": 4,
+    "r": "层级ICC、DEFF、Wilson下界都做了先验计算，伪重复问题被正面处理；唯一弱点是3片估ICC——组数<3难以稳定估方差组分。"
+  },
+  "specificity": {
+    "score": 3,
+    "r": "B3封装IL'≤6dB或≤各自链路预算'的二选一是可事后选择的双门槛，须预注册选哪一个；负对照设计与读出点0/168/500h清楚。"
+  },
+  "kill_argument": "最强反驳：3片估片内ICC的估计量在组数极少时不稳定，可能导致ρ̂≤.01的Go门不可靠；但这是可修的精度问题，不推翻设计。",
+  "ipa_verdict": "MINOR_REVISE_Then_IPA",
+  "required_revisions": [
+    "B3二选一门槛改为预注册单一主判据（建议IL≤6dB），另一个降为敏感性",
+    "ICC估计增到≥5片或改用Bayesian层级估计并报告后验不确定性",
+    "明确σ_sys≤0.3dB的量具对齐失败即整批作废"
+  ]
+}

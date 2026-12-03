@@ -1,0 +1,95 @@
+{
+  "direction": "超表面 / 平面光学",
+  "generated_at": "2026-12-02",
+  "version": "v2",
+  "slug": "metasurface",
+  "stage1_verdict_before": "REVISE_BEFORE_IPA",
+  "verdict_after": "READY_AFTER_REVISION",
+  "applied_changes": [
+    {
+      "id": "M1",
+      "from": "Pilot Go 残差≤3 pp（放宽门）",
+      "to": "统一为残差≤0.2×gap（P1 ≤2.16 pp、P2 ≤3.82 pp），并删除'pilot 放宽'表述",
+      "why": "原门与全量 H1 口径不一，宽松门结果不能作为 H1 的验证性证据"
+    },
+    {
+      "id": "M2",
+      "from": "每器件≥200 单元 SEM CD 点视作样本",
+      "to": "明确独立性单元=器件；200 点仅用于器件内 CD 均值，其标准误按 device-level 汇总，不作 200 个独立观测",
+      "why": "胞内多点属伪重复，直接进二项会虚增 n"
+    },
+    {
+      "id": "M3",
+      "from": "求解器与材料 n,k 未写入冻结清单",
+      "to": "冻结 Lumerical/FDTD 版本号、mesh、PML 层数、材料数据来源（Johnson-Christy vs Palik）并列入附表",
+      "why": "换材料库曾使偏差从 0.15% 升到 4.2%，不冻结则 as-built 残差不可比"
+    }
+  ],
+  "frozen_go_no_go": "Go：3 基线器件 as-built 残差均≤2.16 pp（P1）/≤3.82 pp（P2），或按 gap 比例≤0.2×gap；CD+10 nm 档 η_meas 方向与 η_pred 一致。No-Go：残差>5.41 pp/9.55 pp 或方向不一致。",
+  "power_note": "Pilot n=9 仅估方差；验证性判决在 M2 全量，n 由 B1 残差方差反推（以 σ≈1 pp、单侧 α=0.025、power 0.8 计）。",
+  "carried_over": {
+    "research_question": "名义仿真-实测效率差（P1 10.81 pp、高NA 12.4–19.1 pp）中，≥80% 是否由可测制造偏差（CD/侧壁角/高度/粗糙度/材料n,k）造成，而非求解器或效率口径不足？",
+    "hypotheses": [
+      {
+        "id": "H1",
+        "statement": "把实测几何与实测材料参数代回同一求解器后，as-built 仿真向实测收敛，P1 残差≤2.16 pp、P2≤3.82 pp；受控工艺梯度下 η_meas 对 η_pred 回归斜率 b∈[0.8,1.2]。",
+        "direction": "制造偏差为主因（残差小、斜率近1）",
+        "rationale": "前沿层已证名义差10.81 pp；若 as-built 几何能解释≥80%，则补偿工艺窗口即可闭合。"
+      },
+      {
+        "id": "H0",
+        "statement": "代入实测几何/材料后仍残留≥50%名义差（P1≥5.41 pp 或 P2≥9.55 pp）；或 b<0.4、R²<0.3；或仅升级物理模型即可闭合≥70%差距。",
+        "direction": "模型不足或度量学假象主导",
+        "rationale": "三选一即推翻制造偏差主因，预算应转物理模型/口径统一。"
+      }
+    ],
+    "design": {
+      "type": "配对+受控剂量梯度（同一求解器、同一效率口径）",
+      "iv": "工艺档（名义 / CD+10nm）与平台（P1 低NA / P2 高NA）",
+      "dv": "器件效率 η_meas、as-built 残差 r=η_meas−η_asbuilt、回归斜率 b",
+      "controls": "同求解器版本、同材料 n,k 数据、同效率定义、仿真者对实测盲化",
+      "blinding": "仿真者对实测结果盲化；判定者只读冻结的残差阈值",
+      "randomization": "器件编号由预冻 RNG seed 分配工艺档"
+    },
+    "sampling": {
+      "target_n": "Pilot 9器件（3基线配对+3 CD+10nm+3重复片），仅可行性不判决；全量 n 由 B1 残差方差定功效",
+      "power_analysis": "主检验为残差上界检验；以 P1 残差σ≈1 pp 计，n=3 估方差、全量按单侧 α=0.025、power 0.8 反推",
+      "stopping_rule": "按 M0→M1→M2→M3 阶段门；任一 MUST 块失败即停，不追加样本",
+      "exclusion_criteria": "预定义：几何 SEM 未测全、功率计未日校准、效率口径不符者剔除；剔除前不得看残差",
+      "missing_data": "缺任一几何参数的器件整片剔除，不作插补；报告剔除率"
+    },
+    "analysis_plan": {
+      "primary_model": "r_i = η_meas,i − η_asbuilt,i；F_fab = 1 − mean(|r_i|)/gap；二档回归 η_meas = α + b·η_pred + ε，报告 b 与 95% CI",
+      "assumption_checks": "Shapiro-Wilk 检残差正态；Levene 检两平台方差齐；违例改稳健回归（Huber）与 bootstrap CI",
+      "multiplicity": "P1/P2 两平台分别检验，Bonferroni α=0.025；F_fab 与 b 为 intersection-union 必要端点，无需再校正",
+      "effect_size": "F_fab、b、Cohen's d（as-built 前后配对）",
+      "confirmatory": "B1 残差、B2 斜率、B3 模型增量三项为验证性",
+      "exploratory": "B4 实验室漂移为探索性，不得反向污染 Go 判据"
+    },
+    "contingencies": [
+      "若残差非正态→稳健回归+bootstrap，不改变 Go 阈值方向",
+      "若两平台方差不齐→分别估计，不做合并 F_fab",
+      "若功率计漂移>0.5 pp→当日数据作废重测"
+    ],
+    "results_blind_template": [
+      "[RESULTS TO BE INSERTED: 各器件残差 r 与 F_fab]",
+      "[RESULTS TO BE INSERTED: 回归斜率 b 及 95% CI]",
+      "[RESULTS TO BE INSERTED: Go/No-Go 判决]"
+    ],
+    "deviation_reporting": "任何偏离（含换求解器版本、补测几何、改效率口径）须在 Discussion 记录原因、发生时刻与对 Go 判决的影响；偏离后结论标 exploratory。"
+  },
+  "sources": [
+    "https://www.nature.com/articles/s41467-025-62539-7",
+    "https://www.nature.com/articles/s41377-024-01731-8",
+    "https://www.nature.com/articles/s41377-025-01858-2",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12306388/",
+    "https://www.nature.com/articles/s41378-025-01064-5",
+    "https://doi.org/10.1063/5.0177734",
+    "https://doi.org/10.1002/lpor.202300201",
+    "https://epjam.edp-open.org/articles/epjam/full_html/2022/01/epjam210028/epjam210028.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12617707/",
+    "https://www.nature.com/articles/s44287-024-00136-4",
+    "https://www.nature.com/articles/s41467-026-73103-2",
+    "https://www.nature.com/articles/s41598-025-27208-1"
+  ]
+}

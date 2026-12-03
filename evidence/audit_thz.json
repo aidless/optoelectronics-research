@@ -1,0 +1,401 @@
+{
+  "audit_target": "outputs/deep-research/deevexp_thz.json",
+  "audit_date": "2026-11-26",
+  "audit_scope": "对现有4个实验块做内部一致性、可执行性、证据边界与最小判别力压力测试；不新增文献实测结论。",
+  "recovery_note": "主机重启后未恢复到上一轮独立检索/复算记录；本审计复用目标JSON内已落盘的来源、基线与门槛，未重新从头检索。外部来源逐条复核状态因此标为未覆盖，而不把目标文件的自述当成独立验真。",
+  "verdict": "REVISE_BEFORE_EXECUTION",
+  "verdict_summary": "研究问题与预测/实测分层清楚，但B4存在同一天线跨335 GHz至2.4 THz的物理口径冲突，B1存在No-Go/弱Go灰区与基座温度代理问题，B2基线口径与300 K弱信号校准不足，B3缺少耦合不确定度和吸收峰扫描。先修判定契约，再启动M0；当前版本不适合直接作为执行或Go/No-Go终判依据。",
+  "block_count": 4,
+  "block_verdict_counts": {
+    "READY": 0,
+    "CONDITIONAL": 2,
+    "REVISE": 1,
+    "BLOCKED": 1
+  },
+  "block_audits": [
+    {
+      "block_id": "B1",
+      "name": "group-IV Ge/SiGe THz QCL室温CW判决实验",
+      "verdict": "CONDITIONAL",
+      "severity": "HIGH",
+      "claim_tested": "C1",
+      "what_is_strong": [
+        "明确把NEGF预测与实验Go门槛分开，未把仿真增益写成功率或WPE实测。",
+        "要求独立外延批、连续DC、光谱、功率、效率及原始时间序列，能排除单纯脉冲占空比伪成功。",
+        "设置III-V正对照、阈值下偏置负对照和无源片背景，并规定B2失败则B1结果无效。"
+      ],
+      "critical_findings": [
+        {
+          "id": "B1-F1",
+          "issue": "H0被写成覆盖任何独立流片器件的普遍否定；一次外延失败只能否定当前材料/界面/器件实现，不能普遍证伪Grange模型。failure_interpretation中‘H0成立，NEGF室温预测……被证伪’过强。",
+          "impact": "会把局部阴性结果升级为材料路线普遍No-Go。",
+          "required_fix": "将H0限定为预注册材料批次、界面质量、腔体与偏置条件；阴性结论使用‘在该实现条件下未复现’，模型证伪另列。"
+        },
+        {
+          "id": "B1-F2",
+          "issue": "室温判据只有芯片基座热电偶300 K±2 K，未规定结区/有源区温度、热沉半径、流速或自热上限。基座温度不等于激射区温度。",
+          "impact": "高电流自热时可在基座合格时形成局部升温，室温CW结论失真。",
+          "required_fix": "增加有源区温度或经标定的热模型上界，并预注册最大自热、电流密度和热沉条件。"
+        },
+        {
+          "id": "B1-F3",
+          "issue": "design要求中心频率距设计值≤±0.2 THz且SMSR≥20 dB，但success_criterion只写3-5 THz主模；claim_map也未明确纳入SMSR。",
+          "impact": "同一器件可按不同字段分别判过或判失败。",
+          "required_fix": "把±0.2 THz、SMSR≥20 dB及‘相干激射’判据逐字并入唯一Go谓词。"
+        },
+        {
+          "id": "B1-F4",
+          "issue": "Go要求P_CW≥1 mW且器件WPE≥0.1%，No-Go要求最佳P_CW<0.1 mW且WPE<0.01%，中间区间没有明确裁决；墙插效率也有同类灰区。",
+          "impact": "0.1-1 mW或0.01%-0.1%结果无法机械归档。",
+          "required_fix": "定义互斥且穷尽的Go/弱Go/No-Go/不确定区间，并明确各指标是AND还是OR。"
+        },
+        {
+          "id": "B1-F5",
+          "issue": "缺少可直接流片的器件参数：阱材料组分/层厚与周期数、应变补偿方案、脊宽/腔长取值、载流浓度、电流电压工作范围、热沉热阻目标。",
+          "impact": "18条器件的实验不可复现，失败归因缺少固定设计坐标。",
+          "required_fix": "冻结B1设计表与允许公差；GeSn只能作为单独设计水平，不得与Ge/SiGe主批混合解释。"
+        }
+      ],
+      "minimum_changes": [
+        "收紧H0并统一Go谓词。",
+        "增加有源区温度/自热判据。",
+        "补设计参数表、原始数据schema和异常排除规则。"
+      ],
+      "pilot_relation": "B2标定通过后，先用1个外延批6条器件筛查；只有候选器件进入3600 s确认。该Pilot不能替代三批Go。"
+    },
+    {
+      "block_id": "B2",
+      "name": "III-V QCL同口径热/功率对照与测量链门",
+      "verdict": "CONDITIONAL",
+      "severity": "HIGH",
+      "claim_tested": "C1的测量链对照",
+      "what_is_strong": [
+        "用已知III-V器件校准同一功率计、光谱仪和效率算法，并设置双功率计交叉标定。",
+        "明确III-V的129 K参照不是group-IV的Go门槛。",
+        "B2失败时禁止把B1阴性解释为材料失败。"
+      ],
+      "critical_findings": [
+        {
+          "id": "B2-F1",
+          "issue": "‘约129 K CW上限’与‘0.3 W量级输出能力’未绑定到同一器件、同一温度、同一脉宽/占空比；design允许±20%器件差异，success_criterion又只写‘同量级’。",
+          "impact": "不同论文口径可被拼成一个不存在的基线，功率计门可能假红或假绿。",
+          "required_fix": "为每条基线登记器件、频率、温度、CW/脉冲、功率、光谱和不确定度；分别设温度与功率容差。"
+        },
+        {
+          "id": "B2-F2",
+          "issue": "在5-140 K复现III-V不能单独证明300 K、约1 mW弱信号段的探测限；设计虽提300 K背景，但没有已知弱信号注入或等效负载验证。",
+          "impact": "B1的1 mW阈值可能落在未标定区。",
+          "required_fix": "在300 K光路注入可溯源衰减的0.01-1 mW等效信号，验证线性、探测限、零点漂移和占空比响应。"
+        },
+        {
+          "id": "B2-F3",
+          "issue": "效率算法未给P_AC,wall的测量边界、采样同步、驱动/监控功耗归属和不确定度传播。",
+          "impact": "0.03%墙插效率可能因边界不同而改变结论。",
+          "required_fix": "冻结功率测量点、积分窗口、仪器精度和WPE/墙插效率计算公式。"
+        }
+      ],
+      "minimum_changes": [
+        "把公开基线拆成可逐项比对的记录。",
+        "增加300 K弱信号段注入校准。",
+        "冻结两种效率的计算边界。"
+      ],
+      "pilot_relation": "最小Pilot可先用1条已知III-V器件完成3个温度点×3次重复及≥5点交叉标定；通过后再扩到3条器件。"
+    },
+    {
+      "block_id": "B3",
+      "name": "2-8 μm波导损耗同口径benchmark",
+      "verdict": "REVISE",
+      "severity": "MEDIUM",
+      "claim_tested": "C2的被动链路部分",
+      "what_is_strong": [
+        "固定芯厚、宽度、侧壁角、粗糙度与工艺，避免跨论文数字直接相减。",
+        "使用1-16 mm截断法和两种测量方法交叉验证。",
+        "将未达标材料与实验完成状态分开描述，未要求所有材料都达标。"
+      ],
+      "critical_findings": [
+        {
+          "id": "B3-F1",
+          "issue": "没有规定端面耦合重复性、功率线性、拟合残差或斜率95% CI上限；R²<0.9只适合作为拟合诊断，不构成损耗准确度门。",
+          "impact": "短波导耦合波动可主导透射变化，α看似拟合良好但偏差大。",
+          "required_fix": "预注册耦合SD/系统不确定度预算，以α的95% CI判定≤2或≤5 dB/cm，而不以R²单独放行。"
+        },
+        {
+          "id": "B3-F2",
+          "issue": "只在2、3、5、8 μm取点，却要求2.7-3.4 μm N-H/O-H吸收峰额外损耗≤3 dB/cm；单一3 μm点不能确定峰位与峰值。",
+          "impact": "吸收峰门槛缺少必要测量。",
+          "required_fix": "增加2.7-3.4 μm连续/足够密集扫描，并定义峰额外损耗相对局部基线的方法。"
+        },
+        {
+          "id": "B3-F3",
+          "issue": "四种材料统一1.50±0.05 μm芯厚、3.0±0.1 μm宽度和0.8±0.2 nm粗糙度，但是否均可实现未给出工艺预证；样本数也未明确16条粗糙度重复片是否计入240。",
+          "impact": "样本预算与可制造性口径不一致。",
+          "required_fix": "先做每种材料的工艺试片并冻结可实现几何；把重复测量明确计入或排除在240之外。"
+        }
+      ],
+      "minimum_changes": [
+        "加入耦合/斜率不确定度判据。",
+        "补N-H/O-H峰扫描。",
+        "用工艺试片确认统一几何并重算样本量。"
+      ],
+      "pilot_relation": "先选2种材料×1晶圆×5长度×4波长=40条透射测量，验证几何与不确定度；不宣称完整benchmark。"
+    },
+    {
+      "block_id": "B4",
+      "name": ">100 m大气窗口THz链路预算实测",
+      "verdict": "BLOCKED",
+      "severity": "CRITICAL",
+      "claim_tested": "C2",
+      "what_is_strong": [
+        "明确背靠背BER只是接收机噪声底，不能替代真实大气路径证据。",
+        "要求逐项链路预算、Rx功率与BER同步记录及≤3 dB残差。",
+        "区分TWTA参考链路与QCL替换臂，避免把4 W外部系统指标归给低功率QCL。"
+      ],
+      "critical_findings": [
+        {
+          "id": "B4-F1",
+          "issue": "design把载波从335 GHz变为2.4 THz，同时固定同一Tx/Rx天线；测量协议又指定WR-2.8量热功率计。WR-2.8工作波段不能直接覆盖2.4 THz。",
+          "impact": "QCL替换臂的天线、探头与损耗链无法按现文执行。",
+          "required_fix": "把335 GHz参考链路与2.4 THz QCL链路定义为两个独立配置，分别冻结天线、频段、功率计和全部损耗项。"
+        },
+        {
+          "id": "B4-F2",
+          "issue": "100 m净≥1 Gbit/s与BER门槛没有明确是335 GHz TWTA参考臂还是2.4 THz QCL臂；go_no_go及M4又把B1+B2+B4同时通过作为系统Go。",
+          "impact": "C2系统可用性与C1材料激射被捆绑，参考链路成功可能被错误降级，QCL失败也可能误判大气窗口失败。",
+          "required_fix": "分别设reference_link_go、qcl_link_go和group_iv_integrated_go；每一臂使用同一距离/速率/BER谓词但独立功率归一化。"
+        },
+        {
+          "id": "B4-F3",
+          "issue": "‘每配置≥10^9 bits或连续≥10 min’是OR stopping rule；在1 Gbit/s下10^9 bits仅1 s，而10 min为6×10^11 bits，两者差600倍。",
+          "impact": "相同配置的BER样本量与跟踪统计精度不可比。",
+          "required_fix": "明确最少bits、最少连续时间和错误置信区间；距离/跟瞄门使用独立时间分母。"
+        },
+        {
+          "id": "B4-F4",
+          "issue": "ITU-R P.676不能直接覆盖2.4 THz QCL臂，且‘高湿退化’未给湿度范围、路径长度或判定阈值。",
+          "impact": "QCL臂大气损耗和湿度窗口不可复算。",
+          "required_fix": "335 GHz臂记录P.676适用条件；2.4 THz臂另选覆盖该频率的传播模型，并预注册湿度矩阵。"
+        },
+        {
+          "id": "B4-F5",
+          "issue": "跟瞄锁定时间≥95%缺少统计窗口与失败定义；RMS≤0.2×HPBW没有同时约束峰值指向误差。",
+          "impact": "短时锁定或少数大误差可能掩盖链路中断。",
+          "required_fix": "定义锁定/失锁事件、统计窗口、可用率和峰值误差门。"
+        }
+      ],
+      "minimum_changes": [
+        "拆分335 GHz与2.4 THz两套物理配置。",
+        "把系统Go与材料Go解耦。",
+        "冻结bits/时间 stopping rule、传播模型与跟瞄事件定义。"
+      ],
+      "pilot_relation": "只跑0.5 m背靠背加100 m、335 GHz参考链路；闭环跟瞄3个时段、每段满足预注册样本规则。QCL臂在B1合格器件和独立2.4 THz测量链就绪前不启动。"
+    }
+  ],
+  "threshold_checks": [
+    {
+      "id": "T1",
+      "block_id": "B1",
+      "check": "3-5 THz对应波长60-100 μm",
+      "recompute": "λ=c/f：3 THz→99.93 μm；5 THz→59.96 μm。",
+      "status": "PASS"
+    },
+    {
+      "id": "T2",
+      "block_id": "B1",
+      "check": "3600 s连续DC",
+      "recompute": "3600 s=60 min=1 h。",
+      "status": "PASS"
+    },
+    {
+      "id": "T3",
+      "block_id": "B1",
+      "check": "1 mW、器件WPE 0.1%、墙插效率0.03%的效率一致性",
+      "recompute": "P=1 mW时，WPE=0.1%对应直流电功率10 mW；墙插=0.03%对应AC功率33.33 mW。墙插/直流=0.3，即驱动与监控开销上限约23.33 mW。",
+      "status": "PASS_WITH_MISSING_MEASUREMENT_BOUNDARY"
+    },
+    {
+      "id": "T4",
+      "block_id": "B1",
+      "check": "样本量",
+      "recompute": "3批×6条=18条实验器件；每批另留2条失效剖片，则总计24条，不是18条总器件。",
+      "status": "PASS_WITH_COUNT_CLARIFICATION"
+    },
+    {
+      "id": "T5",
+      "block_id": "B1",
+      "check": "Go/弱Go/No-Go互斥且穷尽",
+      "recompute": "Go功率≥1 mW、WPE≥0.1%；No-Go功率<0.1 mW、WPE<0.01%；0.1至<1 mW及0.01%至<0.1%落入未定义区间。",
+      "status": "FAIL"
+    },
+    {
+      "id": "T6",
+      "block_id": "B2",
+      "check": "最小重复数",
+      "recompute": "3条器件×至少3温度点×3次CW LIV=至少27次CW LIV；功率计交叉标定另≥5点。",
+      "status": "PASS_WITH_BASELINE_SCOPE_UNRESOLVED"
+    },
+    {
+      "id": "T7",
+      "block_id": "B3",
+      "check": "主benchmark样本量",
+      "recompute": "4材料×3晶圆×5长度×4波长=240条有效测量。",
+      "status": "PASS"
+    },
+    {
+      "id": "T8",
+      "block_id": "B3",
+      "check": "短波导低损耗可分辨性",
+      "recompute": "α=2 dB/cm时，1 mm波导传播损耗仅0.02 dB，16 mm为0.32 dB；α=5 dB/cm时分别为0.05 dB与0.80 dB。必须把耦合波动压到显著低于这些差值。",
+      "status": "FAIL_MISSING_UNCERTAINTY_BUDGET"
+    },
+    {
+      "id": "T9",
+      "block_id": "B3",
+      "check": "吸收峰测量覆盖",
+      "recompute": "2.7-3.4 μm窗口内仅3 μm离散点，不能定位峰位与峰值。",
+      "status": "FAIL"
+    },
+    {
+      "id": "T10",
+      "block_id": "B4",
+      "check": "配置数",
+      "recompute": "4距离×3时段×2跟瞄模式=24配置；尚未计入0.5 m背靠背和其他控制测量。",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "block_id": "B4",
+      "check": "bits与时间口径",
+      "recompute": "1 Gbit/s下10^9 bits=1 s；10 min=600 s，对应6×10^11 bits，是10^9的600倍。",
+      "status": "FAIL"
+    },
+    {
+      "id": "T12",
+      "block_id": "B4",
+      "check": "自由空间损耗频率差",
+      "recompute": "100 m、理想自由空间：335 GHz约122.96 dB；2.4 THz约140.06 dB；后者高约17.10 dB。该差必须进入QCL臂独立预算。",
+      "status": "PASS_AS_AUDIT_CALCULATION"
+    },
+    {
+      "id": "T13",
+      "block_id": "B4",
+      "check": "BER样本量的二项标准误",
+      "recompute": "BER=3.8×10^-3、N=10^9时，标准误约sqrt(3.8×10^-3×(1−3.8×10^-3)/10^9)=6.15×10^-5，相对约1.62%。这不是跟踪可用率或95%置信度的替代指标。",
+      "status": "PASS_AS_AUDIT_CALCULATION"
+    },
+    {
+      "id": "T14",
+      "block_id": "B4",
+      "check": "同一天线/功率计覆盖335 GHz与2.4 THz",
+      "recompute": "335 GHz≈0.895 mm，2.4 THz≈0.125 mm，波长相差约7.16倍；现文未提供变频天线与探头，且WR-2.8不覆盖2.4 THz。",
+      "status": "FAIL"
+    },
+    {
+      "id": "T15",
+      "block_id": "ALL",
+      "check": "外部来源独立复核",
+      "recompute": "本轮恢复后未获得上一轮检索/复算的可引用记录；仅能核对目标JSON内部引用与自述。",
+      "status": "UNCOVERED"
+    }
+  ],
+  "minimal_pilot": {
+    "name": "THz测量链与首批器件筛查Pilot",
+    "purpose": "用最小代价先证测量链可判，再筛查group-IV器件；不把Pilot结果升级为跨批Go或系统Go。",
+    "precondition": [
+      "冻结B1唯一Go谓词、灰区裁决和有源区温度判据。",
+      "冻结B2基线记录、300 K弱信号注入程序与效率边界。",
+      "为B4拆分335 GHz和2.4 THz配置；本Pilot只含335 GHz参考臂。"
+    ],
+    "stages": [
+      {
+        "stage": "P0",
+        "blocks": ["B2"],
+        "sample": "1条已知III-V QCL；3个温度点×3次CW LIV；≥5个功率计交叉标定点；300 K下0.01、0.1、1 mW等效弱信号注入点。",
+        "measurements": ["V/I", "基座与器件温度", "P_CW", "中心频率", "光谱/背景", "两路功率计读数"],
+        "pass": "基线按冻结器件/温度/模式容差复现；两路功率计偏差≤10%；弱信号段线性、探测限和零点漂移满足预注册预算；阴性背景低于1 mW门槛的1/10。",
+        "kill": "任一基线或弱信号校准失败，停止B1并修测量链；不得解释为材料失败。",
+        "claim_ceiling": "只支持测量链就绪。"
+      },
+      {
+        "stage": "P1",
+        "blocks": ["B1"],
+        "sample": "P0通过后1个独立外延批6条脊形器件；先做阈值与光谱筛查，最多选1条候选做完整3600 s DC确认；另留2条剖片。",
+        "measurements": ["完整LIV", "连续温度", "中心频率与SMSR", "校准P_CW", "器件WPE", "墙插效率", "候选器件3600 s功率漂移"],
+        "pass": "候选器件同时满足冻结后的300 K±2 K、DC≥3600 s、3-5 THz、±0.2 THz、SMSR≥20 dB、P_CW≥1 mW、器件WPE≥0.1%、墙插效率≥0.03%及功率漂移≤20%。",
+        "kill": "无阈值/无窄化谱则先剖片；有激射但功率或效率落入灰区则按预注册弱Go/不确定规则归档，不临时改阈值。",
+        "claim_ceiling": "单批候选器件可达原型门槛；不能证明三批可重复，不能判最终Go。"
+      },
+      {
+        "stage": "P2",
+        "blocks": ["B4"],
+        "sample": "0.5 m背靠背；100 m、335 GHz参考链路；闭环跟瞄3个时段；每段同时满足最少bits与最少连续时间。",
+        "measurements": ["P_Tx", "天线增益", "温湿压", "大气/指向/电缆损耗", "P_Rx", "净速率", "BER/FEC后BER", "跟瞄事件", "预算残差"],
+        "pass": "100 m、40%±10% RH下净≥1 Gbit/s、FEC后BER≤3.8×10^-3、预算残差≤3 dB；跟瞄按冻结事件定义计算。",
+        "kill": "残差>3 dB先查天线/湿度/指向；参考链路失败不进入QCL臂。",
+        "claim_ceiling": "只支持335 GHz参考链路在100 m可用，不支持2.4 THz QCL或group-IV系统Go。"
+      },
+      {
+        "stage": "P3-optional",
+        "blocks": ["B3"],
+        "sample": "2种材料×1晶圆×5长度×4波长=40条透射测量；若测N-H/O-H峰，另加2.7-3.4 μm扫描。",
+        "measurements": ["厚度", "n", "RMS粗糙度", "透射谱", "α及95% CI", "耦合重复性"],
+        "pass": "先证明统一几何可实现、耦合不确定度足以分辨目标α；材料是否≤2/≤5 dB/cm按置信区间判定。",
+        "kill": "耦合波动或工艺几何失控则判工艺门失败，不报材料本征损耗。",
+        "claim_ceiling": "只作为B3可行性试片，不完成240点benchmark。"
+      }
+    ],
+    "minimum_pilot_summary": "P0+B1首批判+P2的100 m参考链路构成主线最小Pilot；P3为可选被动链路试片。最小Pilot不具备三批Go、完整B3 benchmark或2.4 THz QCL系统判决能力。",
+    "estimated_measurement_counts": {
+      "B2_CW_LIV": 9,
+      "B2_power_calibration_points_min": 5,
+      "B1_main_devices": 6,
+      "B1_full_duration_candidates_max": 1,
+      "B4_reference_link_time_blocks": 3,
+      "B3_optional_transmission_measurements": 40
+    }
+  },
+  "cross_block_findings": [
+    {
+      "id": "X1",
+      "severity": "CRITICAL",
+      "finding": "B4的2.4 THz臂与335 GHz参考臂共用同一天线和WR-2.8功率计，构成不可执行接口。",
+      "action": "先拆配置再谈链路Go。"
+    },
+    {
+      "id": "X2",
+      "severity": "HIGH",
+      "finding": "go_no_go把B1材料成功与B4系统成功捆绑，导致C1和C2的证明责任不清。",
+      "action": "材料Go、参考链路Go、QCL链路Go、集成Go四级分列。"
+    },
+    {
+      "id": "X3",
+      "severity": "HIGH",
+      "finding": "B1/B2的温度和弱信号测量链尚未闭合，B1的1 mW与0.03%效率门可能落在未标定区。",
+      "action": "P0增加300 K等效弱信号注入与功率边界校准。"
+    },
+    {
+      "id": "X4",
+      "severity": "MEDIUM",
+      "finding": "B3的240点规模大于当前不确定度和吸收峰测量设计所能支撑的判别力。",
+      "action": "先做40点试片，验证斜率CI与耦合重复性。"
+    }
+  ],
+  "evidence_coverage": {
+    "target_file_read": "COMPLETE",
+    "internal_threshold_recomputation": "COMPLETE",
+    "external_source_independent_verification": "UNCOVERED_AFTER_RESTART",
+    "missing_external_checks": [
+      "Grange 2019 NEGF摘要/正文与T_max,calc>300 K会议记录逐项核对",
+      "3.4/4.9 THz电致发光与III-V 261 K脉冲、约129 K CW、0.3 W基线的同器件口径核对",
+      "2026 QCL roadmap与2.2 km/335 GHz链路预算数值核对",
+      "B3所列SiN/AlN/硅损耗来源与本文统一几何的可比性核对"
+    ],
+    "rule": "未覆盖项保留为UNCOVERED，不以目标JSON自述补成独立证据。"
+  },
+  "release_conditions": [
+    "B4拆分335 GHz与2.4 THz测量配置。",
+    "B1/B2冻结温度、效率、SMSR与Go/弱Go/No-Go谓词。",
+    "B3加入耦合不确定度、斜率CI和吸收峰扫描。",
+    "所有块补原始数据schema、异常排除规则与结果归档格式。",
+    "关键外部基线完成独立验号后再写入执行版。"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "direction": "光频梳 / 微腔光频梳",
+  "generated_at": "2026-12-01",
+  "slug": "microcomb",
+  "source_prereg_json": "prereg_microcomb.json",
+  "importance": {
+    "score": 5,
+    "r": "turnkey起梳良率是晶圆级WDM光源的前提，p从0.41到>0.90是数量级跨越。"
+  },
+  "rigor": {
+    "score": 2,
+    "r": "先验power复核（本轮）显示：n=100、k≥96门在真值0.90时通过率0.0237，80%功效需真值0.969——H1声称p≈0.97几乎无冗余。Pilot k≥18/20的门槛对应真值≈0.90，与全量0.969断层，Pilot通过预测不了全量成功。"
+  },
+  "specificity": {
+    "score": 4,
+    "r": "精确二项+McNemar公式完整，五类失败互斥编码、turnkey污染定义清楚；但McNemar门m=20在q=0.65时通过率0.878，弱改进下有12%假阴性未披露。"
+  },
+  "kill_argument": "最强反驳：门被调到'必须达到宣称值才有80%功效'——这是把结论写进功效而非由功效检验结论；Stage1应要求先降门槛或增样本。",
+  "ipa_verdict": "REVISE_BEFORE_IPA",
+  "required_revisions": [
+    "接受本轮power复核：n=100要80%功效需真值≥0.969；若认为真值仅0.95，则n需增至200（门槛k≥189，真值0.955达80%）",
+    "Pilot k≥18/20改标'筛查'而非'预测全量Go'",
+    "披露McNemar m=20/q=0.65通过率0.878，弱的真实改进会被判No-Go"
+  ]
+}

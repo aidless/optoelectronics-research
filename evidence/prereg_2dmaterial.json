@@ -1,0 +1,85 @@
+{
+  "direction": "二维材料光子学",
+  "generated_at": "2026-12-01",
+  "slug": "2dmaterial",
+  "source_experiment_json": "deevexp_2dmaterial.json",
+  "source_audit_json": "audit_2dmaterial.json",
+  "research_question": "200mm 二维材料光子平台的片内聚类相关 ρ 是否使 n=1800 的有效样本跌破良率下界≥90% 的门，且加速应力门是否可被裸 die 负对照证伪？",
+  "platform": "OSF Preregistration（验证性；层级 bootstrap + 负对照）",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "量具 σ_sys≤0.3 dB、ρ̂≤0.01、600颗聚类样本重采样良率下侧95%≥90%；应力后失效上界<6%、B10>1000 h；裸 die 负对照不退化。",
+      "direction": "工艺窗口与应力门均有效",
+      "rationale": "审计复算 ρ=.01→DEFF2.99、n_eff≈602；需先验估 ρ 才能定全量。"
+    },
+    {
+      "id": "H0",
+      "statement": "ρ 使 n_eff 跌破使汇总 Wilson 下界≥90% 的门槛（需 k≥1645/1800），或裸 die 负对照也退化（应力门无效），或量具 σ_sys>0.3 dB。",
+      "direction": "判据在本平台不可执行",
+      "rationale": "伪重复或负对照失效会制造假阳性良率/可靠性。"
+    }
+  ],
+  "design": {
+    "type": "量具对齐+层级聚类抽样+应力/负对照三组",
+    "iv": "批/片层级、应力类型（85/85、−40↔85）、裸 die 负对照",
+    "dv": "器件良率、ICC ρ̂、失效率、插损 IL",
+    "controls": "同探针台/耦合台、die ID 为唯一独立单元、批/片为随机效应",
+    "blinding": "判定者盲于应力组别",
+    "randomization": "位点与 die 由预冻 RNG 分配"
+  },
+  "sampling": {
+    "target_n": "量具2片×5日；B1-pilot 600颗（1批×3片×200颗）+CD子样本60；B2-pilot 应力40+未应力20+裸die20=80",
+    "power_analysis": "n=1800 p=.90 Wilson 下界0.8853<0.90；要≥0.90 需 k≥1645；聚类 m=200 ρ=.01→DEFF2.99、n_eff≈602，故先估ρ",
+    "stopping_rule": "ρ̂>.01 或负对照退化或 σ_sys>.3 dB→停全量1800/250",
+    "exclusion_criteria": "预定义：量具未对齐日的数据、无 die ID 的测点剔除；负对照退化则整应力门作废",
+    "missing_data": "缺位点不插补，按整片重测"
+  },
+  "analysis_plan": {
+    "primary_model": "良率 p̂ 以 die 为独立单元；层级 ICC ρ̂；聚类 bootstrap 下侧95%界；DEFF=1+(m−1)ρ",
+    "assumption_checks": "Q-Q 检正态；Levene 检方差；ICC 用 ANOVA 估计",
+    "multiplicity": "B1/B2/B3 三项 intersection-union 硬门，无需 α 校正",
+    "effect_size": "良率下界、ρ̂、失效上界、B10、ΔIL",
+    "confirmatory": "B1 良率、B2 应力、B3 封装 IL 为验证性；B4/B5 为 NICE 不得反向污染",
+    "exploratory": "CD 子样本、退化中位数为探索性"
+  },
+  "contingencies": [
+    "若 ρ̂>.01→改分层抽样/增独立片数，不硬套 n=1800",
+    "若负对照退化→应力门无效，重设应力条件",
+    "若 σ_sys>.3 dB→量具整改后重测，数据作废"
+  ],
+  "frozen_go_no_go": {
+    "go": "良率汇总 Wilson 下侧95%≥90% 且最差片点估计≥85%；应力各≤2/125失效且上界<6%、B10>1000 h；封装 IL 95分位≤6 dB、σ≤0.5 dB",
+    "no_go": "任一硬门槛未过或负对照退化或 σ_sys>.3 dB→停全量，维持实验室投入",
+    "decisive_metric": "良率下界、ρ̂、失效上界、IL 分位、σ_sys"
+  },
+  "results_blind_template": [
+    "[RESULTS TO BE INSERTED: ρ̂ 与 n_eff]",
+    "[RESULTS TO BE INSERTED: 良率下界与失效上界]",
+    "[RESULTS TO BE INSERTED: Go/No-Go]"
+  ],
+  "deviation_reporting": "任何抽样层级改动、应力时间点提前、CD 子样本纳入主分析均视为偏离，须记录并标 exploratory；B4/B5 结果不得回写硬门。",
+  "sources": [
+    "https://doi.org/10.1088/2053-1583/addf5b",
+    "https://www.leti-cea.com/cea-tech/leti/english/Pages/What's-On/News/Direct-Bonding-Technique-for-Industry-Scalable-2D-materials.aspx",
+    "https://www.nature.com/articles/s41598-025-96207-z",
+    "https://www.nature.com/articles/s41377-025-01832-y",
+    "https://doi.org/10.1038/s41598-025-13649-1",
+    "https://doi.org/10.1109/lpt.2025.3556025",
+    "https://doi.org/10.1038/s41467-026-68555-5",
+    "https://doi.org/10.1021/acsphotonics.5c02227",
+    "https://doi.org/10.1002/adom.202402508",
+    "https://arxiv.org/html/2512.16197v2",
+    "https://www.nature.com/articles/s41467-025-57584-1",
+    "https://pubs.aip.org/aip/app/article/10/4/040903/3344234/2D-material-integrated-photonics-Toward-industrial",
+    "https://journal.hep.com.cn/fop/EN/10.15302/frontphys.2025.044301",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12147551/",
+    "https://pubs.aip.org/aip/apl/article/127/13/130401/3365603/Hybrid-and-heterogeneous-integration-in-photonics",
+    "https://telecom-info.njdepot.ericsson.net/site-cgi/ido/docs.cgi?DOCUMENT=GR-468&ID=SEARCH",
+    "https://espec.com/na/chamber_faq/answer/gr-468_core/",
+    "https://www.ipec-std.org/wp-content/uploads/2025/07/IPEC-Reliability-IA-V1.0-2025.pdf",
+    "https://www.nature.com/articles/s41467-025-60942-8",
+    "https://arxiv.org/html/2604.03153",
+    "https://www.nature.com/articles/s44310-025-00072-7"
+  ]
+}

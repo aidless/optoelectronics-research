@@ -1,0 +1,25 @@
+{
+  "direction": "集成量子光子学",
+  "generated_at": "2026-12-01",
+  "slug": "quantum",
+  "source_prereg_json": "prereg_quantum.json",
+  "importance": {
+    "score": 4,
+    "r": "四源headline口径不一导致排序不可比，是量子光源评测方法学空位。"
+  },
+  "rigor": {
+    "score": 3,
+    "r": "H1是'四源无单一占优者+排序反转'，但Pilot只做QD×SFWM单源对1功率点——单源对无法证伪四源主张。ΔHOM≥7.4pp阈值来自审计推算，未做power分析。"
+  },
+  "specificity": {
+    "score": 2,
+    "r": "HOM(t)拟合与ΔHOM公式有，但'口径参数解盲前冻结'未列具体参数清单（后选择条件、滤波窗、符合时间窗）；每点1e4符合统计误差<1pp是声称未计算。"
+  },
+  "kill_argument": "最强反驳：预注册的验证性假设（四源）与Pilot判决量（单源对）不匹配，Stage1若批准则主假设在整个Pilot阶段不可检验。",
+  "ipa_verdict": "REVISE_BEFORE_IPA",
+  "required_revisions": [
+    "把H1收窄为'单源对口径偏差可量化'，四源排序降为探索性；或把Pilot扩为四源最小对",
+    "列出冻结口径参数清单（后选择条件、滤波窗、符合窗、延时点）",
+    "补ΔHOM的power计算：每点1e4符合下pp级差的功效"
+  ]
+}

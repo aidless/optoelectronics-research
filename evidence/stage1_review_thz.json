@@ -1,0 +1,25 @@
+{
+  "direction": "太赫兹与中红外光子",
+  "generated_at": "2026-12-01",
+  "slug": "thz",
+  "source_prereg_json": "prereg_thz.json",
+  "importance": {
+    "score": 5,
+    "r": "group-IV室温CW THz激射若成立，是硅基THz系统的根本突破；Grange NEGF预测待实测。"
+  },
+  "rigor": {
+    "score": 3,
+    "r": "P0测量链前置门设计优秀（交叉功率计、弱信号注入、阴性背景1/10）；但B1'300K±2K'被审计指出基座温度≠有源区温度，协议说'冻结有源区温度判据'却未写明测温方法。"
+  },
+  "specificity": {
+    "score": 3,
+    "r": "P_CW/WPE/墙插公式与3600s连续性清楚；III-V对照同口径标定后归因——对照品标准（哪条QCL、是否同封装）未定义。"
+  },
+  "kill_argument": "最强反驳：有源区温度判据未定义时，'室温'主张不可证伪——基座300K下的热发光可能被读成CW激射；Stage1须先冻结测温方法。",
+  "ipa_verdict": "REVISE_BEFORE_IPA",
+  "required_revisions": [
+    "写明有源区温度测量方法（红外热像/微拉曼/电致发光比）与不确定度，未测有源区温度不得宣称室温",
+    "冻结III-V对照品（器件型号、封装、功率标定）并写入分析计划",
+    "P2三批各1条的跨批可重复性判据写成显式统计规则"
+  ]
+}
